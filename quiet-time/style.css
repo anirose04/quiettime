@@ -607,10 +607,9 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
 /* cream x marks with a faint dark edge underneath, so they still read on the palest tiles */
 .cn-x .cn-x-ink{stroke:#fbf8ef}
 .cn-x .cn-x-edge{stroke:#273626;opacity:.22}
-.cn-x-manual .cn-x-ink{stroke-width:10}
-.cn-x-manual .cn-x-edge{stroke-width:14.5}
-.cn-x-auto .cn-x-ink{stroke-width:6.5;opacity:.8}
-.cn-x-auto .cn-x-edge{stroke-width:10;opacity:.13}
+/* x marks you place and x marks placed round a cat look the same */
+.cn-x-manual .cn-x-ink,.cn-x-auto .cn-x-ink{stroke-width:10}
+.cn-x-manual .cn-x-edge,.cn-x-auto .cn-x-edge{stroke-width:14.5}
 .cn-x-preview .cn-x-ink,.cn-x-preview .cn-x-edge{stroke-dasharray:9 8}
 .cn-x-preview .cn-x-ink{stroke-width:6;opacity:.9}
 .cn-x-preview .cn-x-edge{stroke-width:9.5;opacity:.18}

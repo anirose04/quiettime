@@ -39,7 +39,7 @@
     const mouthInk = cat.dark ? '#f3e9d6' : LINE;
     return open + closed +
       `<ellipse cx="25" cy="69" rx="6" ry="3.6" fill="#ef9f9a" opacity="${cat.dark ? .45 : .55}"/><ellipse cx="75" cy="69" rx="6" ry="3.6" fill="#ef9f9a" opacity="${cat.dark ? .45 : .55}"/>` +
-      `<path d="M46.5 64.5h7l-3.5 4z" fill="#e48f8f" stroke="#e48f8f" stroke-width="1.5" stroke-linejoin="round"/>` +
+      `<path d="M44.2 64.6C44.2 61.8 55.8 61.8 55.8 64.6C55.8 66.4 52.4 68.6 50 69.6C47.6 68.6 44.2 66.4 44.2 64.6Z" fill="#e48f8f" stroke="#e48f8f" stroke-width="1.2" stroke-linejoin="round"/>` +
       `<path d="M44 71q3 3 6 0q3 3 6 0" fill="none" stroke="${mouthInk}" stroke-width="2.4" stroke-linecap="round"/>`;
   }
 
