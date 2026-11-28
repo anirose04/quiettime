@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), app=$('#app');const storage={get(k){try{re
 const sites={murdoku:'https://murdoku.com/',nyt:'https://www.nytimes.com/crosswords',murdle:'https://murdle.com/','little-daily':'https://thelittledaily.com/'};
 // the homepage contents: [section, [[id, name]]]
 const collection=[
- ['games',[['sudoku','sudoku'],['minesweeper','minesweeper'],['solitaire','solitaire'],['fruitmerge','fruitmerge'],['dominoes','dominoes'],['tumble','tumble'],['murdoku','murdoku'],['nyt','nyt games'],['murdle','murdle'],['little-daily','the little daily']]],
+ ['games',[['sudoku','sudoku'],['minesweeper','minesweeper'],['solitaire','solitaire'],['fruitmerge','fruitmerge'],['dominoes','dominoes'],['catnap','cat nap'],['tumble','tumble'],['murdoku','murdoku'],['nyt','nyt games'],['murdle','murdle'],['little-daily','the little daily']]],
  ['explore',[['garden','data garden'],['history','the history paper']]]
 ];
 const names=Object.fromEntries(collection.flatMap(([,items])=>items.map(([id,n])=>[id,n])));
@@ -16,6 +16,7 @@ function render(page=(location.hash.slice(1).split('?')[0]||'home')){
  else if(page==='minesweeper')drawMinesweeper();
  else if(page==='fruitmerge')drawFruitmerge();
  else if(page==='dominoes')drawDominoes();
+ else if(page==='catnap')drawCatNap();
  else if(page==='tumble')drawTumble();
  else if(page==='garden')drawGarden();
  else if(page==='history')drawHistory();

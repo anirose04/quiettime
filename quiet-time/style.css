@@ -577,3 +577,77 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
 /* the contents page dateline: today's date, small, at the top right above the nameplate */
 .mast-date{margin:-8px 0 8px;text-align:right;font-family:var(--qt-type);font-size:.82rem;letter-spacing:.04em;color:var(--qt-ink-soft)}
 @media(max-width:650px){.mast-date{text-align:center;margin-top:-4px}}
+
+/* cat nap: a square of soft coloured tiles on the dark green. Inside a region the gaps are
+   bridged in a deeper shade of its colour; between regions the dark board shows through, so a
+   region's edge never depends on colour alone. Controls in the shared typewriter style. */
+.cn{font-family:var(--qt-type)}
+.cn button,.cn select,.cn summary,.cn label{font-family:var(--qt-type)}
+.cn-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--qt-on-green-rule);margin:0 0 12px}
+#cnNew{margin-left:auto}
+.cn-timer{margin-left:4px;font-size:.9rem;color:#f1eedfb3;font-variant-numeric:tabular-nums}
+.cn-rules{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;margin:0 0 4px;font-size:.92rem;color:#f1eedfd9}
+.cn-rules span{white-space:nowrap}
+.cn-rules span:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#afc3a2;margin:0 7px 2px 0;vertical-align:middle}
+.cn-count{margin:0 0 10px;text-align:center;font-size:.85rem;color:#f1eedfa6;font-variant-numeric:tabular-nums}
+.cn-host{display:flex;justify-content:center}
+.cn-board{position:relative;width:min(100%,calc(100svh - 240px),600px);min-width:min(100%,280px);aspect-ratio:1;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cn-board-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cn-plate{fill:#f1eedf}
+.cn-cells{position:absolute;display:grid;grid-template-rows:repeat(var(--n),1fr)}
+.cn-row{display:grid;grid-template-columns:repeat(var(--n),1fr);min-height:0}
+.cn-cell{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;min-width:0;min-height:0;border-radius:13%}
+.cn-cell:after{content:'';position:absolute;inset:4%;border-radius:12%;pointer-events:none}
+.cn-cell:focus-visible{outline:none}
+.cn-cell:focus-visible:after{box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 5px #293b29}
+.cn-cat{width:86%;height:86%;display:block;filter:drop-shadow(0 1px 1px #1c2a1d40)}
+.cn-star{width:76%;height:76%;display:block}
+.cn-x{width:72%;height:72%;display:block}
+.cn-x path{fill:none;stroke-linecap:round}
+/* cream x marks with a faint dark edge underneath, so they still read on the palest tiles */
+.cn-x .cn-x-ink{stroke:#fbf8ef}
+.cn-x .cn-x-edge{stroke:#273626;opacity:.22}
+.cn-x-manual .cn-x-ink{stroke-width:10}
+.cn-x-manual .cn-x-edge{stroke-width:14.5}
+.cn-x-auto .cn-x-ink{stroke-width:6.5;opacity:.8}
+.cn-x-auto .cn-x-edge{stroke-width:10;opacity:.13}
+.cn-x-preview .cn-x-ink,.cn-x-preview .cn-x-edge{stroke-dasharray:9 8}
+.cn-x-preview .cn-x-ink{stroke-width:6;opacity:.9}
+.cn-x-preview .cn-x-edge{stroke-width:9.5;opacity:.18}
+.cn-cell.hint-area:after{box-shadow:inset 0 0 0 2px #fffaf0b3}
+.cn-cell.hint-focus:after{box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 5px #293b29}
+.cn-cell.clash:after{border:2.5px dashed #7d3b4b;inset:7%}
+.cn-board.asleep{--cn-awake:0;--cn-asleep:1}
+.cn-board.asleep .cn-star{filter:drop-shadow(0 0 5px #fff1bf)}
+.cn-board.asleep .cn-cell{cursor:default}
+.cn-done{margin:12px auto 0;text-align:center}
+.cn-done-title{margin:0 0 8px;font-size:1.05rem;color:var(--qt-on-green)}
+.cn-done-time{margin-left:8px;font-size:.85rem;color:#f1eedfa6;font-variant-numeric:tabular-nums}
+.cn-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:14px}
+.cn-mode{display:inline-flex;align-items:center;gap:6px;margin-right:6px}
+.cn-mode-label{font-size:.88rem;color:#f1eedfb3}
+.cn-tools .pill{min-height:40px;min-width:48px}
+.cn-tools .pill:disabled{opacity:.4;cursor:default}
+.cn-hint{max-width:600px;margin:12px auto 0;padding:10px 14px;border:1px solid var(--qt-on-green-rule);border-radius:2px}
+.cn-hint-text{margin:0 0 8px;line-height:1.5;font-size:.95rem}
+.cn-hint-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cn-loading{color:#e9efe1;padding:80px 10px;text-align:center}
+.cn-more{max-width:600px;margin:14px auto 0;font-size:.92rem;color:#e3eadc}
+.cn-more+.cn-more{margin-top:6px}
+.cn-more summary{cursor:pointer;color:var(--qt-on-green)}
+.cn-settings{display:flex;flex-direction:column;gap:8px;padding:10px 2px 4px}
+.cn-settings label{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:.92rem}
+.cn-settings input{width:18px;height:18px;accent-color:#afc3a2;margin:0}
+.cn-help{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.cn-help li{margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){.cn-board{--cn-dur:0s}}
+@media (max-width:650px){
+  .cn-rules{font-size:.82rem}
+  .cn-rules{gap:2px 14px}
+  .cn-mode-label{display:none}
+  .cn-board{width:100%}
+  .cn-tools{gap:6px;margin-top:10px}
+  .cn-tools{gap:5px}
+  .cn-tools .pill{padding:7px 9px;min-width:0}
+  .cn-mode{margin-right:2px}
+}
