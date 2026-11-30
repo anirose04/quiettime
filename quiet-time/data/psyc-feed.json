@@ -4,7 +4,7 @@
  "window_days": 365,
  "about": "Every item here was read before publication: the title and abstract, checked against the paper's Crossref record. The full papers were not read unless a decision in review/decisions.json says so. abstract is the authors' own text under an open licence.",
  "counts": {
-  "items": 82
+  "items": 75
  },
  "items": [
   {
@@ -508,31 +508,6 @@
    "first_seen": "2026-11-08"
   },
   {
-   "id": "doi:10.1162/opmi.a.399",
-   "doi": "10.1162/opmi.a.399",
-   "openalex": "W7215810645",
-   "title": "Preschoolers Can Coordinate With Each Other to Communicate About Novel Referents",
-   "category": "cognitive",
-   "status": "journal article",
-   "authors": [
-    "Veronica Boyce",
-    "Robert Zane Sparks",
-    "Michael C. Frank"
-   ],
-   "author_count": 3,
-   "source": "Open Mind",
-   "date": "2026-09-30",
-   "abstract": "Learning language requires learning not only the content of language, but also how to use language to communicate. Iterated reference games provide a window into such skills, requiring sustained interactive communication as participants converge on mutually understandable names for initially novel referents. Some early experiments are interpreted as evidence that 4–5-year-old children cannot converge on the mutually understandable names needed to succeed in an iterated reference game. Here, we revisit young children’s referential communicative abilities using a simpler, child-friendly version of the iterated reference game paradigm. Across 4 experiments and 82 pairs of children (N = 158), we found that 4–5-year-olds could successfully establish reference with each other. Children were 81% accurate, and they often used descriptions similar to their partner’s. These findings suggest that children’s capacity to construct effective referring expressions in novel contexts emerges earlier than previously thought, consistent with the view that children show early pragmatic competence in supportive contexts.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1162/opmi.a.399",
-    "landing": "https://doi.org/10.1162/opmi.a.399",
-    "oa": "https://doi.org/10.1162/opmi.a.399"
-   },
-   "cites_collection": [],
-   "first_seen": "2026-11-08"
-  },
-  {
    "id": "doi:10.1162/opmi.a.398",
    "doi": "10.1162/opmi.a.398",
    "openalex": "W7215079125",
@@ -791,30 +766,6 @@
    "first_seen": "2026-11-08"
   },
   {
-   "id": "doi:10.1177/19485506261498257",
-   "doi": "10.1177/19485506261498257",
-   "openalex": "W7223446242",
-   "title": "The Effect of Nonbinary Pronouns on Job Candidate Evaluations",
-   "category": "social",
-   "status": "journal article",
-   "authors": [
-    "Yasin Koç",
-    "Jojanneke van der Toorn"
-   ],
-   "author_count": 2,
-   "source": "Social Psychological and Personality Science",
-   "date": "2026-10-23",
-   "abstract": "The increasing visibility of pronouns in professional settings raises questions about their influence on workplace outcomes, one of which is candidate evaluations in hiring. This study investigates how including pronouns on CVs affects evaluations of job candidates, focusing on competence, likeability, and suitability. In two preregistered, between-subject experiments ( N total = 408), we tested whether nonbinary pronouns (they/them) impact these evaluations differently compared with binary pronouns (he/him) or the absence of pronouns. Participants reviewed a job description and evaluated CVs with manipulated pronouns. Results showed a significant negative effect of nonbinary pronouns on candidate evaluations (Study 2), particularly among individuals with higher levels of prejudice (both studies). These findings highlight the challenges of gender identity expression in job applications and underscore the need to address biases in hiring practices to promote workplace equality.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1177/19485506261498257",
-    "landing": "https://doi.org/10.1177/19485506261498257",
-    "oa": "https://doi.org/10.1177/19485506261498257"
-   },
-   "cites_collection": [],
-   "first_seen": "2026-11-08"
-  },
-  {
    "id": "doi:10.1111/bjso.70115",
    "doi": "10.1111/bjso.70115",
    "openalex": "W7201958997",
@@ -870,33 +821,6 @@
     "doi": "https://doi.org/10.1111/bjso.70109",
     "landing": "https://doi.org/10.1111/bjso.70109",
     "oa": "https://doi.org/10.1111/bjso.70109"
-   },
-   "cites_collection": [],
-   "first_seen": "2026-11-08"
-  },
-  {
-   "id": "doi:10.1177/19485506261490145",
-   "doi": "10.1177/19485506261490145",
-   "openalex": "W7220906947",
-   "title": "Reciprocal Longitudinal Associations Between Psychological Entitlement and Women’s Benevolent Sexism and Men’s Hostile Sexism: Evidence From a 13-Year RI-CLPM",
-   "category": "social",
-   "status": "journal article",
-   "authors": [
-    "Kieren James Lilly",
-    "Eden V. Clarke",
-    "Matthew D. Hammond",
-    "Nickola Christine Overall",
-    "Chris G. Sibley"
-   ],
-   "author_count": 5,
-   "source": "Social Psychological and Personality Science",
-   "date": "2026-10-08",
-   "abstract": "Prior research suggests that psychological entitlement differentially predicts women’s benevolent sexism and men’s hostile sexism. However, few studies examine these associations longitudinally, and none have tested whether sexism similarly predicts psychological entitlement over time. Our pre-registered study used random intercept cross-lagged panel modelling to test reciprocal longitudinal associations between psychological entitlement and sexism using 14 waves of a large nationwide panel sample ( N = 72,039; women = 62.8%). For women, within-person increases in psychological entitlement predicted within-person increases in both benevolent and hostile sexism. For men, within-person increases in psychological entitlement predicted within-person increases in hostile sexism but not benevolent sexism over time. Critically, these associations were bidirectional among both women and men. The results highlight the potential psychological allure of benevolent and hostile sexism for women and men and illustrate that endorsing sexism may contribute to the status insecurities that sexism promises to resolve.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1177/19485506261490145",
-    "landing": "https://doi.org/10.1177/19485506261490145",
-    "oa": "https://doi.org/10.1177/19485506261490145"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -977,32 +901,6 @@
     "doi": "https://doi.org/10.1002/ejsp.70106",
     "landing": "https://doi.org/10.1002/ejsp.70106",
     "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ejsp.70106"
-   },
-   "cites_collection": [],
-   "first_seen": "2026-11-08"
-  },
-  {
-   "id": "doi:10.1177/01461672261476739",
-   "doi": "10.1177/01461672261476739",
-   "openalex": "W7204828108",
-   "title": "Intergroup Competition Promotes Intragroup Cooperation: A Meta-Analysis of Social Dilemmas",
-   "category": "social",
-   "status": "journal article",
-   "authors": [
-    "Tycho van Tartwijk",
-    "Angelo Romano",
-    "Letícia Rettore Micheli",
-    "Daniel P. Balliet"
-   ],
-   "author_count": 4,
-   "source": "Personality and Social Psychology Bulletin",
-   "date": "2026-08-31",
-   "abstract": "Current theories pose that intergroup competition elevates intragroup cooperation and put forward hypotheses about conditions that increase the magnitude of this effect. Here, we report a preregistered meta-analysis of studies using experimental games that manipulate the presence of intergroup competition and its effect on intragroup cooperation. Our investigation reveals the overall direction and magnitude of the effect, which addresses mixed empirical findings. We identified 25 articles to meet inclusion criteria, which yielded 70 effect sizes. A multilevel random effects model revealed a medium positive effect of intergroup competition on intragroup cooperation ( g = .677, N = 6,051). Studies involving intergroup competition with interdependence produced a strong effect, whereas this effect was weaker for studies without interdependence. Our findings present meta-analytic evidence that intergroup competition promotes intragroup cooperation and identify opportunities for future research.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1177/01461672261476739",
-    "landing": "https://doi.org/10.1177/01461672261476739",
-    "oa": "https://doi.org/10.1177/01461672261476739"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -1117,30 +1015,6 @@
    "first_seen": "2026-11-08"
   },
   {
-   "id": "doi:10.1177/01461672261493645",
-   "doi": "10.1177/01461672261493645",
-   "openalex": "W7212412311",
-   "title": "Helpful and in Danger: Attributes and Correlates of Perceived Occupational Heroism",
-   "category": "social",
-   "status": "journal article",
-   "authors": [
-    "Jean Monéger",
-    "Roger Giner‐Sorolla"
-   ],
-   "author_count": 2,
-   "source": "Personality and Social Psychology Bulletin",
-   "date": "2026-10-26",
-   "abstract": "Some occupations such as firefighters are described as heroic, while others, such as healthcare workers, are applauded as “heroes” in crises. In two preregistered correlational studies conducted on representative U.K. samples, we evaluated theory-based attributes of occupational heroism, and its relationship to specific policy-relevant attitudes toward occupations. In Study 1 ( N = 430), we confirmed that occupational heroism relates to the perceived helpfulness and risk exposure of workers. In Study 2 ( N = 840), we further showed that occupational heroism is associated with a moral shield: workers’ hero status correlates with decreased acceptability of criticism toward them, and increased support for deregulating them and protecting them from punishment for rule-breaking. Unlike previous findings suggesting a willingness to exploit heroized workers, heroism correlated with increased gratitude toward workers, support for their demands, and perception that they are vulnerable. Societal consequences and relevance for policy-making are discussed.",
-   "abstract_license": "cc-by-nc",
-   "links": {
-    "doi": "https://doi.org/10.1177/01461672261493645",
-    "landing": "https://doi.org/10.1177/01461672261493645",
-    "oa": "https://doi.org/10.1177/01461672261493645"
-   },
-   "cites_collection": [],
-   "first_seen": "2026-11-08"
-  },
-  {
    "id": "doi:10.1016/j.jesp.2026.104997",
    "doi": "10.1016/j.jesp.2026.104997",
    "openalex": "W7207524554",
@@ -1240,32 +1114,6 @@
    "first_seen": "2026-11-08"
   },
   {
-   "id": "doi:10.1177/01461672261470131",
-   "doi": "10.1177/01461672261470131",
-   "openalex": "W4412870048",
-   "title": "Seeing to Connect: How Visual and Auditory Channels Shape Empathic Interactions",
-   "category": "social",
-   "status": "journal article",
-   "authors": [
-    "Shir Genzer",
-    "Yonat Rum",
-    "Ulrike M. Krämer",
-    "Anat Perry"
-   ],
-   "author_count": 4,
-   "source": "Personality and Social Psychology Bulletin",
-   "date": "2026-08-11",
-   "abstract": "This research examines how visual and auditory channels affect empathic interactions from the perspectives of the listener (the empathy provider), the storyteller (the empathy recipient), and the shared dyadic experience. Across three pre-registered studies ( N = 710), storytellers shared emotional experiences with listeners through online video calls, with cameras on or off. Study 1 examined empathic accuracy, attentiveness, empathy, and togetherness. Study 2 replicated these findings and extended them to emotional congruency. Study 3 introduced vocal responsiveness, positivity resonance, and prosocial behavior. Auditory information alone was sufficient for listeners to accurately identify storytellers’ emotions and to maintain high self-reported attentiveness and empathy. However, visual information shaped how storytellers perceived their listeners, and was key to creating shared positive emotions, we-ness, and mutual care, and appeared to enhance prosocial behavior. These findings suggest that while hearing each other might suffice for information sharing, optimal empathic connection requires seeing and being seen.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1177/01461672261470131",
-    "landing": "https://doi.org/10.1177/01461672261470131",
-    "oa": "https://doi.org/10.1177/01461672261470131"
-   },
-   "cites_collection": [],
-   "first_seen": "2026-11-08"
-  },
-  {
    "id": "doi:10.1177/01461672261461318",
    "doi": "10.1177/01461672261461318",
    "openalex": "W7168146347",
@@ -1286,31 +1134,6 @@
     "doi": "https://doi.org/10.1177/01461672261461318",
     "landing": "https://doi.org/10.1177/01461672261461318",
     "oa": "https://doi.org/10.1177/01461672261461318"
-   },
-   "cites_collection": [],
-   "first_seen": "2026-11-08"
-  },
-  {
-   "id": "doi:10.1177/19485506261491193",
-   "doi": "10.1177/19485506261491193",
-   "openalex": "W7220971416",
-   "title": "Objectified and Opting Out: How Experiencing Objectification Steers Students Away From Challenging Careers",
-   "category": "social",
-   "status": "journal article",
-   "authors": [
-    "Jingyu Zhang",
-    "Lei Cheng",
-    "Xijing Wang"
-   ],
-   "author_count": 3,
-   "source": "Social Psychological and Personality Science",
-   "date": "2026-10-08",
-   "abstract": "While the psychological consequences of experiencing objectification are well-documented, its impact on early career decision-making remains largely unexplored. To address this gap, we investigated whether being objectified steers college students away from challenging jobs. Across six studies ( N = 1,584), we found consistent evidence that experiencing objectification leads students to “opt out” and avoid challenging jobs. Correlational data showed that students’ experiences of being objectified were associated with their challenge avoidance in intended (Pilot Study) and actual (Study 1) career decisions. In Study 2, we experimentally manipulated objectification and found that participants in the objectification condition showed greater avoidance of challenging jobs. Study 3 showed that this relationship was mediated by reduced perceived control. Studies 4a and 4b further validated this mediating role by using a causal chain design. Our findings shed light on the social cognitive factors that influence career decision-making.",
-   "abstract_license": "cc-by-nc",
-   "links": {
-    "doi": "https://doi.org/10.1177/19485506261491193",
-    "landing": "https://doi.org/10.1177/19485506261491193",
-    "oa": "https://doi.org/10.1177/19485506261491193"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -2155,5 +1978,5 @@
    "first_seen": "2026-11-08"
   }
  ],
- "last_refreshed": "2026-11-23T19:13:40.166Z"
+ "last_refreshed": "2026-11-30T20:13:22.299Z"
 }

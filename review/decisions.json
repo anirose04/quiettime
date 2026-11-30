@@ -176,13 +176,6 @@
    "date": "2026-11-09",
    "reader": "Claude"
   },
-  "doi:10.1162/opmi.a.399": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "ec3cc3b18e243516",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
   "doi:10.1162/opmi.a.398": {
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
@@ -316,13 +309,6 @@
    "date": "2026-11-09",
    "reader": "Claude"
   },
-  "doi:10.1177/19485506261498257": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "b2c9c6bdc08e7eed",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
   "doi:10.1111/bjso.70115": {
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
@@ -334,13 +320,6 @@
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
    "fingerprint": "b0f32855961d8bf6",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1177/19485506261490145": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "4d033813a72e9ddd",
    "date": "2026-11-09",
    "reader": "Claude"
   },
@@ -362,13 +341,6 @@
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
    "fingerprint": "45046a29bdb5cad5",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1177/01461672261476739": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "edcabaee059ffc39",
    "date": "2026-11-09",
    "reader": "Claude"
   },
@@ -397,13 +369,6 @@
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
    "fingerprint": "433556dce897aeda",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1177/01461672261493645": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "2219b1125ea238c3",
    "date": "2026-11-09",
    "reader": "Claude"
   },
@@ -442,13 +407,6 @@
    "date": "2026-11-09",
    "reader": "Claude"
   },
-  "doi:10.1177/01461672261470131": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "71160ecf5a311d45",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
   "doi:10.1073/pnas.2623939123": {
    "decision": "reject",
    "reason": "honeybee gene networks, not psychology",
@@ -460,13 +418,6 @@
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
    "fingerprint": "8853cdc02925a080",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1177/19485506261491193": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "c880340e0d7fee79",
    "date": "2026-11-09",
    "reader": "Claude"
   },
@@ -614,13 +565,6 @@
    "decision": "reject",
    "reason": "too technical to be a good read",
    "fingerprint": "473c749ba75f3354",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1111/bjep.70134": {
-   "decision": "reject",
-   "reason": "conceptual framework, not a finding",
-   "fingerprint": "70006aa6353aaf3c",
    "date": "2026-11-09",
    "reader": "Claude"
   },
@@ -864,13 +808,6 @@
    "date": "2026-11-09",
    "reader": "Claude"
   },
-  "doi:10.1111/1468-0424.70052": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "03374fd5d7b3a177",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
   "doi:10.1017/mdh.2025.10030": {
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
@@ -878,38 +815,10 @@
    "date": "2026-11-09",
    "reader": "Claude"
   },
-  "doi:10.1017/s0018246x26101848": {
-   "decision": "reject",
-   "reason": "the abstract field holds scraped article text",
-   "fingerprint": "df9af870fc45fde8",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
   "doi:10.1017/s0018246x26102167": {
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
    "fingerprint": "93095a025941d900",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1017/s0010417526100693": {
-   "decision": "accept",
-   "basis": "title and abstract read; record checked on Crossref",
-   "fingerprint": "b1cee3a450f972b7",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1093/ehr/ceag229": {
-   "decision": "reject",
-   "reason": "review essay; the abstract field holds a garbled scrape of the whole text",
-   "fingerprint": "5096ddbf304deeee",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1017/s0018246x26101836": {
-   "decision": "reject",
-   "reason": "the abstract field holds scraped article text",
-   "fingerprint": "25ac072bfcd1ebf8",
    "date": "2026-11-09",
    "reader": "Claude"
   },
@@ -959,13 +868,6 @@
    "decision": "accept",
    "basis": "title and abstract read; record checked on Crossref",
    "fingerprint": "de281dffd4a23e97",
-   "date": "2026-11-09",
-   "reader": "Claude"
-  },
-  "doi:10.1017/s0026749x26102297": {
-   "decision": "reject",
-   "reason": "contemporary ethnography, not history",
-   "fingerprint": "26705cea384d4fcf",
    "date": "2026-11-09",
    "reader": "Claude"
   },

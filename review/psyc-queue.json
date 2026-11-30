@@ -375,7 +375,7 @@
    "author_count": 5,
    "source": "Cognitive Research Principles and Implications",
    "date": "2026-11-14",
-   "abstract": "We investigate the impact of a cognitive intervention on the anchoring effect in the context of criminal justice, where public prosecutors’ sentencing recommendations influence judicial decisions. We predicted that prompting judges to engage in more deliberative thinking about the prosecutor’s demand would reduce its influence on sentencing decisions. We conducted an experiment on French professional judges ( N = 139) where they evaluated a criminal case in which the prosecutor’s sentencing demands served as anchors. As expected, we found judges exhibited an anchoring effect: they pronounced more severe sentences after high (vs. low) demands from the prosecutor. The cognitive intervention consisted in asking judges to consider an alternative, that is, to generate arguments supporting both the proposed sentence and an opposite (lower or higher) sentence. This intervention substantially reduced the anchoring effect. These findings suggest that judges may rely on the prosecutor’s demands when making sentencing decisions but can be prompted to engage in more deliberative processing. Although these findings should be considered exploratory given the use of a single vignette and the incomplete randomization of experimental conditions across sessions, they suggest that prompting judges to consider alternative sentencing arguments may help reduce the influence of anchoring on judicial decisions. Such simple, effective procedural safeguards may help courts promote fair sentencing.",
+   "abstract": "We investigate the impact of a cognitive intervention on the anchoring effect in the context of criminal justice, where public prosecutors’ sentencing recommendations influence judicial decisions. We predicted that prompting judges to engage in more deliberative thinking about the prosecutor’s demand would reduce its influence on sentencing decisions. We conducted an experiment on French professional judges (N = 139) where they evaluated a criminal case in which the prosecutor’s sentencing demands served as anchors. As expected, we found judges exhibited an anchoring effect: they pronounced more severe sentences after high (vs. low) demands from the prosecutor. The cognitive intervention consisted in asking judges to consider an alternative, that is, to generate arguments supporting both the proposed sentence and an opposite (lower or higher) sentence. This intervention substantially reduced the anchoring effect. These findings suggest that judges may rely on the prosecutor’s demands when making sentencing decisions but can be prompted to engage in more deliberative processing. Although these findings should be considered exploratory given the use of a single vignette and the incomplete randomization of experimental conditions across sessions, they suggest that prompting judges to consider alternative sentencing arguments may help reduce the influence of anchoring on judicial decisions. Such simple, effective procedural safeguards may help courts promote fair sentencing.",
    "abstract_license": "cc-by",
    "links": {
     "doi": "https://doi.org/10.1186/s41235-026-00772-4",
@@ -447,7 +447,7 @@
    "author_count": 2,
    "source": "Open Mind",
    "date": "2026-11-01",
-   "abstract": "Contextual predictability shapes how we choose and encode words in production. The effects of a word’s predictability given preceding or past context are generally well-understood in both production and comprehension, but studies of naturalistic production have also revealed a poorly understood yet robust backward predictability effect of a word given only its future context, which may be linked to future planning. Across two studies of naturalistic speech, we revisit backward predictability using improved operationalizations, introducing Conditional Pointwise Mutual Information (conditional PMI), a conceptually motivated information-theoretic measure that quantifies the information shared between a word and the future sequence under the constraints imposed by the past context. Study 1 shows that this measure reproduces predictability effects of future context on phonetic reduction while remaining non-redundant with backward predictability. Study 2 moves from reduction to word choice, examining substitution errors within a novel generative framework that models lexical and contextual influences to predict the identity of the word that surfaces as an error. Within this framework, we find that past-conditioned predictability increases likelihood of erroneous selection, whereas future-conditioned predictability reduces it. In predicting error identity, conditional PMI emerges as the strongest contextual predictor, subsuming backward predictability. Together, these findings illuminate how past and future context shape word choice and encoding, linking contextual predictability to mechanisms of incremental planning in sentence production.",
+   "abstract": "Contextual predictability shapes how we choose and encode words in production. The effects of a word's predictability given preceding or past context are generally well-understood in both production and comprehension, but studies of naturalistic production have also revealed a poorly understood yet robust backward predictability effect of a word given only its future context, which may be linked to future planning. Across two studies of naturalistic speech, we revisit backward predictability using improved operationalizations, introducing Conditional Pointwise Mutual Information (conditional PMI), a conceptually motivated information-theoretic measure that quantifies the information shared between a word and the future sequence under the constraints imposed by the past context. Study 1 shows that this measure reproduces predictability effects of future context on phonetic reduction while remaining non-redundant with backward predictability. Study 2 moves from reduction to word choice, examining substitution errors within a novel generative framework that models lexical and contextual influences to predict the identity of the word that surfaces as an error. Within this framework, we find that past-conditioned predictability increases likelihood of erroneous selection, whereas future-conditioned predictability reduces it. In predicting error identity, conditional PMI emerges as the strongest contextual predictor, subsuming backward predictability. Together, these findings illuminate how past and future context shape word choice and encoding, linking contextual predictability to mechanisms of incremental planning in sentence production.",
    "abstract_license": "cc-by",
    "links": {
     "doi": "https://doi.org/10.1162/opmi.a.397",
@@ -594,7 +594,7 @@
    "author_count": 2,
    "source": "Proceedings of the National Academy of Sciences",
    "date": "2026-11-13",
-   "abstract": "Whether and how people approach social interactions hinges on how they expect others to respond. Extensive social psychology research suggests that people are inaccurate interpersonal perceivers, overestimating negative responses (e.g., discomfort) and underestimating positive responses (e.g., appreciation) across a variety of social situations. However, this conclusion is based almost exclusively on mean-level bias analyses that obscure the dyadic nature of interpersonal judgment and rely on a narrow conceptualization of interpersonal accuracy. Leveraging research on favor-asking and anticipated compliance as an exemplar, we demonstrate that interpersonal accuracy takes multiple theoretically distinct forms, and that the prevailing conclusion that people misunderstand their influence over others—because they tend to underestimate compliance—is likely overgeneralized. Across four studies (13,196 directed dyadic ratings), we show that people accurately differentiate between who will comply with their favor requests (dyadic meta-accuracy) despite the average tendency to underestimate compliance (mean-level bias). This pattern emerged for specific and general favor requests, among well- and newly-acquainted individuals, and beyond what could be expected due to self-projection. Through this dyadic lens, people are highly adept judges of their influence over others, as they are able to target their requests toward individuals who are uniquely likely to acquiesce to them—and can avoid wasting time on those who are not. Thus, our research refines existing implications for how people approach asking for favors. More broadly, by aligning theory, measurement, and level of analysis, our studies elucidate the need for greater theoretical precision and empirical breadth in interpersonal accuracy research.",
+   "abstract": "Whether and how people approach social interactions hinges on how they expect others to respond. Extensive social psychology research suggests that people are inaccurate interpersonal perceivers, overestimating negative responses (e.g., discomfort) and underestimating positive responses (e.g., appreciation) across a variety of social situations. However, this conclusion is based almost exclusively on mean-level bias analyses that obscure the dyadic nature of interpersonal judgment and rely on a narrow conceptualization of interpersonal accuracy. Leveraging research on favor-asking and anticipated compliance as an exemplar, we demonstrate that interpersonal accuracy takes multiple theoretically distinct forms, and that the prevailing conclusion that people misunderstand their influence over others-because they tend to underestimate compliance-is likely overgeneralized. Across four studies (13,196 directed dyadic ratings), we show that people accurately differentiate between who will comply with their favor requests (dyadic meta-accuracy) despite the average tendency to underestimate compliance (mean-level bias). This pattern emerged for specific and general favor requests, among well- and newly-acquainted individuals, and beyond what could be expected due to self-projection. Through this dyadic lens, people are highly adept judges of their influence over others, as they are able to target their requests toward individuals who are uniquely likely to acquiesce to them-and can avoid wasting time on those who are not. Thus, our research refines existing implications for how people approach asking for favors. More broadly, by aligning theory, measurement, and level of analysis, our studies elucidate the need for greater theoretical precision and empirical breadth in interpersonal accuracy research.",
    "abstract_license": "cc-by",
    "links": {
     "doi": "https://doi.org/10.1073/pnas.2611952123",
@@ -624,7 +624,7 @@
    "author_count": 6,
    "source": "Personality and Social Psychology Bulletin",
    "date": "2026-08-29",
-   "abstract": "Contrary to perceived tensions between addressing present and future societal needs, we find that present-day poverty and inequality are deeply connected with attitudes toward far-future welfare at both societal and individual levels. Study 1 (144 countries) shows that poorer, more unequal nations score lower on indices of intergenerational concern and farsighted policies. Study 2 (34 countries, N = 123,502) shows that subjective socioeconomic status (SES) predicts greater obligation to sacrifice for future lives, especially in nations with less inequality. In Study 3 ( N = 1,264 Americans), individuals randomly assigned more resources allocate more to future generations, though not proportionately more. Replicating Studies 1 and 2, real-world SES predicts higher donations beyond situational framings. Thus, combatting present-day societal challenges may be key to increasing concern and action for humanity’s future.",
+   "abstract": "Contrary to perceived tensions between addressing present and future societal needs, we find that present-day poverty and inequality are deeply connected with attitudes toward far-future welfare at both societal and individual levels. Study 1 (144 countries) shows that poorer, more unequal nations score lower on indices of intergenerational concern and farsighted policies. Study 2 (34 countries, N = 123,502) shows that subjective socioeconomic status (SES) predicts greater obligation to sacrifice for future lives, especially in nations with less inequality. In Study 3 (N = 1,264 Americans), individuals randomly assigned more resources allocate more to future generations, though not proportionately more. Replicating Studies 1 and 2, real-world SES predicts higher donations beyond situational framings. Thus, combatting present-day societal challenges may be key to increasing concern and action for humanity's future.",
    "abstract_license": "cc-by",
    "links": {
     "doi": "https://doi.org/10.1177/01461672261469612",
@@ -841,12 +841,12 @@
    "authors": [
     "Olivia Crawford",
     "Phoebe E. McKenna-Plumley",
-    "Tanja Gerlach"
+    "Tanja M. Gerlach"
    ],
    "author_count": 3,
    "source": "Social Psychological and Personality Science",
    "date": "2026-10-22",
-   "abstract": "Declining fertility rates and growing numbers of adults forgoing parenthood highlight the need to understand how social integration differs across reproductive status groups. Yet most research treats non-parents as a homogeneous group, overlooking differences among the childfree, childless, undecided, ambivalent and not-yet-parents. Using an egocentric network approach, we examined structural and quality-related characteristics of support networks across six reproductive status groups ( N = 797; aged 18–86 years; 62% based in the United Kingdom/United States). Parents had smaller support networks but more close-knit relationships, suggesting a quality-quantity trade-off. Childfree adults showed relatively stable network sizes across age, while not-yet-parents and undecided participants’ networks more closely resembled parents. Age-related patterns hint at midlife as a dynamic period of network change. Our findings highlight the importance of distinguishing between non-parent groups, with implications for social ageing, wellbeing and support interventions, while discrepancies with prior studies raise questions about possible methodological artefacts in network elicitation.",
+   "abstract": "Declining fertility rates and growing numbers of adults forgoing parenthood highlight the need to understand how social integration differs across reproductive status groups. Yet most research treats non-parents as a homogeneous group, overlooking differences among the childfree, childless, undecided, ambivalent and not-yet-parents. Using an egocentric network approach, we examined structural and quality-related characteristics of support networks across six reproductive status groups (N = 797; aged 18–86 years; 62% based in the United Kingdom/United States). Parents had smaller support networks but more close-knit relationships, suggesting a quality-quantity trade-off. Childfree adults showed relatively stable network sizes across age, while not-yet-parents and undecided participants’ networks more closely resembled parents. Age-related patterns hint at midlife as a dynamic period of network change. Our findings highlight the importance of distinguishing between non-parent groups, with implications for social ageing, wellbeing and support interventions, while discrepancies with prior studies raise questions about possible methodological artefacts in network elicitation.",
    "abstract_license": "cc-by",
    "links": {
     "doi": "https://doi.org/10.1177/19485506261496101",
@@ -899,7 +899,7 @@
    "author_count": 4,
    "source": "Social Psychological and Personality Science",
    "date": "2026-08-12",
-   "abstract": "Although partner similarity in demographics, personal values, and personality has been well studied, little is known about partner similarity in aesthetic dispositions. Music preferences offer a particularly promising lens for examining this question because they function as powerful social signals that individuals seem to consider when forming relationships, for example, by showcasing their favorite music on dating apps. Across three studies and a mini meta-analysis, we assessed the profile similarity in couples’ music preferences ( N couples = 309, primarily young adults) using both genre-based and artist-based methods, and compared these similarities with those observed for personal values and Big Five personality traits. Couples consistently demonstrated greater similarity in music preferences than pseudo-couples, and these effects exceeded those observed for values and personality traits. In addition, some analyses indicated small to modest positive associations between music preference similarity and relationship outcomes. These findings provide an initial demonstration of partner similarity in music preferences and its potential implications for relationship quality.",
+   "abstract": "Although partner similarity in demographics, personal values, and personality has been well studied, little is known about partner similarity in aesthetic dispositions. Music preferences offer a particularly promising lens for examining this question because they function as powerful social signals that individuals seem to consider when forming relationships, for example, by showcasing their favorite music on dating apps. Across three studies and a mini meta-analysis, we assessed the profile similarity in couples’ music preferences (N couples = 309, primarily young adults) using both genre-based and artist-based methods, and compared these similarities with those observed for personal values and Big Five personality traits. Couples consistently demonstrated greater similarity in music preferences than pseudo-couples, and these effects exceeded those observed for values and personality traits. In addition, some analyses indicated small to modest positive associations between music preference similarity and relationship outcomes. These findings provide an initial demonstration of partner similarity in music preferences and its potential implications for relationship quality.",
    "abstract_license": "cc-by-nc",
    "links": {
     "doi": "https://doi.org/10.1177/19485506261472146",
@@ -1180,7 +1180,7 @@
     "Kenza Elass",
     "Germain Gauthier",
     "Debora Nozza",
-    "Paola Antonia Profeta"
+    "Paola Profeta"
    ],
    "author_count": 4,
    "source": "Proceedings of the National Academy of Sciences",
@@ -1394,7 +1394,7 @@
    "status": "journal article",
    "authors": [
     "Angus F. Chapman",
-    "Lauren Clare Bell",
+    "Lauren Bell",
     "Bradley Duchaine",
     "Tirta Susilo"
    ],
@@ -1599,7 +1599,7 @@
   {
    "id": "doi:10.1037/pspp0000600",
    "doi": "10.1037/pspp0000600",
-   "openalex": "W4412961618",
+   "openalex": "W4409383013",
    "title": "Speaking of gender: Language genderedness and its association with gender differences in personality across 48 languages.",
    "category": "social",
    "status": "journal article",
@@ -1610,7 +1610,7 @@
    "author_count": 2,
    "source": "Journal of Personality and Social Psychology",
    "date": "2026-09-01",
-   "abstract": "Previous studies have suggested that personality assessments can be influenced by the language people speak. Therefore, gendered ways of thinking, feeling and behaving may be associated with gendered structures encoded in different languages. Here, we study the association be-tween gender differences in personality traits as measured by the IPIP-NEO (n = 755,307; rep-resenting 48 languages from 122 countries, with English being the language of assessment and therefore held constant) and the genderedness of languages as rated by experts, estimated by word embedding models on large-scale text corpora from movie subtitles and Wikipedia, and rated by large language models such as ChatGPT, Gemini and DeepSeek. Consistent across all measures of language genderedness, more gendered languages were associated with stronger gender differences in personality traits compared to less gendered languages (r = 0.51 to 0.59), suggesting that language might influence people’s self-concept in terms of their gender.",
+   "abstract": "Previous studies have suggested that personality assessments can be influenced by the language people speak. Therefore, gendered ways of thinking, feeling, and behaving may be associated with gendered structures encoded in different languages. Here, we study the association between gender differences in personality traits as measured by the IPIP-NEO-120 (n = 755,307; representing 48 languages from 122 countries, with English being the language of assessment and therefore held constant) and the genderedness of languages as rated by experts, estimated by word-embedding models on large-scale text corpora from movie subtitles and Wikipedia, and rated by large language models such as ChatGPT-5.2, Gemini 2.5 Pro, and DeepSeek-V3.2. Consistent across all measures of language genderedness, more gendered languages were associated with stronger gender differences in personality traits compared to less gendered languages (r = .51-.59), suggesting that language might influence people's self-concept in terms of their gender. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
    "abstract_license": "cc-by",
    "links": {
     "doi": "https://doi.org/10.1037/pspp0000600",
@@ -1717,7 +1717,7 @@
    "author_count": 3,
    "source": "Personality and Social Psychology Bulletin",
    "date": "2026-08-12",
-   "abstract": "Meat consumption contributes to climate change and has become a moralized issue. People may face moral criticism for meat consumption. Building on the central role of morality in person evaluation, this research tested the hypotheses that moral (vs. competence) and public (vs. private) criticism received online would elicit greater defensiveness among meat-eaters. Study 1 ( N = 307) supported the hypothesis that moral criticism heightened defensive responses (e.g. sensitivity, derogation, and avoidance). Study 2 ( N = 316) showed, unexpectedly, that private criticism led to greater defensiveness, potentially due to its “personal” nature. Further analysis revealed that the effects of moral framing and private criticism were mediated by perceived moral devaluation. Defensive responses were also generally stronger among individuals higher in narcissistic rivalry. In addition, perceived moral devaluation predicted lower intention to reduce meat consumption. Public messaging aimed at reducing meat consumption should avoid moral framing and personal-sounding negative feedback to minimize defensive responses.",
+   "abstract": "Meat consumption contributes to climate change and has become a moralized issue. People may face moral criticism for meat consumption. Building on the central role of morality in person evaluation, this research tested the hypotheses that moral (vs. competence) and public (vs. private) criticism received online would elicit greater defensiveness among meat-eaters. Study 1 (N = 307) supported the hypothesis that moral criticism heightened defensive responses (e.g. sensitivity, derogation, and avoidance). Study 2 (N = 316) showed, unexpectedly, that private criticism led to greater defensiveness, potentially due to its \"personal\" nature. Further analysis revealed that the effects of moral framing and private criticism were mediated by perceived moral devaluation. Defensive responses were also generally stronger among individuals higher in narcissistic rivalry. In addition, perceived moral devaluation predicted lower intention to reduce meat consumption. Public messaging aimed at reducing meat consumption should avoid moral framing and personal-sounding negative feedback to minimize defensive responses.",
    "abstract_license": "cc-by-nc",
    "links": {
     "doi": "https://doi.org/10.1177/01461672261472608",
@@ -1851,7 +1851,7 @@
    "author_count": 3,
    "source": "npj Science of Learning",
    "date": "2026-08-28",
-   "abstract": "College mathematics courses often act as gatekeepers to studies in science, technology, engineering, and mathematics (STEM). Increasing student performance in these courses is highly important to meet STEM workforce demand. We investigated whether interleaved and spaced homework sets, where problems on different topics are mixed across multiple assignments, increase students’ grades on exams compared to traditional blocked homework sets where problems are grouped by topics. Using a quasi-experimental design, students in two sections of a large ( N = 585) undergraduate calculus course completed either interleaved or blocked homework sets. Interleaved homework improved final exam performance for all students while disproportionately benefiting students with a below or slightly-above average initial performance. Our results indicate that interleaving was particularly beneficial for underrepresented minority and first-generation students. A change in homework structure can be a promising way to both help all students improve their performance while also reducing equity gaps in university mathematics courses.",
+   "abstract": "College mathematics courses often act as gatekeepers to studies in science, technology, engineering, and mathematics (STEM). Increasing student performance in these courses is highly important to meet STEM workforce demand. We investigated whether interleaved and spaced homework sets, where problems on different topics are mixed across multiple assignments, increase students’ grades on exams compared to traditional blocked homework sets where problems are grouped by topics. Using a quasi-experimental design, students in two sections of a large (N = 585) undergraduate calculus course completed either interleaved or blocked homework sets. Interleaved homework improved final exam performance for all students while disproportionately benefiting students with a below or slightly-above average initial performance. Our results indicate that interleaving was particularly beneficial for underrepresented minority and first-generation students. A change in homework structure can be a promising way to both help all students improve their performance while also reducing equity gaps in university mathematics courses.",
    "abstract_license": "cc-by",
    "links": {
     "doi": "https://doi.org/10.1038/s41539-026-00450-6",
@@ -1882,7 +1882,7 @@
    "links": {
     "doi": "https://doi.org/10.1080/00220973.2026.2730118",
     "landing": "https://doi.org/10.1080/00220973.2026.2730118",
-    "oa": "https://doi.org/10.31234/osf.io/ujx4n_v1"
+    "oa": "https://osf.io/ujx4n/download"
    },
    "cites_collection": [],
    "first_seen": "2026-11-23"
@@ -1946,6 +1946,824 @@
    },
    "cites_collection": [],
    "first_seen": "2026-11-23"
+  },
+  {
+   "id": "doi:10.1162/opmi.a.399",
+   "doi": "10.1162/opmi.a.399",
+   "openalex": "W7128477372",
+   "title": "Preschoolers Can Coordinate With Each Other to Communicate About Novel Referents",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Veronica Boyce",
+    "Robert Zane Sparks",
+    "Michael C. Frank"
+   ],
+   "author_count": 3,
+   "source": "Open Mind",
+   "date": "2026-11-01",
+   "abstract": "Learning language requires learning not only the content of language, but also how to use language to communicate. Iterated reference games provide a window into such skills, requiring sustained interactive communication as participants converge on mutually understandable names for initially novel referents. Some early experiments are interpreted as evidence that 4-5-year-old children cannot converge on the mutually understandable names needed to succeed in an iterated reference game. Here, we revisit young children's referential communicative abilities using a simpler, child-friendly version of the iterated reference game paradigm. Across 4 experiments and 82 pairs of children (N = 158), we found that 4-5-year-olds could successfully establish reference with each other. Children were 81% accurate, and they often used descriptions similar to their partner's. These findings suggest that children's capacity to construct effective referring expressions in novel contexts emerges earlier than previously thought, consistent with the view that children show early pragmatic competence in supportive contexts.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1162/opmi.a.399",
+    "landing": "https://doi.org/10.1162/opmi.a.399",
+    "oa": "https://doi.org/10.1162/opmi.a.399"
+   },
+   "cites_collection": [
+    "infants-replication"
+   ],
+   "first_seen": "2026-11-08"
+  },
+  {
+   "id": "doi:10.1186/s41235-026-00720-2",
+   "doi": "10.1186/s41235-026-00720-2",
+   "openalex": "W7140320998",
+   "title": "Split-screen distraction: the role of extraneous visual demands in learning from video",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Brendan A. Schuetze"
+   ],
+   "author_count": 1,
+   "source": "Cognitive Research Principles and Implications",
+   "date": "2026-03-25",
+   "abstract": "A genre of online videos known as \"sludge content\" has recently surged in popularity. These videos typically present two clips simultaneously, with one primary and one muted secondary video, creating an intentionally overstimulating viewing experience. Given the reliance on overstimulation and the inherent multitasking demands, these videos raise questions relevant to theories of multimedia learning and cognitive load. Inspired by this content format, a series of within-person studies was conducted to test whether simultaneous split-screen videos lead to changes in comprehension and memory. Two preregistered within-person studies (NStudy 1 = 75, NStudy 2 = 100) were employed to examine whether simultaneous split-screen presentations impaired comprehension or memory. Contrary to predictions, no strong evidence that simultaneous video presentation affected memory was found. Limited self-reported differences in interest with higher interest reported for non-split-screen videos were found in Study 2, but no differences in attention difficulty or cognitive load. These findings suggest that viewers may adapt to extraneous split-screen visual input more effectively than commonly assumed.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1186/s41235-026-00720-2",
+    "landing": "https://doi.org/10.1186/s41235-026-00720-2",
+    "oa": "https://link.springer.com/content/pdf/10.1186/s41235-026-00720-2.pdf"
+   },
+   "cites_collection": [
+    "invisible-gorilla-original",
+    "laptop-notes"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.3758/s13423-026-03019-x",
+   "doi": "10.3758/s13423-026-03019-x",
+   "openalex": "W7220903768",
+   "title": "Leveraging word knowledge from everyday language",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Layla Unger",
+    "Emma James"
+   ],
+   "author_count": 2,
+   "source": "Psychonomic Bulletin & Review",
+   "date": "2026-10-08",
+   "abstract": "Within the first few years of life, children go from nonverbal infants to fluent users of hundreds of words. This feat unfolds as children are immersed in a sea of words in conversations, stories, and other language contexts. In principle, word contexts might support word learning because words with similar meanings tend to occur in similar contexts. Thus, a child who knows some fruit words and has heard them in the context of \"juicy\" might learn that a \"juicy mango\" is also a fruit even without ever seeing a mango. Indeed, cutting-edge large language models leverage just these context cues to form rich representations of words. Yet we do not know whether these cues are an important driver of real-world word learning. We quantified context cues in children's everyday English language input and found that they did reliably predict real-world word learning, above and beyond other established predictors. These findings illuminate how everyday language scaffolds word learning.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.3758/s13423-026-03019-x",
+    "landing": "https://doi.org/10.3758/s13423-026-03019-x",
+    "oa": "https://escholarship.org/content/qt34x7w37k/qt34x7w37k.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1162/opmi.a.393",
+   "doi": "10.1162/opmi.a.393",
+   "openalex": "W7213551370",
+   "title": "Grammar Across Perceptual Dimensions",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Lyn Tieu",
+    "Philippe Schlenker",
+    "Jonathan Lamberton",
+    "Emmanuel Chemla"
+   ],
+   "author_count": 4,
+   "source": "Open Mind",
+   "date": "2026-10-07",
+   "abstract": "Some grammatical properties are extremely stable across sign languages, and may arise spontaneously in homesign systems. In particular, signers refer to objects and individuals by creating locations for them in signing space, and sometimes by turning or rotating to these locations to adopt their perspectives. Both the stability and spontaneous emergence of this location-based system suggest that it might be rooted in knowledge that is core to human cognition. We show that non-signers are sensitive to non-trivial constraints on these referential locations when they are realized in gestures (Study 1, two experiments), but also when they are realized using non-gestural means, including color, shape, position, and even sound (Study 2, four experiments). The findings suggest that the sophisticated location-based referential system of sign languages might have a broader cognitive source that is not specific to the visual modality. The fact that non-signers show sensitivity to such constraints across a variety of modalities moreover suggests that even if these general biases can be grammaticalized (as they have been in sign languages), they do not have to be (as evidenced by the absence of sound-based loci in spoken languages).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1162/opmi.a.393",
+    "landing": "https://doi.org/10.1162/opmi.a.393",
+    "oa": "https://direct.mit.edu/opmi/article-pdf/doi/10.1162/OPMI.a.393/2629052/opmi.a.393.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1037/xlm0001673",
+   "doi": "10.1037/xlm0001673",
+   "openalex": "W7127969895",
+   "title": "How do readers interpret ambiguous constituents in novel Chinese compound words?",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Cheng-Yu Hsieh",
+    "Marco Marelli",
+    "Kathleen Rastle"
+   ],
+   "author_count": 3,
+   "source": "Journal of Experimental Psychology Learning Memory and Cognition",
+   "date": "2026-11-19",
+   "abstract": "Most Chinese words are compounds comprising multiple constituent characters. Research has shown that compounds are routinely broken down into their constituents during word recognition, but it is unknown how readers deal with characters that have multiple possible meanings (e.g., can mean both flower and to spend, depending on the compound in which it appears) and that are highly prevalent in Chinese. The present study investigated how a computational model (Study 1) and human readers (Study 2) compute the meanings of novel Chinese compounds that contain semantically ambiguous characters. We found that both the computational model and human readers prioritize characters that have a consistent meaningful function when making sense of novel compounds, and a further study revealed that semantically consistent characters serve as anchors to help readers determine the contextually appropriate meaning for ambiguous characters. These findings suggest that the stored knowledge of the consistency of form-meaning mappings shapes the comprehension of novel words. We conclude by arguing that, despite its apparent ambiguity, the Chinese writing system may be more systematic and learnable than it appears. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/xlm0001673",
+    "landing": "https://doi.org/10.1037/xlm0001673",
+    "oa": "https://doi.org/10.31234/osf.io/jd2rg_v2"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1016/j.cognition.2026.106731",
+   "doi": "10.1016/j.cognition.2026.106731",
+   "openalex": "W4416032971",
+   "title": "Aversive learning retroactively modulates neutral episodic memories structured by prior knowledge of predictive sequences",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Błażej M. Bączkowski",
+    "Arno Villringer"
+   ],
+   "author_count": 2,
+   "source": "Cognition",
+   "date": "2026-10-09",
+   "abstract": "Linking memories of temporally separated neutral and threatening experiences can support later recognition of early warning signals. Yet it remains unclear what cognitive processes might allow the seemingly inconsequential neutral events - encoded in safe contexts and thus prone to forgetting - to nevertheless be preserved in memory well enough to inform future threat predictions. Here, we tested whether Pavlovian threat conditioning retroactively strengthens long-term episodic memory for previously encoded neutral events by leveraging prior knowledge of their predictive relations. Young adults first learned to anticipate the order of semantic categories in two deterministic sequences (A → B → C and D → E → F) through repeated presentation of images depicting category exemplars. They then incidentally encoded trial-unique exemplars from each category during sequence viewing. In a next phase, exemplars from the third-position categories were repeated such that one (C) predicted mild electric shocks, whereas the other (F) was never reinforced, creating a category-level threat association through conditioning. After 24 h, recognition memory for exemplars of categories encoded before conditioning depended on sequence and position: when a sequence ended with a shock-predictive category, memory favored the starting category (A) over the following category (B) - an effect absent in the control categories (D and E). These results suggest that aversive learning can retroactively reshape episodic memories of neutral events when they are scaffolded by prior sequence knowledge, bridging temporal gaps and thereby potentially promoting early threat anticipation.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1016/j.cognition.2026.106731",
+    "landing": "https://doi.org/10.1016/j.cognition.2026.106731",
+    "oa": "https://doi.org/10.1016/j.cognition.2026.106731"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/u7psv_v1",
+   "doi": "10.31234/osf.io/u7psv_v1",
+   "openalex": "W7240931081",
+   "title": "Gaze bias in moral decision-making: separating evaluation from response planning",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Negar Khalili",
+    "Chunyu Ma",
+    "JI XU",
+    "Johan Lauwereyns"
+   ],
+   "author_count": 4,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-29",
+   "abstract": "When people choose between two options, they tend to look longer at the onethey eventually select. Yet gaze toward the chosen option may reflect not onlyevaluation but also spatial response preparation. In two eye-tracking experiments(N= 124), participants selected the more morally acceptable of two images andreported their choice by fixating a response dot on the selected side or, in anti-saccade trials, on the opposite side. Choices took longer when the images weresimilar in moral valence. In anti-saccade trials, gaze first shifted to the selectedside, peaked about 1 s before the response, and then reversed toward the oppositeresponse dot. The K-coefficient also showed a focal–ambient–focal pattern aroundthe response. By separating the selected side from the response side, our resultssuggest that spatial response planning contributes to the late gaze cascade. Thisdistinction matters when using gaze to study how choices unfold.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/u7psv_v1",
+    "landing": "https://doi.org/10.31234/osf.io/u7psv_v1",
+    "oa": "https://doi.org/10.31234/osf.io/u7psv_v1"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/v2q6d",
+   "doi": "10.31234/osf.io/v2q6d",
+   "openalex": "W7240532511",
+   "title": "Cross-Context Value Generalization in Social and Nonsocial Decision Making",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Raphael Perla",
+    "Augustin Chartouny",
+    "Mehdi Khamassi",
+    "Justus Piater",
+    "Matthias Schurz"
+   ],
+   "author_count": 5,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-28",
+   "abstract": "Learning from outcomes requires deciding whether past success should generalize beyond the situation in which it was observed. We tested whether learned success in one environment continues to influence choices in a new environment and whether this influence is amplified when choosing a human advisor rather than a machine. Participants (N = 163) chose between two options that produced monetary outcomes. In a social condition, the options were human advisors investing in stock categories; in a nonsocial condition, they were slot machines in casino locations. One option produced higher rewards in an initial environment, but this advantage disappeared after an environment shift. Participants showed limited persistence of the learned preference: 74.0% in the social condition and 66.6% in the nonsocial condition. The condition difference was uncertain, odds ratio = 1.42, 95% CI [0.81, 2.50]. Computational modeling indicated that learned values transferred partially at the context change rather than being fully transferred or reset. These findings show that learned success can remain partly portable across contexts, but the effect is better interpreted as graded cross-context value generalization than as a uniquely social attribution bias.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/v2q6d",
+    "landing": "https://doi.org/10.31234/osf.io/v2q6d",
+    "oa": "https://doi.org/10.31234/osf.io/v2q6d"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/nue8d",
+   "doi": "10.31234/osf.io/nue8d",
+   "openalex": "W7214258960",
+   "title": "Does music improve or impair cognitive task performance? A Stage 1 Registered Report",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Maite M. Dechering",
+    "Patrick E. Savage"
+   ],
+   "author_count": 2,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-27",
+   "abstract": "Music is an integral part of our everyday lives, often listened to while working or studying. Yet there is a paradox in the literature about whether music improves or impairs cognitive task performance. The arousal-mood hypothesis and the Mozart Effect argue that music improves cognitive task performance, while the duplex mechanism of attention argues that music (particularly music with lyrics) impairs cognitive task performance. Importantly, no adequately powered experiments have compared cognitive task performance for music with and without lyrics against silent and spoken control conditions. This Registered Report aims to address this through an online experiment investigating cognitive performance on spatial reasoning, arithmetic, and reading comprehension tasks during and after listening to music (including classical, pop, rock, and hip-hop, all with and without English lyrics) or silent or spoken controls (including audiobooks and podcasts). We will test three confirmatory hypotheses (some of which contradict each other): H1: listening to instrumental music during cognitive tasks will improve performance relative to silence; H2: listening to music with lyrics during a cognitive task will impair performance relative to silence; H3: listening to instrumental music during cognitive tasks will be equivalent to performance during a speech condition. Three pilot studies (total n=22) and simulations suggest that the methodology and analysis are feasible, with an a priori Bayesian design analysis suggesting that 1000 participants are required in the stage 2 study to have an 80% probability of finding compelling evidence (BF10 > 3) for a smallest effect size of interest of d = 0.3. Regardless of whether results support or refute our hypotheses, they will have important implications for recommendations about if/how to listen to music while studying or working.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/nue8d",
+    "landing": "https://doi.org/10.31234/osf.io/nue8d",
+    "oa": "https://doi.org/10.31234/osf.io/nue8d"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/gxvb5",
+   "doi": "10.31234/osf.io/gxvb5",
+   "openalex": "W7240935311",
+   "title": "Language Development: Scaling up the study of input, developmental growth, and learning mechanisms",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Victoria Hennessy",
+    "Martin Zettersten"
+   ],
+   "author_count": 2,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-29",
+   "abstract": "Research on language development can be organized around three fundamental questions: (1) What is the nature of the learning input? (2) What language knowledge and skills develop? (3) What mechanisms drive these developmental changes? In the current chapter, we review recent advances in each of these areas. Our review places a special focus on recent progress in studying developmental questions at scale, by collecting large, dense, multimodal datasets of children’s early naturalistic experiences and by building large-scale harmonized databases of infant language skill and learning. Looking forward, we sketch several directions that current and future work could take in coming years as we gain a more complete picture of children’s early language learning, in all of its variability, and the causal mechanisms that shape language development.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/gxvb5",
+    "landing": "https://doi.org/10.31234/osf.io/gxvb5",
+    "oa": "https://doi.org/10.31234/osf.io/gxvb5"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1016/j.jesp.2026.104904",
+   "doi": "10.1016/j.jesp.2026.104904",
+   "openalex": "W4400075252",
+   "title": "Beliefs versus reality: People overestimate the actual dishonesty of others",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Jareef Martuza",
+    "Helge Thorbjørnsen",
+    "Hallgeir Sjåstad"
+   ],
+   "author_count": 3,
+   "source": "Journal of Experimental Social Psychology",
+   "date": "2026-03-07",
+   "abstract": "Do people believe that others are similarly, more, or less dishonest than they truly are? The accuracy of dishonesty beliefs is not only important for psychological knowledge, but also has implications for organizations and policymaking. In this paper, Study 1 presents a research program on moral decision-making comprising 31 different effects from 11 experiments, where participants could anonymously lie for personal gain. Crucially, participants were also asked to estimate what percentage of other people would lie in the same situation. An internal meta-analysis summarizing all belief-behavior comparisons revealed that people substantially overestimate others' dishonest behavior ( g = 0.61; k = 31; N = 8126), by 13.6 percentage points on average. This effect holds across study contexts and participants' own behavior, and 63.5% of participants overestimated dishonesty by 5 percentage points or more (only 25.4% underestimated it). We then examined potential consequences of biased dishonesty beliefs in three pre-registered follow-up studies. Study 2 ( N = 981) found that providing correct information about actual honesty levels enhanced general prosocial expectations (e.g., trustworthiness, fairness). Study 3 ( N = 285) revealed that professional managers have pessimistic beliefs also about people's real-world dishonesty (e.g., insurance fraud, workplace theft), and moral pessimism predicted greater support for freedom-restrictive countermeasures to reduce dishonesty (e.g., surveillance). Study 4 ( N = 741) demonstrated that providing managers with correct information about actual honesty levels causally reduced their support for freedom-restrictive countermeasures. In conclusion, the pessimistic bias in dishonesty beliefs about others is robust, and it shapes prosocial expectations and policy preferences.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1016/j.jesp.2026.104904",
+    "landing": "https://doi.org/10.1016/j.jesp.2026.104904",
+    "oa": "https://doi.org/10.1016/j.jesp.2026.104904"
+   },
+   "cites_collection": [
+    "lost-wallets",
+    "sign-first",
+    "moral-decline"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1177/01461672261504850",
+   "doi": "10.1177/01461672261504850",
+   "openalex": "W7224047177",
+   "title": "Moral Motive Attributions Drive Desires for Dialogue Over Punishment",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Raihan Alam",
+    "Tage Shakti Rai"
+   ],
+   "author_count": 2,
+   "source": "Personality and Social Psychology Bulletin",
+   "date": "2026-11-25",
+   "abstract": "In five experiments, we examined the motives people ascribe in cases of harm and their consequences for conflict resolution. In Experiments 1A and 1B (N = 935), participants recalled their own harmful acts as morally motivated, but harm done to them as anti-socially motivated. In Experiment 2 (N = 681), participants preferred dialogue over punishment when offenders were morally motivated. This effect was partially mediated by perceptions that moralistic offenders possess greater moral character and are more receptive to dialogue. In Experiment 3 (N = 534), participants were more likely to assume they had transgressed, improve their behavior, and refrain from retaliation when punishers were morally motivated. In Experiment 4 (N = 506), choosing dialogue over punishment reduced third-party perceptions of victims' anger, disapproval, and harm, without affecting perceptions of offenders. Moral motive attributions thus shape preferences for dialogue or punishment, responses to punishment, and perceptions of victims and offenders.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1177/01461672261504850",
+    "landing": "https://doi.org/10.1177/01461672261504850",
+    "oa": "https://doi.org/10.1177/01461672261504850"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1177/19485506261498257",
+   "doi": "10.1177/19485506261498257",
+   "openalex": "W7223446242",
+   "title": "The Effect of Nonbinary Pronouns on Job Candidate Evaluations",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Yasin Koç",
+    "Jojanneke van der Toorn"
+   ],
+   "author_count": 2,
+   "source": "Social Psychological and Personality Science",
+   "date": "2026-10-23",
+   "abstract": "The increasing visibility of pronouns in professional settings raises questions about their influence on workplace outcomes, one of which is candidate evaluations in hiring. This study investigates how including pronouns on CVs affects evaluations of job candidates, focusing on competence, likeability, and suitability. In two preregistered, between-subject experiments (N total = 408), we tested whether nonbinary pronouns (they/them) impact these evaluations differently compared with binary pronouns (he/him) or the absence of pronouns. Participants reviewed a job description and evaluated CVs with manipulated pronouns. Results showed a significant negative effect of nonbinary pronouns on candidate evaluations (Study 2), particularly among individuals with higher levels of prejudice (both studies). These findings highlight the challenges of gender identity expression in job applications and underscore the need to address biases in hiring practices to promote workplace equality.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1177/19485506261498257",
+    "landing": "https://doi.org/10.1177/19485506261498257",
+    "oa": "https://doi.org/10.1177/19485506261498257"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-08"
+  },
+  {
+   "id": "doi:10.1177/19485506261490145",
+   "doi": "10.1177/19485506261490145",
+   "openalex": "W7220906947",
+   "title": "Reciprocal Longitudinal Associations Between Psychological Entitlement and Women’s Benevolent Sexism and Men’s Hostile Sexism: Evidence From a 13-Year RI-CLPM",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Kieren James Lilly",
+    "Eden V. Clarke",
+    "Matthew D. Hammond",
+    "Nickola Christine Overall",
+    "Chris G. Sibley"
+   ],
+   "author_count": 5,
+   "source": "Social Psychological and Personality Science",
+   "date": "2026-10-08",
+   "abstract": "Prior research suggests that psychological entitlement differentially predicts women’s benevolent sexism and men’s hostile sexism. However, few studies examine these associations longitudinally, and none have tested whether sexism similarly predicts psychological entitlement over time. Our pre-registered study used random intercept cross-lagged panel modelling to test reciprocal longitudinal associations between psychological entitlement and sexism using 14 waves of a large nationwide panel sample (N = 72,039; women = 62.8%). For women, within-person increases in psychological entitlement predicted within-person increases in both benevolent and hostile sexism. For men, within-person increases in psychological entitlement predicted within-person increases in hostile sexism but not benevolent sexism over time. Critically, these associations were bidirectional among both women and men. The results highlight the potential psychological allure of benevolent and hostile sexism for women and men and illustrate that endorsing sexism may contribute to the status insecurities that sexism promises to resolve.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1177/19485506261490145",
+    "landing": "https://doi.org/10.1177/19485506261490145",
+    "oa": "https://doi.org/10.1177/19485506261490145"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-08"
+  },
+  {
+   "id": "doi:10.1177/01461672261476739",
+   "doi": "10.1177/01461672261476739",
+   "openalex": "W7204828108",
+   "title": "Intergroup Competition Promotes Intragroup Cooperation: A Meta-Analysis of Social Dilemmas",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Tycho van Tartwijk",
+    "Angelo Romano",
+    "Letícia Rettore Micheli",
+    "Daniel P. Balliet"
+   ],
+   "author_count": 4,
+   "source": "Personality and Social Psychology Bulletin",
+   "date": "2026-08-31",
+   "abstract": "Current theories pose that intergroup competition elevates intragroup cooperation and put forward hypotheses about conditions that increase the magnitude of this effect. Here, we report a preregistered meta-analysis of studies using experimental games that manipulate the presence of intergroup competition and its effect on intragroup cooperation. Our investigation reveals the overall direction and magnitude of the effect, which addresses mixed empirical findings. We identified 25 articles to meet inclusion criteria, which yielded 70 effect sizes. A multilevel random effects model revealed a medium positive effect of intergroup competition on intragroup cooperation (g = .677, N = 6,051). Studies involving intergroup competition with interdependence produced a strong effect, whereas this effect was weaker for studies without interdependence. Our findings present meta-analytic evidence that intergroup competition promotes intragroup cooperation and identify opportunities for future research.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1177/01461672261476739",
+    "landing": "https://doi.org/10.1177/01461672261476739",
+    "oa": "https://doi.org/10.1177/01461672261476739"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-08"
+  },
+  {
+   "id": "doi:10.1177/01461672261493645",
+   "doi": "10.1177/01461672261493645",
+   "openalex": "W7212412311",
+   "title": "Helpful and in Danger: Attributes and Correlates of Perceived Occupational Heroism",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Jean Monéger",
+    "Roger Giner‐Sorolla"
+   ],
+   "author_count": 2,
+   "source": "Personality and Social Psychology Bulletin",
+   "date": "2026-10-26",
+   "abstract": "Some occupations such as firefighters are described as heroic, while others, such as healthcare workers, are applauded as \"heroes\" in crises. In two preregistered correlational studies conducted on representative U.K. samples, we evaluated theory-based attributes of occupational heroism, and its relationship to specific policy-relevant attitudes toward occupations. In Study 1 (N = 430), we confirmed that occupational heroism relates to the perceived helpfulness and risk exposure of workers. In Study 2 (N = 840), we further showed that occupational heroism is associated with a moral shield: workers' hero status correlates with decreased acceptability of criticism toward them, and increased support for deregulating them and protecting them from punishment for rule-breaking. Unlike previous findings suggesting a willingness to exploit heroized workers, heroism correlated with increased gratitude toward workers, support for their demands, and perception that they are vulnerable. Societal consequences and relevance for policy-making are discussed.",
+   "abstract_license": "cc-by-nc",
+   "links": {
+    "doi": "https://doi.org/10.1177/01461672261493645",
+    "landing": "https://doi.org/10.1177/01461672261493645",
+    "oa": "https://doi.org/10.1177/01461672261493645"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-08"
+  },
+  {
+   "id": "doi:10.1177/01461672261470131",
+   "doi": "10.1177/01461672261470131",
+   "openalex": "W4412870048",
+   "title": "Seeing to Connect: How Visual and Auditory Channels Shape Empathic Interactions",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Shir Genzer",
+    "Yonat Rum",
+    "Ulrike M. Krämer",
+    "Anat Perry"
+   ],
+   "author_count": 4,
+   "source": "Personality and Social Psychology Bulletin",
+   "date": "2026-08-11",
+   "abstract": "This research examines how visual and auditory channels affect empathic interactions from the perspectives of the listener (the empathy provider), the storyteller (the empathy recipient), and the shared dyadic experience. Across three pre-registered studies (N = 710), storytellers shared emotional experiences with listeners through online video calls, with cameras on or off. Study 1 examined empathic accuracy, attentiveness, empathy, and togetherness. Study 2 replicated these findings and extended them to emotional congruency. Study 3 introduced vocal responsiveness, positivity resonance, and prosocial behavior. Auditory information alone was sufficient for listeners to accurately identify storytellers' emotions and to maintain high self-reported attentiveness and empathy. However, visual information shaped how storytellers perceived their listeners, and was key to creating shared positive emotions, we-ness, and mutual care, and appeared to enhance prosocial behavior. These findings suggest that while hearing each other might suffice for information sharing, optimal empathic connection requires seeing and being seen.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1177/01461672261470131",
+    "landing": "https://doi.org/10.1177/01461672261470131",
+    "oa": "https://doi.org/10.1177/01461672261470131"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-08"
+  },
+  {
+   "id": "doi:10.1177/19485506261491193",
+   "doi": "10.1177/19485506261491193",
+   "openalex": "W7220971416",
+   "title": "Objectified and Opting Out: How Experiencing Objectification Steers Students Away From Challenging Careers",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Jingyu Zhang",
+    "Lei Cheng",
+    "Xijing Wang"
+   ],
+   "author_count": 3,
+   "source": "Social Psychological and Personality Science",
+   "date": "2026-10-08",
+   "abstract": "While the psychological consequences of experiencing objectification are well-documented, its impact on early career decision-making remains largely unexplored. To address this gap, we investigated whether being objectified steers college students away from challenging jobs. Across six studies (N = 1,584), we found consistent evidence that experiencing objectification leads students to “opt out” and avoid challenging jobs. Correlational data showed that students’ experiences of being objectified were associated with their challenge avoidance in intended (Pilot Study) and actual (Study 1) career decisions. In Study 2, we experimentally manipulated objectification and found that participants in the objectification condition showed greater avoidance of challenging jobs. Study 3 showed that this relationship was mediated by reduced perceived control. Studies 4a and 4b further validated this mediating role by using a causal chain design. Our findings shed light on the social cognitive factors that influence career decision-making.",
+   "abstract_license": "cc-by-nc",
+   "links": {
+    "doi": "https://doi.org/10.1177/19485506261491193",
+    "landing": "https://doi.org/10.1177/19485506261491193",
+    "oa": "https://doi.org/10.1177/19485506261491193"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-08"
+  },
+  {
+   "id": "doi:10.1073/pnas.2624791123",
+   "doi": "10.1073/pnas.2624791123",
+   "openalex": "W7211958574",
+   "title": "Counterions, polarization, and pore hydration relay drive ion permeation through hydrophobic pore formed by the MERS coronavirus E protein",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Zhongyi Wan",
+    "Mei Hong",
+    "Qiang Cui"
+   ],
+   "author_count": 3,
+   "source": "Proceedings of the National Academy of Sciences",
+   "date": "2026-11-19",
+   "abstract": "Hydrophobic pores are generally expected to exclude ions because the large desolvation penalty associated with ion transfer cannot be compensated within a nonpolar environment. The envelope (E) protein of Middle East Respiratory Syndrome coronavirus (MERS-CoV) presents a striking exception, conducting cations with high efficiency despite forming a predominantly hydrophobic pore. To resolve this apparent paradox, we combine finite-temperature string simulations with additive and polarizable force fields to determine the minimum free-energy pathways for ion permeation through the MERS E channel. The simulations reveal a cooperative permeation mechanism in which transient counterion association, localized pore hydration, and electronic polarization jointly reduce the desolvation penalty. Rather than acting as passive spectators, counterions transiently chaperone the permeating cation before dissociating within the channel, thereby lowering the energetic cost of charge desolvation while preserving net ionic conductance. Explicit electronic polarization further reshapes the pore hydration landscape and cation-[Formula: see text] interactions, leading to substantially reduced free-energy barriers and a permeation mechanism that is in substantially better agreement with experiment. These results suggest that efficient ion transport through hydrophobic pores arises from the cooperative interplay between electrostatics, polarization, and hydration rather than complete pore wetting, providing both a mechanistic framework for MERS E protein function and a general physical principle for ion transport through biological and synthetic hydrophobic nanopores.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1073/pnas.2624791123",
+    "landing": "https://doi.org/10.1073/pnas.2624791123",
+    "oa": "https://doi.org/10.1073/pnas.2624791123"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1521/soco.2026.44.1",
+   "doi": "10.1521/soco.2026.44.1",
+   "openalex": "W7112841995",
+   "title": "Exploratory Analysis of Hazard Perception in Hazardous Driving Situations: A Virtual Reality Eye-Tracking Study",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Klāvs Ēvelis",
+    "Ronalds Cinks",
+    "Mārtiņš Priedols",
+    "Ģirts Dimdiņš",
+    "Inese Muzikante",
+    "Ivars Austers"
+   ],
+   "author_count": 6,
+   "source": "Social Cognition",
+   "date": "2026-09-08",
+   "abstract": "Driving is a task that demands a range of cognitive processes, both simple and complex. Detecting potential hazards is crucial to reducing traffic accidents. This study examined drivers’ perception of hazardous situations in virtual reality (VR). Fifty-two participants completed demographic and driving habit questionnaires before watching 10 hazardous and 11 control videos, which were presented randomly on a Varjo eye-tracking VR headset. After each video, participants rated the perceived risk of the situation. Results indicated that hazardous videos were rated riskier. Additionally, during hazardous videos, participants had longer and more frequent fixations, along with greater saccade duration and count. Eye-tracking data were not correlated with driving habits. Driving experience was related to fewer penalties and accidents. These findings suggest that hazardous driving videos are perceived differently from normal ones in terms of eye-tracking parameters and subjective risk evaluation. Future research should investigate the cues that contribute to these perceptual differences.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1521/soco.2026.44.1",
+    "landing": "https://doi.org/10.1521/soco.2026.44.1",
+    "oa": "https://osf.io/vyn3a"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1037/pspp0000597",
+   "doi": "10.1037/pspp0000597",
+   "openalex": "W7134165795",
+   "title": "Tailoring personality interventions: How timing, context, and strategies influence proximal intervention outcomes.",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Peter Haehner",
+    "Amanda Jo Wright",
+    "Till Lubczyk",
+    "Rosalie Andrae",
+    "Eva Asselmann",
+    "Susanne Buecker",
+    "Christopher J. Hopwood",
+    "Wiebke Bleidorn"
+   ],
+   "author_count": 8,
+   "source": "Journal of Personality and Social Psychology",
+   "date": "2026-11-01",
+   "abstract": "[Correction Notice: An Erratum for this article was reported online in Journal of Personality and Social Psychology on Aug 10 2026 (see record 2028-09309-001). In the original article, there were errors in the reported results due to problems in the data preparation pipeline that were discovered after the article was published. Specifically, (a) for two intervention strategies, the dependent variables intervention satisfaction and affect were incorrectly labeled, (b) the compliance variable was prepared inconsistently across intervention strategies, and (c) there were some duplicated rows for some intervention strategies that were included in the model estimation. Finally, several numbers shown in the article, tables, and figures changed as a result of these errors. The original article has been corrected.] Personality interventions are a field of growing interest, because many people want to change aspects of their personality and personality changes may positively impact important life outcomes. Although initial research shows that personality interventions can be successful in eliciting lasting trait changes, the strategies, timing, and context of effective personality interventions remain unclear. A careful examination of how these characteristics predict intervention effectiveness would advance theoretical models of volitional personality change. We used intensive longitudinal data from the Changing How I Live Life Study, a smartphone intervention study designed to decrease participants' neuroticism that combines experience sampling methods and mobile sensing (N = 399; nobs = 39,878; Mage = 25.48 years; 85% female; 47% living in Switzerland). Using these data, we examined the effects of different intervention strategies and their timing and situational context on the proximal outcomes of intervention adherence, intervention satisfaction, and changes in momentary positive affect. Intervention strategies that targeted the state level of neuroticism had more positive effects on people's momentary affect than habit-level strategies, providing novel insights into the mechanisms of successful personality change. Furthermore, effects differed depending on the timing and situational context of intervention prompts, highlighting possibilities of optimizing the timing of personality interventions. For example, people were more likely to adhere to intervention prompts in quieter environments or when at home. Together, these findings inform theoretical models of personality trait change and can be used to guide the development of effective and refined personality interventions. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/pspp0000597",
+    "landing": "https://doi.org/10.1037/pspp0000597",
+    "oa": "https://doi.org/10.31234/osf.io/f29zs_v3"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1037/pspp0000595",
+   "doi": "10.1037/pspp0000595",
+   "openalex": "W7123014099",
+   "title": "Life satisfaction, loneliness, and depressivity in consistently single young adults in Germany and the United Kingdom.",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Michael Dominik Krämer",
+    "Julia Stern",
+    "Laura Buchinger",
+    "Geoff MacDonald",
+    "Wiebke Bleidorn"
+   ],
+   "author_count": 5,
+   "source": "Journal of Personality and Social Psychology",
+   "date": "2026-10-01",
+   "abstract": "Young adults increasingly abstain from committed romantic relationships. However, psychological theories of singlehood are lacking, and it remains unclear who selects into remaining single throughout emerging adulthood and how consistent singles' well-being is affected over time. Here, we included 17,390 initially never partnered respondents from three panel studies from the United Kingdom and Germany providing 110,261 yearly observations from ages 16 to 29. First, we used survival analysis to predict who remained single. Young adults with lower well-being, male gender, higher education, and living alone or with parents stayed single longer. Second, we compared within-person age trajectories of life satisfaction, loneliness, and depressivity between consistent singles and eventually partnered respondents. Across emerging adulthood, consistent singles experienced comparatively stronger life satisfaction decreases and loneliness increases. Well-being deficits became more pronounced in the later 20s, when depressivity increases also diverged between groups. Evidence for moderation of these changes (e.g., by gender) was absent or inconsistent. Third, we examined how the first romantic relationship affected well-being aspects longitudinally. In both the short and long term, the first romantic relationship was associated with increases in life satisfaction and decreases in loneliness but not depressivity. Together, the findings indicate moderate average well-being risks when staying single in emerging adulthood. Well-being differences between consistent singles and eventually partnered respondents were minimal in adolescence but were exacerbated with prolonged singlehood. This highlights difficulties for first partnership formation in the later 20s because, concurrently, low well-being predicted remaining in singlehood longer. We discuss critical questions for singlehood theory development. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/pspp0000595",
+    "landing": "https://doi.org/10.1037/pspp0000595",
+    "oa": "https://doi.org/10.31234/osf.io/kvsxz_v2"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/qukgy_v2",
+   "doi": "10.31234/osf.io/qukgy_v2",
+   "openalex": "W7240207670",
+   "title": "Is there an autistic voice? A longitudinal study of conversational acoustics, development and individual skills in autistic and non-autistic children",
+   "category": "social",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Riccardo Fusaroli",
+    "Christopher Martin Mikkelsen Cox",
+    "Ethan Weed",
+    "Balázs István Szabó",
+    "Deborah A. Fein",
+    "Letitia Naigles"
+   ],
+   "author_count": 6,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-28",
+   "abstract": "Atypical prosody is a recognized clinical feature of autism and has been widely investigated as a potential marker for automated screening. However, findings have been difficult to replicate across languages and tasks, raising questions about whether there is a generalizable “autistic voice.” We asked whether acoustic differences vary with children’s development and individual skills, rather than reflecting diagnosis alone. We analyzed 376 US English semi-structured parent–child home interactions collected across six visits over two years from 32 autistic children (mean age at first visit 32.7 months) and 35 non-autistic children (20.3 months) matched on expressive language, yielding 79,229 child turns. We used Bayesian hierarchical distributional models to estimate group differences and developmental change in five acoustic features, including turn-to-turn variability, and to assess how socialization, language and motor skills relate to acoustic behavior in each group. Using explicit causal graphs to represent our language-matched design, we ran targeted control analyses to assess the impact of age gaps, skill overlap, and session-level speech sampling. Overall, autistic children showed higher pitch median, greater within-turn pitch variability, faster articulation rate and fewer, shorter pauses than non-autistic children. However, accounting for age removed the pause-count contrast and attenuated the articulation-rate and pause-duration contrasts, while strengthening the pitch differences. When compared across shared skill profiles, the autistic group’s higher pitch variability disappeared, higher pitch and fewer, shorter pauses weakened, and faster articulation persisted. When non-autistic children’s socialization or motor skills increased, they produced lower pitch and smaller pitch swings, respectively, whereas autistic children showed neither association. Across visits, pitch and timing features became increasingly associated in autistic children. Within individual turns, however, there was little covariation in either group. Group differences in conversational acoustics were present, but their size and pattern varied with age, individual skills, and the acoustic feature examined. These findings caution against treating specific acoustic features as generalizable diagnostic markers and point instead to the need to study how speech acoustics vary with children’s development and interactional contexts.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/qukgy_v2",
+    "landing": "https://doi.org/10.31234/osf.io/qukgy_v2",
+    "oa": "https://doi.org/10.31234/osf.io/qukgy_v2"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/hjwp3_v3",
+   "doi": "10.31234/osf.io/hjwp3_v3",
+   "openalex": "W7240929295",
+   "title": "What Can a Choice Tell Us About Undue Influence? An Agency-Space Theory Account",
+   "category": "social",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "T. Dawson Woodrum"
+   ],
+   "author_count": 1,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-30",
+   "abstract": null,
+   "abstract_license": null,
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/hjwp3_v3",
+    "landing": "https://doi.org/10.31234/osf.io/hjwp3_v3",
+    "oa": null
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/qks8z_v1",
+   "doi": "10.31234/osf.io/qks8z_v1",
+   "openalex": "W7240928279",
+   "title": "I Still Disagree, but I Want You in My Life: Measuring Covenantal Pluralism Orientation in the General Population",
+   "category": "social",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Farzan Karimi-Malekabadi",
+    "Elizabeth J. Krumrei-Mancuso"
+   ],
+   "author_count": 2,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-29",
+   "abstract": null,
+   "abstract_license": null,
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/qks8z_v1",
+    "landing": "https://doi.org/10.31234/osf.io/qks8z_v1",
+    "oa": null
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1111/bjep.70134",
+   "doi": "10.1111/bjep.70134",
+   "openalex": "W7225121369",
+   "title": "A cross‐contextual model of student well‐being (S‐WELL‐B): Having, loving, doing, and being",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Frances Hoferichter"
+   ],
+   "author_count": 1,
+   "source": "British Journal of Educational Psychology",
+   "date": "2026-11-01",
+   "abstract": "BACKGROUND: Student well-being has become an important focus in educational research, yet the field remains conceptually and methodologically heterogeneous. Existing approaches also differ in contextual scope: school well-being models focus primarily on educational settings, whereas broader models of human well-being address functioning and experience across life contexts. AIMS: This article proposes the Cross-Contextual Model of Student Well-Being (S-WELL-B), a multidimensional and cross-contextual framework for conceptualizing student well-being across school and non-school life contexts. THEORETICAL FRAMEWORK: S-WELL-B is primarily informed by Martela's theory of human well-being and Konu and Rimpelä's school well-being model, while drawing on welfare, belongingness, social support, social cognitive, self-determination and eudaimonic well-being traditions. It comprises four interrelated domains: Having (access to sufficient resources), Loving (connectedness and relational support), Doing (competence and agency) and Being (psychological balance, self-worth and meaning). Hedonic and eudaimonic perspectives are treated as complementary, with eudaimonic aspects strengthened particularly within Being and Doing. KEY PROPOSITIONS: S-WELL-B conceptualizes student well-being as comprising four interrelated and constitutive domains: Having, Loving, Doing and Being. These domains extend across school and non-school life contexts, providing a common framework for conceptualizing student well-being across different areas of students' lives. The four domains are complementary and interrelated, without a predetermined causal hierarchy among them. CONCLUSION: S-WELL-B provides a theoretically grounded and empirically testable framework for clarifying the structure of student well-being and for guiding future operationalization, validation and developmental research.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1111/bjep.70134",
+    "landing": "https://doi.org/10.1111/bjep.70134",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjep.70134"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1007/s11251-026-09824-0",
+   "doi": "10.1007/s11251-026-09824-0",
+   "openalex": "W7222836087",
+   "title": "Combining Generative Drawing and Explaining Activities for Chemistry Learning: Exploring the Role of Prior Knowledge",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Runzhi Chen",
+    "Jennifer G. Cromley"
+   ],
+   "author_count": 2,
+   "source": "Instructional Science",
+   "date": "2026-10-17",
+   "abstract": "Generative strategies such as drawing, self-explaining, and explaining to others promote active learning, but evidence on their combined effects is mixed, and the role of prior knowledge remains unclear. The authors investigated the effects of drawing, self-explaining, and explaining to others, alone and in combination, in a multiple representation domain, chemistry. A total of 134 undergraduate students who had completed introductory chemistry were randomly assigned to one of six conditions using a 2 (drawing/no drawing) x 3 (self-explaining, explaining to others, no explaining) experimental design. Participants completed a pretest, studied learning materials while applying their assigned strategies, revised their products against instructor-provided examples, and then completed a posttest. Results showed no significant main effects of drawing or explaining. However, prior knowledge moderated the impact of conditions on the posttest: drawing benefitted students with moderate prior knowledge, while combining drawing with explaining to others was particularly effective for students with lower prior knowledge. These findings highlight boundary conditions for dual generative strategies and underscore the importance of aligning strategy use with learner characteristics.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1007/s11251-026-09824-0",
+    "landing": "https://doi.org/10.1007/s11251-026-09824-0",
+    "oa": "https://link.springer.com/content/pdf/10.1007/s11251-026-09824-0.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1038/s41539-026-00438-2",
+   "doi": "10.1038/s41539-026-00438-2",
+   "openalex": "W7168669844",
+   "title": "Comparing feedback learning and arousal responses in Down, Fragile X, and Williams syndromes",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Astrid Elin Zofia Hallman",
+    "Charlotte Willfors",
+    "Matilda A. Frick",
+    "Ann Nordgren",
+    "Johan Lundin Kleberg"
+   ],
+   "author_count": 5,
+   "source": "npj Science of Learning",
+   "date": "2026-07-16",
+   "abstract": "Mechanisms underlying feedback learning in intellectual disability (ID) remain poorly understood. Down syndrome (DS), Fragile X syndrome (FXS), and Williams syndrome (WS) are genetic syndromes associated with ID, with distinct attention and arousal regulation profiles. Pupil dilation is a well-established index of feedback processing in typical development; little is known about these processes in non-social learning in these syndromes. Participants with DS (n = 13), FXS (n = 13), WS (n = 27), and typically developing (TD) individuals (n = 56) aged 6-60 years completed a reward contingency reversal task while eye-tracking recorded pupil dilation and gaze allocation. Data were analyzed using Bayesian mixed-effects models. All groups effectively learned from feedback, staying with rewarded options and switching after losses. WS participants performed similarly to TD participants. DS and FXS individuals showed more variable behavioral performance, indicating potential individual differences in feedback processing that warrant further investigation. Physiologically, TD individuals showed greater pupil dilation following losses than wins, whereas WS individuals showed no difference, suggesting attenuated physiological sensitivity to feedback valence. All groups tended to fixate on the previously rewarded options. This research highlights the value of combining behavioral and physiological approaches in ID research.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1038/s41539-026-00438-2",
+    "landing": "https://doi.org/10.1038/s41539-026-00438-2",
+    "oa": "https://www.nature.com/articles/s41539-026-00438-2.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1038/s41539-026-00451-5",
+   "doi": "10.1038/s41539-026-00451-5",
+   "openalex": "W7212118459",
+   "title": "No significant changes in synaptic density and gray matter volume following motor learning—a pilot study",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Melina Hehl",
+    "Takuya Toyonaga",
+    "Richard E. Carson",
+    "Patrick J. Dupont",
+    "Koen Van Laere",
+    "Stephan Patrick Swinnen",
+    "Koen Cuypers"
+   ],
+   "author_count": 7,
+   "source": "npj Science of Learning",
+   "date": "2026-09-10",
+   "abstract": "In animal neurophysiology, motor learning induces long-term potentiation- and depression-like plasticity. In humans, gray matter volume (GMV) changes, measured non-invasively by MRI, in response to motor learning are interpreted as a surrogate measure of plasticity. Here we measure synaptic density with positron emission tomography (PET) to investigate the learning-induced synaptic plasticity more directly, and MRI-based GMV to investigate structural plasticity. In this pilot study, twenty-two volunteers participated in a simple or complex (group factor) four-week motor training on a bimanual tracking task. Learning progress was modelled individually. [18 F]SynVesT-1 PET and T1-weighted MRI were acquired at baseline (PRE) and immediately after the motor training (POST), and at MID for MRI only (time factor). Average standard uptake value ratios (SUVR), GMV and average cortical thickness in six a priori chosen VOIs of the visuomotor network were statistically compared over time, group and time-by-group, and associated with learning. Participants’ performance improved significantly, and more for the complex than the simple training group. The VOI-based PET and GM analyses did not yield any significant results. In this pilot study, we did not identify significant changes in [18 F]SynVesT-1 synaptic density as a surrogate marker for plasticity after motor learning in the a priori chosen VOIs.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1038/s41539-026-00451-5",
+    "landing": "https://doi.org/10.1038/s41539-026-00451-5",
+    "oa": "https://www.nature.com/articles/s41539-026-00451-5_reference.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/u9y3a_v1",
+   "doi": "10.31234/osf.io/u9y3a_v1",
+   "openalex": "W7240928348",
+   "title": "The Purpose of a System Is What It Does: Grade Inflation Through High-Stakes Oral Examinations in Two National Cohorts of Romanian Psychology Graduates",
+   "category": "educational",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "George Gunnesch‐Luca"
+   ],
+   "author_count": 1,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-29",
+   "abstract": "Oral examinations (viva voce) are widely used in higher education, although concerns persist regarding their reliability, their vulnerability to rater bias, and the extent to which they validly measure student achievement. With research largely focusing on the individual-level properties and consequences of oral examinations, less is known about their system-level implications. In Romania, the Bachelor's degree final examination combines a proctored written examination with a largely unstructured oral defence of the thesis, each weighted at 50%, a format mandatory nationwide from 2026 onward. Using two consecutive national cohorts of psychology graduates (N = 3,243; 13 universities per cohort) and Bayesian multilevel zero–one-inflated beta models, the paper compares the grades of the same candidates at both stages. The results show a large oral-stage uplift in both cohorts, with about half of all candidates receiving the highest possible grade at the oral stage, compared to only a few percent at the written stage. The uplift occurred at every university, while the percentage of perfect oral grades depended largely on the university and recurred across cohorts. In addition, the uplift was largest for candidates with lower written performance, and written and oral rankings agreed only modestly, so that the oral stage functioned as an equalizer rather than demonstrating discriminatory power. Implications for the validity, fairness, and comparability of Bachelor's degree grades are discussed.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/u9y3a_v1",
+    "landing": "https://doi.org/10.31234/osf.io/u9y3a_v1",
+    "oa": "https://doi.org/10.31234/osf.io/u9y3a_v1"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/3bj6a_v1",
+   "doi": "10.31234/osf.io/3bj6a_v1",
+   "openalex": "W7240927984",
+   "title": "A Brief New Measure of Elementary School Children’s Affect and Cognition About Math",
+   "category": "educational",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Stephanie Cardillo",
+    "Jenny Lam",
+    "Tracy Solomon"
+   ],
+   "author_count": 3,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-29",
+   "abstract": "The Student Affect and Cognition about Math Scale (SAM) is a brief, new measure of children’s feelings and thinking about math that is suitable for individual and small group administration with elementary school children. The scale taps constructs including math anxiety, mindset, usefulness, importance, enjoyment and perceived ability. Children respond to each item on pictorially supported 5-point Likert scales with higher scores indicating a more positive orientation towards math. We explored the scale’s feasibility of administration, psychometric properties and predictive power for math achievement using data from 490 younger (M = 7.4 years) and 499 older (M = 10.4 years) students. Participants’ scores covered the full range of possible scores indicating its sensitivity to detecting individual differences. SAM has acceptable internal consistency (Cronbach’s α = .77) and concurrent validity with well-established measures of math anxiety (r = −.42) and attitude towards math (r = .61) that were suitable for use with the older students in our sample. Regression analyses revealed that SAM accounted for unique variance in math achievement, p < .001 (controlling for age group, gender, working memory and reading achievement), but not reading achievement, p = .27 (controlling for age group, gender and working memory). An efficient, developmentally appropriate way to assess children’s orientation towards math, SAM may be useful in research where large test batteries are called for. It may also serve as a practical screening tool to help teachers gauge class-wide motivation for doing math and to identify individuals who may benefit from targeted support.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/3bj6a_v1",
+    "landing": "https://doi.org/10.31234/osf.io/3bj6a_v1",
+    "oa": "https://doi.org/10.31234/osf.io/3bj6a_v1"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.31234/osf.io/j3qy2",
+   "doi": "10.31234/osf.io/j3qy2",
+   "openalex": "W7238856688",
+   "title": "Individual and environmental predictors of math anxiety in primary school children",
+   "category": "educational",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Monika Szczygieł",
+    "Mateusz Hohol"
+   ],
+   "author_count": 2,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-11-29",
+   "abstract": "Previous meta-analyses have indicated that math anxiety (MA) is weakly to moderately and negatively related to math achievement, yet relatively few studies have simultaneously examined a range of predictors of MA and the proportion of variance in MA explained by these predictors. We investigated individual and environmental predictors of MA using multilevel regression models based on data from 166 fourth-grade primary school children in Poland. We tested four models, sequentially introducing sociodemographic factors (gender, age), math domain-specific variables (math achievement, intellectual helplessness in math), domain-general affective factors (general and test anxiety), domain-general cognitive variables (fluid intelligence, working memory), and family-related factors (mothers’ home numeracy activities, MA, and education), while controlling for school as a fixed effect and including class as a random effect. Test anxiety was a stable predictor of MA across successive regression models. Intellectual helplessness in math and fluid intelligence were associated with MA in some models, but these predictors were not stable across successive models. The fixed effects, including school, explained approximately 58–63% of the variance in MA, while differences between classes accounted for only 1.4–2.4% of the variance. These findings underscore the need to consider both individual and environmental factors when developing interventions aimed at reducing MA and fostering a supportive learning environment.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/j3qy2",
+    "landing": "https://doi.org/10.31234/osf.io/j3qy2",
+    "oa": "https://doi.org/10.31234/osf.io/j3qy2"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-11-30"
   }
  ]
 }

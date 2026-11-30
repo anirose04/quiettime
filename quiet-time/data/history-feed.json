@@ -4,7 +4,7 @@
  "window_days": 365,
  "about": "Every item here was read before publication: the title and abstract, checked against the paper's Crossref record. The full papers were not read unless a decision in review/decisions.json says so. abstract is the authors' own text under an open licence.",
  "counts": {
-  "items": 27
+  "items": 25
  },
  "items": [
   {
@@ -225,25 +225,6 @@
    "first_seen": "2026-11-08"
   },
   {
-   "id": "doi:10.1111/1468-0424.70052",
-   "doi": "10.1111/1468-0424.70052",
-   "title": "‘More Beastliness Than Beauty’: Gendering Pica in Seventeenth‐Century English Medicine and Culture",
-   "category": "ideas",
-   "authors": [
-    "Helena C. Aeberli"
-   ],
-   "author_count": 1,
-   "source": "Gender & History",
-   "date": "2026-07-03",
-   "abstract": "Today, defined as the ‘persistent eating of non‐nutritive substances’, pica is a lesser‐known eating disorder with a long history. Defined in early modern England as the ‘desire to eat absurd things’, pica was explicitly gendered, associated with pregnant women and pubescent girls. This article examines the prominence of pica in seventeenth‐century English medical and cultural sources, particularly its pervasive sex‐specific reputation. It investigates pica as a disease concept, arguing that, as transitional states where the female body evaded male control, pregnancy and virginity operated as sites of cultural tension. It then analyses pica onstage in Jonson's The Magnetic Lady and Webster's Duchess of Malfi . Studying pica as a construct intelligible only within culture‐bound ideas about the body, as well as a biological reality, this article asks what roles pica played in seventeenth‐century discourses and with which social, cultural and political anxieties it became entangled. In doing so, it argues that the gendered representation of pica sheds light on the wider psychosocial tensions of seventeenth‐century England, revealing anxieties about female sexuality, maternity, patrilineal transmission, the limits of (male) medical knowledge and ultimately the stable continuation of society itself.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1111/1468-0424.70052",
-    "landing": "https://doi.org/10.1111/1468-0424.70052"
-   },
-   "first_seen": "2026-11-08"
-  },
-  {
    "id": "doi:10.1017/mdh.2025.10030",
    "doi": "10.1017/mdh.2025.10030",
    "title": "When hospitals came to Sweden in the eighteenth century: a foreign import with practical difficulties",
@@ -278,25 +259,6 @@
    "links": {
     "doi": "https://doi.org/10.1017/s0018246x26102167",
     "landing": "https://doi.org/10.1017/s0018246x26102167"
-   },
-   "first_seen": "2026-11-08"
-  },
-  {
-   "id": "doi:10.1017/s0010417526100693",
-   "doi": "10.1017/s0010417526100693",
-   "title": "Ibn Khaldûn as a Colonial Archive: Toward an Epistemic Decolonization",
-   "category": "ideas",
-   "authors": [
-    "Abdelmajid Hannoum"
-   ],
-   "author_count": 1,
-   "source": "Comparative Studies in Society and History",
-   "date": "2026-10-16",
-   "abstract": "This article examines Ibn Khaldûn not as a stable, timeless precursor of modern social science but as a figure constituted through colonial translation and reception. Focusing on nineteenth- and twentieth-century French and English translations of the Muqaddimah , it argues that Ibn Khaldûn emerged in modern scholarship as a colonial archive—a site where translation, race, and epistemic authority intersected to produce new forms of historical and sociological knowledge. Through close comparison of Arabic originals and their European translations, the article shows how colonial epistemologies reconfigured Ibn Khaldûn’s analytical categories—particularly those concerning tribe, generation, civilization, and climate—into racialized frameworks foreign to his medieval context. It further demonstrates how this translated Ibn Khaldûn became selectively relevant to European social science while remaining excluded from its canonical genealogies. Finally, the article critically reassesses the enduring claim that Ibn Khaldûn articulated racist views about Black populations, showing that this attribution itself belongs to the colonial archive generated through translation rather than to the epistemic logic of the original text. The article thus contributes to comparative histories of knowledge, colonial epistemology, and the global formation of the social sciences.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1017/s0010417526100693",
-    "landing": "https://doi.org/10.1017/s0010417526100693"
    },
    "first_seen": "2026-11-08"
   },
@@ -531,5 +493,5 @@
    "first_seen": "2026-11-08"
   }
  ],
- "last_refreshed": "2026-11-23T19:15:31.446Z"
+ "last_refreshed": "2026-11-30T20:15:15.878Z"
 }
