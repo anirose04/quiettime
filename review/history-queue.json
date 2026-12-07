@@ -250,6 +250,45 @@
     "landing": "https://doi.org/10.1017/s0026749x26102297"
    },
    "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1017/mdh.2026.10062",
+   "doi": "10.1017/mdh.2026.10062",
+   "title": "Global research on Unit 731 medical atrocities: from the 1950s to the 2020s",
+   "category": "ideas",
+   "authors": [
+    "Yan-jun Yang",
+    "Alissa Wang"
+   ],
+   "author_count": 2,
+   "source": "Medical History",
+   "date": "2026-07-06",
+   "abstract": "During World War II, the Japanese Kwantung Army's Unit 731 secretly conducted large-scale, inhumane, and unethical human experimentation in China, culminating in one of the most heinous medical atrocities, crimes against humanity, and war crimes in the Asia-Pacific theatre of the war. Despite the gravity of the subject matter and its historical significance, research on Unit 731 has, for a long time, been rather limited, but has gradually increased in recent decades. In this article, we identify several important characteristics and trends in research activities related to Unit 731, with a view to providing a general overview of the existing scholarship and to providing recommendations for future research. From the 1950s to the 1970s, academic research started to accumulate. The second stage was one of rapid development from the 1980s to the 1990s. During this period, research efforts in Japan had a far-reaching influence and began to spread to China, Europe, and the U.S. Scholars from scientific, medical, and educational communities began participating in Unit 731 research successively. The third stage of multi-dimensional development began at the onset of the twenty-first century. Research expanded into comparative inquiries of Japanese medical atrocities and their Nazi counterpart; at the same time, research on many topics in diverse disciplines was also deepened and intensified. In addition to focusing on pragmatic issues such as reflections and actions of modern society and reconciliation, researchers have also been concerned with historical writing and collective memory.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1017/mdh.2026.10062",
+    "landing": "https://doi.org/10.1017/mdh.2026.10062"
+   },
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1111/ehr.70126",
+   "doi": "10.1111/ehr.70126",
+   "title": "Hunting for Hollanders: The community responsibility system, trade sanctions, and public debt in the late‐medieval Low Countries",
+   "category": "power",
+   "authors": [
+    "Jaco Zuijderduijn"
+   ],
+   "author_count": 1,
+   "source": "The Economic History Review",
+   "date": "2026-05-19",
+   "abstract": "To persuade creditors to lend, cities in the Low Countries relied on a community responsibility system that made all citizens personally liable for public debt. This exposed itinerant citizens to significant risks: their merchandise could be confiscated by creditors, and they could even be imprisoned for debt. Although it is usually difficult to assess how such sanctions were enforced in practice, this study examines a unique account of a group of creditors actively pursuing repayment. Their principal debt collector was a monk of the Carthusian order who travelled tirelessly throughout the Lower Rhine region in search of inhabitants of the county of Holland. This monk‐turned‐bounty‐hunter primarily targeted merchants and their goods but also sought to seize financial instruments and real estate owned by Hollanders. Whilst existing literature emphasizes reputation‐based mechanisms to explain polities’ access to credit, this evidence suggests that sanction‐based mechanisms were equally important: reprisals proved effective in recovering debts. Considering that the community responsibility system exposed merchants to sanctions, its survival into the early modern period is quite striking. I argue that the creation of public debt secured political and economic privileges that cities valued more highly than the safety of their merchants.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1111/ehr.70126",
+    "landing": "https://doi.org/10.1111/ehr.70126"
+   },
+   "first_seen": "2026-12-07"
   }
  ]
 }

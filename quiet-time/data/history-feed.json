@@ -4,7 +4,7 @@
  "window_days": 365,
  "about": "Every item here was read before publication: the title and abstract, checked against the paper's Crossref record. The full papers were not read unless a decision in review/decisions.json says so. abstract is the authors' own text under an open licence.",
  "counts": {
-  "items": 25
+  "items": 23
  },
  "items": [
   {
@@ -225,25 +225,6 @@
    "first_seen": "2026-11-08"
   },
   {
-   "id": "doi:10.1017/mdh.2025.10030",
-   "doi": "10.1017/mdh.2025.10030",
-   "title": "When hospitals came to Sweden in the eighteenth century: a foreign import with practical difficulties",
-   "category": "ideas",
-   "authors": [
-    "Maria Sjöberg"
-   ],
-   "author_count": 1,
-   "source": "Medical History",
-   "date": "2025-12-05",
-   "abstract": "Since Foucault's seminal work in the 1960s on the consequences of eighteenth-century discursive shifts in medicine, the establishment of hospitals during this period has often been interpreted as a progressive innovation driven primarily by medical scientists. However, less attention has been given to the ways in which the founding of hospitals was intertwined with domestic traditions and the practical challenges inherent in their implementation. By examining the establishment of the Seraphim Hospital in Stockholm, along with subsequent hospital foundations in Sweden, the practical difficulties involved become evident. Some of these challenges, particularly those related to funding difficulties, bear a striking resemblance to contemporary discussions on enhancing the efficiency of healthcare, despite the differing historical contexts. In the Swedish eighteenth-century context, ecclesiastical authority in medical matters persisted and played a role in the establishment process, while the military character of the kingdom also influenced hospital development. The conclusion drawn is that both national and local conditions shaped how medical reforms were conceived and practised. The historiographical emphasis on novelty and change may, at times, obscure the continuity of past practices, which undeniably played a crucial role in shaping the new. The concept of path dependency is thus employed not only to trace these historical connections but also to explore the ways in which they influenced the Swedish context, ultimately shaping the trajectory of hospital development in the country.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1017/mdh.2025.10030",
-    "landing": "https://doi.org/10.1017/mdh.2025.10030"
-   },
-   "first_seen": "2026-11-08"
-  },
-  {
    "id": "doi:10.1017/s0018246x26102167",
    "doi": "10.1017/s0018246x26102167",
    "title": "Calligraphy after Print: Script, Self, and Society in the Material Renaissance",
@@ -354,25 +335,6 @@
    "links": {
     "doi": "https://doi.org/10.1017/s0018246x26102052",
     "landing": "https://doi.org/10.1017/s0018246x26102052"
-   },
-   "first_seen": "2026-11-08"
-  },
-  {
-   "id": "doi:10.1111/ehr.70069",
-   "doi": "10.1111/ehr.70069",
-   "title": "The circulation and distribution of classical Greek coinage",
-   "category": "power",
-   "authors": [
-    "Zane Mullins"
-   ],
-   "author_count": 1,
-   "source": "The Economic History Review",
-   "date": "2025-11-30",
-   "abstract": "From a sample of the most prominent Greek city‐states, data involving a total of 999 hoards and 160,007 coins from 550 to 300 BC were collected to discern the relative magnitudes, consistency of issue, and distribution of Classical Greek coinages. Of the city‐states in this sample, the data display the widespread international use of several Classical Greek coinages. Most notable amongst these are the proliferation of Corinthian‐style coinage in Sicily and Italy and the penetration of Athenian coinage into non‐Greek areas such as the Levant and Egypt. The international movement of coins bolsters other forms of evidence for trade between Mediterranean civilizations in antiquity. Foreign imitations of the most successful internationally circulating coinages are also quantified and discussed.",
-   "abstract_license": "cc-by-nc",
-   "links": {
-    "doi": "https://doi.org/10.1111/ehr.70069",
-    "landing": "https://doi.org/10.1111/ehr.70069"
    },
    "first_seen": "2026-11-08"
   },
@@ -493,5 +455,5 @@
    "first_seen": "2026-11-08"
   }
  ],
- "last_refreshed": "2026-11-30T20:15:15.878Z"
+ "last_refreshed": "2026-12-07T20:47:10.973Z"
 }

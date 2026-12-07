@@ -785,7 +785,7 @@
    "authors": [
     "William B. Meese",
     "Jordan Rubin‐McGregor",
-    "Kyle Anderson",
+    "Kyle M. Anderson",
     "Kathleen R. Bogart",
     "Brandon L. Boring",
     "S. Mason Garrison",
@@ -1269,7 +1269,7 @@
     "Miruna Rascu",
     "Pranav Sankhe",
     "Shuyi Luo",
-    "Miriam C. Klein-Flügge",
+    "Miriam Cornelia Klein-Flügge",
     "Ali Mahmoodi"
    ],
    "author_count": 9,
@@ -2764,6 +2764,638 @@
    },
    "cites_collection": [],
    "first_seen": "2026-11-30"
+  },
+  {
+   "id": "doi:10.1098/rsos.260719",
+   "doi": "10.1098/rsos.260719",
+   "openalex": "W7233535149",
+   "title": "Shared face-processing mechanisms for identity and expression: evidence from individual differences using naturalistic and dynamic stimuli",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "James D. Dunn",
+    "Cecilia Wang",
+    "Saakshi Koul",
+    "David White"
+   ],
+   "author_count": 4,
+   "source": "Royal Society Open Science",
+   "date": "2026-12-01",
+   "abstract": "Classical face perception models propose separate cognitive and neural pathways for processing identity and emotional expression. However, reliable associations between face-identity and expression abilities suggest some shared processing. We examined whether this association is face-specific and whether it generalizes across different stimulus formats and levels of familiarity. In experiment 1, we found that super-recognizers-with confirmed exceptional face identity processing ability-also outperformed typical viewers on naturalistic expression recognition. Among typical viewers, face memory and face matching were associated with expression recognition. After controlling for object-recognition ability, however, only the association between face matching and expression recognition remained significant, indicating contributions from both face-specific and broader visual-recognition processes. In experiment 2, we examined dynamic expressions from a television series in participants familiar or unfamiliar with its actors. Familiarity improved identity matching but not dynamic emotion-recognition accuracy. Identity-expression associations were mixed: five of eight group-specific correlations were significant, but dynamic emotion recognition was only related to an identity measure when participants were familiar with the show. Further, the two emotion measures were associated among familiar, but not unfamiliar, participants. Together, these findings suggest that partly shared face-specific mechanisms support both abilities across naturalistic tasks, while familiarity benefits remain specific to identity judgments.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1098/rsos.260719",
+    "landing": "https://doi.org/10.1098/rsos.260719",
+    "oa": "https://royalsocietypublishing.org/rsos/article-pdf/doi/10.1098/rsos.260719/6181316/rsos.260719.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.31234/osf.io/gy2zx",
+   "doi": "10.31234/osf.io/gy2zx",
+   "openalex": "W7241955367",
+   "title": "Distanced Language is a Correlate, Not a Cause, of Reappraisal Success",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Claire Whiting",
+    "Christopher S. Rozek",
+    "David Charles Rozek",
+    "Benjamin Kedl",
+    "Razia S. Sahi",
+    "Angela Challman",
+    "Jenalee R. Doom",
+    "Erik C Nook"
+   ],
+   "author_count": 8,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-01",
+   "abstract": "Changing our thoughts to change our emotions (cognitive reappraisal) is linked with better mental health. Language may offer a lever to improve cognitive reappraisal. Linguistic distance (i.e., shifting verb tense, pronouns, and other words away from the self and the present moment) is consistently correlated with successful reappraisal. Does changing a handful of one’s words enhance emotion regulation? Across four studies (total N=4293), we tested this possibility. All four supported a correlation between linguistic distancing and reappraisal efficacy, but our three experimental studies found that manipulations to increase linguistic distance had no causal effect on reappraisal success, even when they increased self-reported psychological distance. These results show that instructing people to shift verb tense and pronoun use does not enhance cognitive reappraisal, and that distanced language may be a marker of successful reappraisal rather than a means to it.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/gy2zx",
+    "landing": "https://doi.org/10.31234/osf.io/gy2zx",
+    "oa": "https://doi.org/10.31234/osf.io/gy2zx"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.31234/osf.io/745wa",
+   "doi": "10.31234/osf.io/745wa",
+   "openalex": "W7241949717",
+   "title": "Embodied Emotions in Finnish language",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Saana Svärd",
+    "Heidi Jauhiainen",
+    "Aatu Liimatta",
+    "Ellie Bennett",
+    "Juha M. Lahnakoski",
+    "Lauri Nummenmaa",
+    "Mikko Sams",
+    "Ulrike Steinert"
+   ],
+   "author_count": 8,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-01",
+   "abstract": "How emotions are embodied in language remains an important question at the intersection of linguistics, psychology, and cognitive science. While embodied emotions have been examined in several languages, Finnish has received little attention. This article investigates the relationship between emotion and body lexemes in Finnish by combining computational corpus linguistics with qualitative textual analysis. Drawing on a corpus of approximately 30 million sentences from Finnish newspapers and periodicals, we identify semantic associations between words denoting emotions and body parts using word-embedding techniques based on pointwise mutual information. These associations are visualized as bodily heat maps that indicate the body regions most closely linked to different emotion categories. Cluster analysis revealed three main clusters of the emotion categories. First, pride and love connect to each other. The largest cluster is formed by five negative emotions: disgust, contempt, anger, jealousy and shame. The third cluster is formed by sadness, depression, fear, and anxiety. Across categories, the heart, eyes, face, neck, and stomach emerge as particularly salient bodily loci of emotion. To validate the quantitative findings, we conduct a close-reading case study of the association between sadness and the heart, demonstrating how expressions of sadness are embedded in recurrent linguistic and cultural contexts. The results show that embodied emotions can be reliably detected through large-scale corpus analysis. More broadly, the study demonstrates the value of combining distant and close reading for investigating emotional language and the body.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/745wa",
+    "landing": "https://doi.org/10.31234/osf.io/745wa",
+    "oa": "https://doi.org/10.31234/osf.io/745wa"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "openalex:W7242543595",
+   "doi": null,
+   "openalex": "W7242543595",
+   "title": "The right visual field advantage for word recognition is not due to a biased distribution of spatial attention",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Gianna Cacciato",
+    "Alex L. White",
+    "Devon Lack",
+    "Mariam Umar Latif"
+   ],
+   "author_count": 4,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-02",
+   "abstract": "Written words are generally easier to recognize in the right visual field (RVF) than in the left visual field (LVF). This asymmetry is typically measured while participants maintain fixation and judge words at unpredictable locations, unlike how readers frequently shift attention in advance of moving their eyes along a line of text. Here, we manipulate spatial attention in order to elucidate its role in the hemifield asymmetry. The question is whether English words are still easier to recognize in the RVF even when attention is focused toward the LVF during the preparation of a leftward saccade. In two experiments, we analyzed accuracy for semantic categorization of a word flashed briefly to the right or left of fixation. On neutral trials, participants maintained fixation and attended to both sides equally. On saccade trials, a central pre-cue prompted participants to immediately saccade to the left or right. The word appeared just before the saccade, either at the cued side (2/3 of trials) or the opposite side (1/3 of trials). Compared to the neutral condition, accuracy on saccade trials increased for words at the cued side and decreased at the opposite side. Thus, presaccadic attention modulated parafoveal word recognition. However, the hemifield asymmetry was never reversed: even just before a leftward saccade, accuracy was better for words in the RVF than in the LVF. Therefore, the hemifield asymmetry is not due to an attentional bias to the right, as it persists when attention is focused to the left. Rather, in line with neurophysiological evidence, we conclude that it is due to the left lateralization of reading-related brain areas.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": null,
+    "landing": "https://osf.io/u5sre",
+    "oa": "https://osf.io/u5sre"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "openalex:W7242559501",
+   "doi": null,
+   "openalex": "W7242559501",
+   "title": "Evaluating, Isolating, and Calibrating Artificial Intelligence Roles in Psychological Research: A Practical Diagnostic Framework",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Ze Wang"
+   ],
+   "author_count": 1,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-02",
+   "abstract": "Artificial intelligence (AI) tools, including generative large language models (LLMs), text-embedding models, and natural language inference (NLI) models, are increasingly used across psychological research. Researchers use these tools to generate test items and experimental stimuli, estimate pre-data item correlations, simulate participant responses, and grade open-ended text. Although recent tutorials explain how to implement these methods, researchers still need an accessible framework for three practical decisions: (a) when an automated procedure can validly substitute for human data, (b) what threats arise when AI tools are used at multiple stages of one study, and (c) how many human participants an imperfect AI tool saves when direct substitution is unwarranted. Grounded in the contrast between compressed verbal discourse and embodied human behavior, I introduce a four-step diagnostic framework. Gate 1 audits training-data independence and construct saturation. Gate 2 tests statistical equivalence and subgroup-unbiased scoring for item generators, judges, and graders. Gate 3 evaluates score variability, measurement comparability, and experimental validity for synthetic participants and scale priors. Gate 4 checks cross-stage independence across workflows. When direct substitution is unsupported, pairing AI outputs with a human anchor sample expresses partial AI signal in human respondent equivalents above non-AI statistical baselines. I provide a self-contained R tutorial with simulated data, a two-tier human-anchoring standard, a reporting checklist, and an empirical Monte Carlo case study in the Supplemental Material.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": null,
+    "landing": "https://osf.io/pze25",
+    "oa": "https://osf.io/pze25"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1002/ejsp.70118",
+   "doi": "10.1002/ejsp.70118",
+   "openalex": "W7213922008",
+   "title": "Cultural Models of Everyday Love in Contemporary Spain: A Mixed‐Methods Cultural Consensus Study",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Saeideh Heshmati",
+    "Jaymes Paolo Rombaoa",
+    "Lindy Williams",
+    "Dana Hussein",
+    "Carmen Goicoechea",
+    "Andrew Villamil",
+    "Catalina LeeAnn Oselio",
+    "Saina Salamati"
+   ],
+   "author_count": 15,
+   "source": "European Journal of Social Psychology",
+   "date": "2026-09-28",
+   "abstract": "Using a sequential mixed‐method approach guided by Cultural Consensus Theory, we examined shared agreement about daily experiences that evoke feelings of love in the Spanish culture. In Study 1, we conducted semi‐structured interviews (n = 54), two‐person interviews (n = 6) and focus groups (3–5 participants; n = 40). Qualitative analyses found recurring experiences centred on explicit affection, dependable support and care, quality time and thoughtful actions. In Study 2, a representative sample of Spaniards (N = 502) evaluated these experiences to assess if cultural agreement elicit feelings of love. Cognitive psychometric analysis revealed strong shared agreement. Experiences most likely to evoke love involved support and dependability, shared quality time and explicit expressions of love, particularly within close relationships such as family, partners and friends. In contrast, controlling or possessive behaviours from romantic or familial ties were unlikely to elicit love. These findings advance social psychological theory by demonstrating that everyday love can be understood as a form of shared cultural knowledge, specifically a relational social schema that can be empirically identified through Cultural Consensus Theory.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1002/ejsp.70118",
+    "landing": "https://doi.org/10.1002/ejsp.70118",
+    "oa": "https://doi.org/10.31234/osf.io/92n6c_v3"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1111/bjso.70160",
+   "doi": "10.1111/bjso.70160",
+   "openalex": "W7242932113",
+   "title": "“We still carry the tag”: Mothers' accounts of stigma following forced adoption in Ireland",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Dearbhla Moroney",
+    "Aisling T. O’Donnell",
+    "Mary O'Connor",
+    "Orla T. Muldoon"
+   ],
+   "author_count": 4,
+   "source": "British Journal of Social Psychology",
+   "date": "2026-12-05",
+   "abstract": "Mothers' experiences of losing a child to adoption in Ireland have historically been overlooked, in part due to the stigma surrounding unmarried pregnancy and adoption. While this stigma is widely recognized as significant in this context, the mechanisms through which it shapes mothers' experiences following forced adoption remain insufficiently explored. Drawing on a Social Identity Approach (SIA), the present study addresses this gap by examining the role of stigma in shaping mothers' experiences following forced adoption in Ireland. Semi-structured interviews were conducted with 11 mothers and were analysed using reflexive thematic analysis. The analysis emphasizes how stigma shapes mothers' social positioning and, consequently, their social identities. Two themes were produced: (1) \"I was damned if I did, and I was damned if I didn't,\" and (2) \"Don't be bringing shame on the family.\" Together, these themes highlight how stigma is enacted through the imposition of transgressive identities alongside the exclusion from socially valued ones, particularly in relation to gender and family. Theoretical discussion of these findings highlights the value of the SIA for conceptualising the impact of adoption stigma. Implications for improving adoption supports for mothers are also discussed.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1111/bjso.70160",
+    "landing": "https://doi.org/10.1111/bjso.70160",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjso.70160"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1037/pspp0000622",
+   "doi": "10.1037/pspp0000622",
+   "openalex": "W4413941568",
+   "title": "Of break-ups and new beginnings: Subjective event perceptions in adult attachment dynamics during relationship transitions.",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Alex Christoph Traut",
+    "Fabian Gander",
+    "Rebekka Weidmann",
+    "William J. Chopik",
+    "Alexander Grob"
+   ],
+   "author_count": 5,
+   "source": "Journal of Personality and Social Psychology",
+   "date": "2026-12-03",
+   "abstract": "Attachment orientations are theorized to change in response to significant interpersonal life events. However, empirical findings remain mixed. Moreover, the role of subjective event perceptions-though emphasized in personality research-has been largely neglected in research on attachment development. In a longitudinal study spanning seven waves over 2.5 years, we examined how romantic relationship transitions-entering or ending a committed relationship-predict changes in attachment anxiety and avoidance and whether these effects are moderated by subjective event perceptions. We analyzed data from 1,717 participants (69.6% women aged 18-40 years, M = 26.5 years) who were single (52%) or in a partnership (48%) at the beginning of the study. Using multilevel piecewise modeling, we distinguished selection, anticipation, and socialization effects. Avoidant individuals were less likely to enter new relationships (selection effect), and avoidance declined prior to partnering (anticipation effect). Both anxiety and avoidance shifted in response to transitions (socialization effects): Anxiety decreased after partnering and increased after separation, while avoidance showed a temporary decrease postseparation followed by a gradual increase. These shifts mirrored average differences between partnered and single individuals, suggesting rapid adaptation to new social roles. Subjective perceptions of the events (e.g., valence, social status decrease, predictability) showed limited moderation effects. Overall, findings underscore the importance of social role transitions in shaping attachment processes while suggesting that subjective evaluations may have a more nuanced role than previously assumed. These results contribute to personality theory by clarifying the contextual and experiential mechanisms underlying intraindividual change in attachment insecurity. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/pspp0000622",
+    "landing": "https://doi.org/10.1037/pspp0000622",
+    "oa": "https://doi.org/10.31234/osf.io/zk5xf_v2"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1037/pspp0000625",
+   "doi": "10.1037/pspp0000625",
+   "openalex": "W4415929038",
+   "title": "Stability and change of social and emotional loneliness across the lifespan: Evidence from two large-scale longitudinal studies.",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Anne Neuber",
+    "Naemi D. Brandt",
+    "Susanne Buecker"
+   ],
+   "author_count": 3,
+   "source": "Journal of Personality and Social Psychology",
+   "date": "2026-12-03",
+   "abstract": "Loneliness is a multidimensional experience comprising social and emotional facets. While previous research shows that loneliness exhibits both stable and dynamic patterns across the lifespan, little is known about how these trajectories unfold at the facet level. The present study investigates stability and change in social and emotional loneliness facets across the adult lifespan using two longitudinal, nationally representative data sets from the Netherlands (N = 16,732, Mage = 43.79 years, age range = 16-75 years) and Germany (N = 12,167, Mage = 63.05 years, age range = 42-84 years). We applied local structural equation modeling in latent measurement models to examine whether rank-order stability varied by age. We further used local structural equation modeling within second-order latent growth models to investigate age moderation of mean-level change for each loneliness facet separately. Measurement invariance tests supported the psychometric comparability of social and emotional loneliness items across age groups and time points. Overall, results indicated no evidence for age-related differences in the developmental trajectories of social and emotional loneliness, while rank-order stability was low to moderate relative to broader personality characteristics across the adult lifespan. This pattern may reflect the susceptibility of loneliness facets to individual life events and situational influences, distinguishing them from broader personality traits with higher stability patterns. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/pspp0000625",
+    "landing": "https://doi.org/10.1037/pspp0000625",
+    "oa": "https://doi.org/10.31234/osf.io/fz2tb_v2"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1002/ejsp.70140",
+   "doi": "10.1002/ejsp.70140",
+   "openalex": "W7238823830",
+   "title": "Threatened, Distressed, Aggrieved: Experimental Evidence That Masculinity Threat Produces Manosphere Grievance Among High‐Identifying Men",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Brooke Franklin-Paddock",
+    "Isabella Gilbert",
+    "Kaitlyn Davidson",
+    "Michael J. Platow",
+    "Tegan Cruwys",
+    "Michelle K. Ryan",
+    "Denise Ruggieri"
+   ],
+   "author_count": 7,
+   "source": "European Journal of Social Psychology",
+   "date": "2026-11-23",
+   "abstract": "In this research, we examine how the construction and fragility of masculine identity contributes to the rise of grievance‐based anti‐women ideology (i.e., aggrieved sexism). Integrating manosphere, masculinity and identity threat scholarship, we hypothesised that exposure to masculinity threats would increase aggrieved sexism via heightened state distress, particularly among men who strongly identify with their gender. Across two experimental studies (N = 537), conducted in‐person and online, we found support for our proposed pathway for two core contexts of masculinity threat: gender role incongruity and social exclusion. We further contextualised these findings through an exploratory mixed‐methods analysis examining the relationship between masculine identity strength and content. Together, our findings offer insight into how manosphere narratives exploit the fragility of hegemonic masculinity to mobilise grievance, advance our understanding of the psychological antecedents to radical misogyny and provide a roadmap for future research and prevention efforts.",
+   "abstract_license": "cc-by-nc",
+   "links": {
+    "doi": "https://doi.org/10.1002/ejsp.70140",
+    "landing": "https://doi.org/10.1002/ejsp.70140",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ejsp.70140"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1111/bjso.70152",
+   "doi": "10.1111/bjso.70152",
+   "openalex": "W7225455332",
+   "title": "Transnational voting as collective action in liminal occasion: Examination of political mobilization of non‐resident Turkish citizens in Germany",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Meral Gezici Yalçın",
+    "Elif Sandal Önal"
+   ],
+   "author_count": 2,
+   "source": "British Journal of Social Psychology",
+   "date": "2026-11-06",
+   "abstract": "This study examines transnational voting as collective action in a liminal occasion. Focusing on Turkey-origin residents in Germany during and after the 2023 Turkish national elections, it combines multi-sited ethnographic fieldwork with 17 post-election interviews. The ethnography shows how party alliances transformed formal voting rights into mobilization through organizational infrastructures, trusted networks, symbolic venues and ideological repertoires. The interviews show how these mobilizations were interpreted through contested entitlement, anti-immigrant sentiment, protective transnationalism and in-betweenness. Together, the findings show that transnational voting becomes collective action when it is organized through shared infrastructures, activated through social ties and interpreted as a claim to rights, recognition, protection or opposition. The article contributes to research on collective action, diaspora politics and transnational citizenship by showing how migrants' agency emerges from dual inclusion and exclusion across national contexts.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1111/bjso.70152",
+    "landing": "https://doi.org/10.1111/bjso.70152",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjso.70152"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1002/ejsp.70122",
+   "doi": "10.1002/ejsp.70122",
+   "openalex": "W7223842731",
+   "title": "Searching for the Core of Conspiracy Belief Systems: The Relationship Between Specific Beliefs and Generic Mentality",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Arturo Bertero",
+    "Matt N Williams",
+    "Federico Vegetti",
+    "Moreno Mancosu"
+   ],
+   "author_count": 4,
+   "source": "European Journal of Social Psychology",
+   "date": "2026-10-27",
+   "abstract": "Conspiracism is commonly measured through specific conspiracy beliefs and generalized conspiracy mentality, a broad tendency to suspect conspiracies behind events. Researchers often assume that these measures are psychometrically distinct and that mentality accounts for correlations among beliefs. We evaluate the cross‐sectional statistical implications of these assumptions using psychological network analysis in three comparative studies spanning nearly 30,000 respondents, 17 country samples and multiple validated scales. Mentality and beliefs are generally distinguishable, but their structural relationship varies across measurement strategies. With a comparative cross‐national belief battery, Study 1 falsifies the mentality‐centred account in seven of eight countries; the belief‐centred account is supported in France and falsified nowhere. Study 2, using salient US‐specific beliefs, points towards the mentality‐centred account, although both tests are inconclusive. With country‐specific beliefs, Study 3 falsifies the mentality‐centred account in six countries and the belief‐centred account in all eight. These findings challenge the view that conspiracy mentality consistently organizes beliefs and underscore the importance of how both constructs are measured.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1002/ejsp.70122",
+    "landing": "https://doi.org/10.1002/ejsp.70122",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ejsp.70122"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1111/bjso.70153",
+   "doi": "10.1111/bjso.70153",
+   "openalex": "W7222910686",
+   "title": "Who is perceived as vulnerable? The role of gender conformity cues and explicit sexual orientation",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Philipp Agostini",
+    "Morgana Lizzio‐Wilson",
+    "Mario Gollwitzer",
+    "Fabio Fasoli"
+   ],
+   "author_count": 4,
+   "source": "British Journal of Social Psychology",
+   "date": "2026-11-10",
+   "abstract": "A substantial proportion of gay men report experiencing everyday harassment, raising questions about how observers interpret victimizing situations. Understanding these patterns requires examining how intersecting social categories shape perceptions of vulnerability, and how vulnerability is related to victim blaming. We investigated how minimal behavioural cues of gender conformity and explicitly disclosed sexual orientation jointly influence vulnerability-related impressions. In Studies 1a/b (N = 248), gender non-conforming targets were consistently perceived as more vulnerable and more susceptible to victimization. Studies 2a/b (N = 452) replicated these effects, while we found no significant effects of explicit sexual orientation on impressions of vulnerability and victimization susceptibility and no significant interactions with gender conformity. These findings highlight the consistent role of behavioural cues of gender conformity in shaping vulnerability-related impressions when intersecting identity information is available. Moreover, perceived vulnerability was positively associated with both direct and indirect victim blaming, which suggests that vulnerability-related impressions, rather than identity cues alone, are relevant to blame-related judgements. Together, the results highlight how different sources of intersecting identity information are weighted when forming impressions of victimization and evaluating victims.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1111/bjso.70153",
+    "landing": "https://doi.org/10.1111/bjso.70153",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjso.70153"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1111/bjso.70134",
+   "doi": "10.1111/bjso.70134",
+   "openalex": "W7213366702",
+   "title": "Motivated by identity: A social identity analysis of why people become foster carers",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Kathy Phelan",
+    "Aisling T. O’Donnell",
+    "Sarah Jay",
+    "Lorraine Madden"
+   ],
+   "author_count": 4,
+   "source": "British Journal of Social Psychology",
+   "date": "2026-09-15",
+   "abstract": "Understanding why individuals are motivated to take on new identities, particularly why people choose to become foster carers, is critical to addressing persistent shortages in foster care systems. Despite policy consensus that foster care is the preferred alternative when children cannot remain with birth families, shortages persist across many countries. Research has traditionally emphasised individualistic motivations, such as altruism, neglecting broader social and identity-based factors. This study applies a Social Identity Approach, drawing on the Social Identity Model of Identity Change (SIMIC), to explore how social identities shape motivation to foster during life change. Semi-structured interviews with foster carers (n = 11) were analysed using reflexive thematic analysis. Three themes were identified. First, fostering aligned with pre-existing role identities, particularly parental and caregiving roles, allowing participants to maintain continuity and purpose during life transitions such as \"empty nest\" or infertility. Second, altruistic motivations were expressed within a collective framework, with participants perceiving themselves capable of providing support to children and families. Third, fostering was influenced by role models and normative practices, framing it as a shared, socially endorsed activity. Findings demonstrate fostering motivations are a dynamic identity process shaped by continuity, gain, and extension of valued social identities, offering the first application of SIMIC to identity-related motivations.",
+   "abstract_license": "cc-by-nc",
+   "links": {
+    "doi": "https://doi.org/10.1111/bjso.70134",
+    "landing": "https://doi.org/10.1111/bjso.70134",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjso.70134"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.31234/osf.io/5nkws_v1",
+   "doi": "10.31234/osf.io/5nkws_v1",
+   "openalex": "W7241940911",
+   "title": "How Online Social Norms Influence Adolescents’ Risk Perception and Risk-Taking",
+   "category": "social",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Marlene Hecht",
+    "Thorsten Pachur",
+    "Ralph Hertwig",
+    "Simon Ciranka",
+    "Christin Schulze"
+   ],
+   "author_count": 5,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-01",
+   "abstract": "Today’s adolescents frequently and sometimes extensively use social media. Adolescence has also always been a period of heightened social sensitivity. This combination may foster risky behavior, which is often disproportionately displayed on social media. Here, we examine descriptive norms (i.e., behaviors others commonly exhibit) as a potential contributor to the link between social media use and adolescent risk-taking. Specifically, we focus on how online norms around risk-taking impact risk perception and risk-taking behavior in adolescents as compared to adults. In a lab study, adolescents (N = 124, 13–16 years) and young adults (N = 124, 24–30 years) indicated how often they engage in various risky behaviors, how these behaviors appear in their online and offline social environments, and how risky and beneficial they perceive each behavior to be. Participants across age groups rated risks with stronger and more consistent online and offline norms (i.e., risk behaviors shown more often and more consistently among their online and offline environments) as less risky and more beneficial. Stronger and more consistent norms, in turn, were also associated with higher risk-taking. Adolescents were more strongly influenced by social norms from both online and offline environments than adults when judging the benefits of risky behavior. We found no evidence that a rank-based model of social sampling from online and offline environments accounted for participants’ risk perception. Taken together, our findings suggest that when judging risks, adolescents may be more susceptible to social information than adults are, both online and offline.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/5nkws_v1",
+    "landing": "https://doi.org/10.31234/osf.io/5nkws_v1",
+    "oa": "https://doi.org/10.31234/osf.io/5nkws_v1"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "openalex:W7242702199",
+   "doi": null,
+   "openalex": "W7242702199",
+   "title": "Mapping and Sampling Behavioral Domains: A Behavior-Centered Approach Applied to Environmentally Sustainable Consumption",
+   "category": "social",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Bert Weijters",
+    "Kobe Millet",
+    "Berre Deltomme"
+   ],
+   "author_count": 3,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-03",
+   "abstract": "Many constructs in marketing and consumer research encompass multiple distinct behaviors. Environmentally sustainable consumption, ethical consumption, prosocial behavior, and healthy consumption are often treated as unified constructs, although their constituent behaviors may differ substantially in psychological attributes. Yet, research frequently examines such constructs using one or a few behaviors and generalizes findings to the broader behavioral domain. We conceptualize behavior selection as a domain sampling problem and introduce a behavior-centered approach to mapping and sampling behavioral domains. The approach treats behaviors as focal units of analysis, maps them according to theoretically relevant psychological attributes, and identifies key dimensions of behavioral variation. The resulting behavioral map serves two purposes: characterizing domain structure and identifying distinct subdomains, and systematically selecting behavioral operationalizations aligned with theoretical claims rather than convenience or familiarity. Applied to environmentally sustainable consumption (ESC), we map 183 behaviors onto five reproducible behavioral dimensions and derive a six-subdomain solution as a descriptive summary of the resulting continuous behavioral space. We demonstrate how the map can be used to assess the behavioral scope of prior findings and introduce the Behavioral Domain Atlas, an interactive tool for selecting among the 183 mapped ESC behaviors for conventional experiments and multi-proxy designs. More broadly, this framework supports systematic behavioral operationalization and more defensible generalization across behaviors, making behavior selection an explicit component of theory testing rather than an implicit study-design choice.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": null,
+    "landing": "https://osf.io/jbt8q",
+    "oa": "https://osf.io/jbt8q"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "openalex:W7242707741",
+   "doi": null,
+   "openalex": "W7242707741",
+   "title": "A Socioecological Account of Income-Based Socioeconomic Status",
+   "category": "social",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Nele Claes",
+    "Matthias S Gobel",
+    "Qi Wang"
+   ],
+   "author_count": 3,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-03",
+   "abstract": "Socioeconomic status (SES) shapes how individuals think, feel and behave. In this chapter, we focus on income as a distinct dimension of SES and propose that financial resources shape individuals’ opportunities to exercise control over their everyday circumstances and important life outcomes. We review evidence suggesting that sense of control can help explain socioeconomic differences in physical health, subjective wellbeing, social cognition and interpersonal behaviour, while also discussing limitations in the available evidence. We then consider two contextual moderators. First, economic inequality may shape the opportunities for control afforded by income, depending on how resources and opportunities are organised within particular environments. Second, cultural norms may influence how individuals respond to the control and constraints that income-based SES provides, including whether they seek to influence or adjust to their circumstances, and how agency is expressed in interpersonal behaviour. Together, the reviewed evidence offers a socioecological framework for understanding how income-based SES and everyday experiences of control and constraint may become psychologically consequential.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": null,
+    "landing": "https://osf.io/sf3xt",
+    "oa": "https://osf.io/sf3xt"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "openalex:W7242747244",
+   "doi": null,
+   "openalex": "W7242747244",
+   "title": "Prior Knowledge, Source Recall and Epistemic Evaluation in Learning Through Open Web Search",
+   "category": "social",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Jean-Sébastien Vayre",
+    "Mohamed S. Benlamine"
+   ],
+   "author_count": 2,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-02",
+   "abstract": "Purpose. To examine relationships between prior knowledge, search behaviours, source recall, epistemic evaluation and learning, considering individual resources and anticipated social interdependence. Design/methodology/approach. Ninety-six participants searched the Web individually for 20 minutes on animal proteins before a cooperative or competitive debate. Navigation, source recall and evaluations were recorded; factual knowledge was measured before the session (T1), after search, recall and evaluation (T2), and after debate (T3). Analyses account for clustering within 34 sessions. Findings. From T1 to T2, knowledge increased by 1.40 points out of 20 and variance decreased by 55.3%. Exploratory interactions suggest that search–knowledge associations depend on prior knowledge. Source evaluation and socioeconomic status remained associated with T2 after adjustment, whereas recall showed no significant additional association. Relative time on search engine results pages was associated with perceived knowledge after adjusting for factual knowledge. No significant association of framing with T2, overall strategies or source evaluation was established. Research limitations/implications. Fixed phase order, combined search–recall–evaluation activities and unmeasured social goals preclude isolation of causal mechanisms. Practical implications. Guidance should consider prior knowledge and promote nuanced source evaluation. Originality/value. Combining behavioural, cognitive and social measures, this study distinguishes activity, exposure, recall and evaluation, connecting search as learning with epistemic vigilance, social inequalities and persuasive communication.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": null,
+    "landing": "https://osf.io/agpsu",
+    "oa": "https://osf.io/agpsu"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1098/rsos.240828",
+   "doi": "10.1098/rsos.240828",
+   "openalex": "W7241972912",
+   "title": "A school-based RCT of social-emotional learning on child emotion regulation and internalizing symptoms: considering implementation effects via complier average causal effect estimation and its real-world challenges",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Margarita Panayiotou",
+    "Annie O’Brien",
+    "Melek Alemdar",
+    "João Roberto dos Santos",
+    "Suzanne Hamilton",
+    "Ola Demkowicz",
+    "Jan Rasmus Boehnke",
+    "Neil Humphrey"
+   ],
+   "author_count": 8,
+   "source": "Royal Society Open Science",
+   "date": "2026-12-01",
+   "abstract": "Implementation variability is theorized to be a key modifier of the effects of universal, school-based interventions, yet there remains relatively little rigorous evidence to support this assertion. In this Registered Report, we sought to examine implementation moderator effects using complier average causal effect (CACE) estimation in the context of a randomized trial of the Passport: Skills for Life, a social and emotional learning programme. A total of 62 schools (N = 2425 children aged 8-9 across 95 classrooms) were allocated to intervention (Passport; N = 1264) or control (N = 1161) conditions. Two-level mixture CACE models were fitted to explore the impact of Passport on internalizing symptoms (primary outcome) and emotion regulation (secondary outcome) at post-intervention accounting for compliance with the intervention. Findings indicated that implementation dosage was high, with teachers delivering an average of 16.68 sessions (s.d. = 3.47) (out of possible 18) and over half of classrooms delivering the full programme. The CACE analyses did not support the pre-registered hypotheses: Passport had no statistically significant or practically meaningful effect on children's internalizing symptoms (d = 0.00) or emotion regulation (d = 0.07) when fully implemented. Real-world challenges with estimating CACE in school-based cluster-randomized controlled trials are discussed.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1098/rsos.240828",
+    "landing": "https://doi.org/10.1098/rsos.240828",
+    "oa": "https://royalsocietypublishing.org/rsos/article-pdf/doi/10.1098/rsos.240828/6180002/rsos.240828.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1111/bjep.70135",
+   "doi": "10.1111/bjep.70135",
+   "openalex": "W7225410065",
+   "title": "Help or hindrance? How socioeconomic status alters preservice teachers' perceptions of parental homework support",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Janina Dickert",
+    "Sabine Glock"
+   ],
+   "author_count": 2,
+   "source": "British Journal of Educational Psychology",
+   "date": "2026-11-05",
+   "abstract": "BACKGROUND: Parental homework support is considered a key aspect of how parents contribute to their children's academic success. However, it seems that certain forms of parental support are associated with teachers' rather negative perceptions of students' academic achievement and work habits. Such associations raise concerns that teachers may form biased assumptions about students on the basis of teachers' perceptions of parental homework support. AIMS: We aimed to investigate how information about parental homework support affects preservice teachers' judgements and attributions and whether the influence varies depending on students' SES. SAMPLES: The sample consisted of 106 preservice teachers in Study 1 and 316 preservice teachers in Study 2. METHOD: The preservice teachers judged a fictitious student's language and mathematical abilities on the basis of a vignette and indicated their perceived attributions of the student's academic achievement. Parental homework support (Studies 1 and 2) and students' SES (Study 2) were manipulated. RESULTS: Study 1 showed that academic achievement was rated lower for students who received frequent parental homework support than for those who received infrequent support. Study 2 showed that frequent parental homework support positively influenced preservice teachers' judgements of language proficiency for low-SES students, whereas it had no effect for high-SES students. Across the two studies, we consistently found that preservice teachers tended to attribute students' low performance to the parents when parents provided infrequent homework support. CONCLUSION: Parental homework support can affect preservice teachers' judgements and attributions and, especially regarding judgements, students' SES is a decisive factor.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1111/bjep.70135",
+    "landing": "https://doi.org/10.1111/bjep.70135",
+    "oa": "https://doi.org/10.1111/bjep.70135"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1111/bjep.70148",
+   "doi": "10.1111/bjep.70148",
+   "openalex": "W7242419338",
+   "title": "Students' other‐related social emotions: A two‐dimensional taxonomy of interpersonal emotions towards classmates",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Stefan Markus",
+    "Reinhard H. Pekrun"
+   ],
+   "author_count": 2,
+   "source": "British Journal of Educational Psychology",
+   "date": "2026-12-03",
+   "abstract": "BACKGROUND: As learning is inherently social, school settings elicit a wide range of social emotions. However, research has largely neglected students' social emotions directed towards classmates, and a systematic conceptualization of these emotions is lacking. AIMS: Drawing on control-value theory, we propose a two-dimensional taxonomy of other-related emotions. The taxonomy uses the emotions' object focus (relationship; interpersonal actions; attributes; fortune or misfortune) and their valence to conceptualize them. We developed the Social Emotions Toward Classmates Questionnaire (SECQ), examined whether the taxonomy adequately represents students' emotions towards classmates, and investigated construct validity through relations with external variables. SAMPLE: The sample comprised 1211 German secondary school students (Mage = 14.6 years; 49.6% female). METHODS: Students completed the 44-item SECQ, which assesses 14 interpersonal emotions towards classmates. Measurement models of increasing differentiation (ICM-CFA and set-ESEM) were compared. Construct validity was examined through latent correlations with relatedness satisfaction and frustration, peer belonging and achievement emotions. RESULTS: Findings were consistent with the proposed object × valence taxonomy: Students' emotions towards classmates were best represented by 14 distinct emotion factors differing in object focus and valence. Compassion, schadenfreude and envy departed from their hedonic classification, indicating a social-evaluative superordinate order. The scales showed close associations with relatedness and peer belonging and discriminant validity relative to achievement emotions. CONCLUSIONS: Students' other-related emotions towards classmates form a differentiated emotional domain in school contexts, organized by object focus and valence. The taxonomy and the SECQ provide a foundation for research on the emotional dimension of peer relationships at school.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1111/bjep.70148",
+    "landing": "https://doi.org/10.1111/bjep.70148",
+    "oa": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjep.70148"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1007/s10648-026-10238-0",
+   "doi": "10.1007/s10648-026-10238-0",
+   "openalex": "W7242001312",
+   "title": "A Systematic Review and Meta-analysis of Digital Interventions for Teachers’ Mental Health and Well-being",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Theresa Dicke",
+    "Danielle Jaen",
+    "Thomas Falls",
+    "Katherine Baker",
+    "Ziwen Teuber",
+    "Jiesi Guo",
+    "Taren Sanders",
+    "Geetanjali Basarkod"
+   ],
+   "author_count": 10,
+   "source": "Educational Psychology Review",
+   "date": "2026-12-01",
+   "abstract": "Teachers report high levels of stress, burnout, and psychological distress, highlighting the need for scalable support. Digital programs may offer a flexible alternative to face-to-face interventions, but their effectiveness for teachers has not been systematically synthesized. This preregistered systematic review and meta-analysis followed PRISMA guidelines and examined randomized controlled trials of digital interventions targeting teachers’ mental health, well-being, or burnout. Searches identified 32 eligible trials involving at least 7,655 participants. Twenty-two provided sufficient data for quantitative synthesis (118 effect sizes). The other ten, which compared alternative intervention formats or lacked sufficient statistics, were synthesized narratively. Most trials used inactive controls. Two studies were rated as low risk of bias, 20 as raising some concerns, and 10 as high risk. Selection of the reported result drove most some-concerns ratings; high-risk ratings reflected missing outcome data or concerns across several domains. A three-level random-effects meta-analysis accounting for multiple outcomes within studies indicated a pooled effect favoring digital interventions, g = 0.60, 95% CI [0.25, 0.95]. Between-study heterogeneity was high and stemmed largely from two trials, both rated as high risk of bias. Excluding them reduced the pooled effect to g = 0.36, 95% CI [0.23, 0.49], and greatly reduced heterogeneity. No moderator reached statistical significance, although effects were descriptively larger for stress- and distress-related outcomes. Digital interventions appear to produce small to moderate improvements in teacher mental health and well-being, but comparisons were mostly against inactive controls, and conclusions about magnitude remain limited by methodological variability.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1007/s10648-026-10238-0",
+    "landing": "https://doi.org/10.1007/s10648-026-10238-0",
+    "oa": "https://link.springer.com/content/pdf/10.1007/s10648-026-10238-0.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.31234/osf.io/vbctq",
+   "doi": "10.31234/osf.io/vbctq",
+   "openalex": "W7241955047",
+   "title": "Piloting a Student-Designed Gamified Intervention for Statistics Anxiety in R",
+   "category": "educational",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Liza Ivanova",
+    "Oonagh Steer"
+   ],
+   "author_count": 2,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-01",
+   "abstract": "Statistics is commonly integrated within psychology degrees, and for many students it may be the first time they interact with statistical theory and a statistical program. R is a coding language whose syntax, combined with conceptual learning, can cause anxiety towards statistics. This pilot study aimed to improve the R learning experience by decreasing anxiety and consequently improving question performance, using a self-designed gamified intervention based on self-determination theory (SDT). A 2 × 2 mixed, non-randomised, pre-post design with first- and second-year psychology undergraduates (n = 72) measured statistics question performance and statistics anxiety. Multilevel linear models found a decrease in question performance and no significant effect on anxiety. Comments praised the design but noted technical problems and a wish for feedback. Exploratory analyses suggest that student context, such as year group and prior experience, should inform future refinements. Keywords: statistics anxiety; gamification; self-determination theory; R; psychology education; pilot study",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/vbctq",
+    "landing": "https://doi.org/10.31234/osf.io/vbctq",
+    "oa": "https://doi.org/10.31234/osf.io/vbctq"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "openalex:W7242671388",
+   "doi": null,
+   "openalex": "W7242671388",
+   "title": "Connection and Well-Being: Youth-Led Mental Health Clubs and High School Adjustment Across Five Cohorts",
+   "category": "educational",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "G Wei Ng",
+    "Ayanna Farmer",
+    "Jordan A. Booker"
+   ],
+   "author_count": 3,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-03",
+   "abstract": "We used student surveys across five years to investigate how involvement in a specific extracurricular program—Our Minds Matter (OMM)—might be related to adjustment around school and psychological resources for mental health. This program was compelling to investigate because it is a preventive and upstream initiative to promote healthy mental health strategies among adolescents and it emphasizes youth autonomy and leadership in programming. We found that students’ positive appraisals of OMM clubs and their peers were repeated predictors of greater adjustment across multiple cohorts. We found that active OMM club members often endorsed greater social and personal adjustment relative to peers outside of clubs. There was also evidence of indirect benefits for students likely exposed to schoolwide, OMM programming.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": null,
+    "landing": "https://osf.io/th8dc",
+    "oa": "https://osf.io/th8dc"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-07"
   }
  ]
 }
