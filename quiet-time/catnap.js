@@ -13,7 +13,8 @@
   // a muted botanical palette; names are used in hints
   const PALETTE = [
     ['sage', '#afc3a2'], ['moss', '#8fa57a'], ['rose', '#d7a6a1'], ['peach', '#e6b89c'], ['gold', '#d9c27a'],
-    ['lavender', '#b9b2c9'], ['blue', '#a8c0c8'], ['terracotta', '#c98f6b'], ['olive', '#c4ca8f'], ['mauve', '#b38b9e']
+    ['lavender', '#b9b2c9'], ['blue', '#a8c0c8'], ['terracotta', '#c98f6b'], ['olive', '#c4ca8f'], ['mauve', '#b38b9e'],
+    ['teal', '#7f9e98'], ['bark', '#a6896f']
   ];
 
   let cn = null;      // { level, settings, byLevel, ready, bankUsed }
@@ -30,7 +31,7 @@
   function load() {
     let raw = {};
     try { raw = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { raw = {}; }
-    const out = { level: LEVELS.includes(raw.level) ? raw.level : 'easy', settings: { ...DEFAULTS }, byLevel: {}, ready: {}, bankUsed: Array.isArray(raw.bankUsed) ? raw.bankUsed.slice(-40) : [] };
+    const out = { level: LEVELS.includes(raw.level) ? raw.level : 'hard', settings: { ...DEFAULTS }, byLevel: {}, ready: {}, bankUsed: Array.isArray(raw.bankUsed) ? raw.bankUsed.slice(-40) : [] };
     if (raw.settings && typeof raw.settings === 'object') for (const k of Object.keys(DEFAULTS)) if (typeof raw.settings[k] === typeof DEFAULTS[k]) out.settings[k] = raw.settings[k];
     for (const l of LEVELS) {
       const g = raw.byLevel?.[l];
@@ -141,10 +142,10 @@
     const cost = perm => { let s = 0; for (const [k, w] of touch) s += w / Math.max(1, dE(perm[k >> 4], perm[k & 15])) ** 2; return s; };
     let best = null, bestCost = Infinity;
     for (let t = 0; t < 6; t++) {
-      let perm = seededShuffle(rand, [...Array(10).keys()]);
+      let perm = seededShuffle(rand, [...Array(PALETTE.length).keys()]);
       let c0 = cost(perm);
       for (let it = 0; it < 500; it++) {
-        const a = Math.floor(rand() * n), b = Math.floor(rand() * 10);
+        const a = Math.floor(rand() * n), b = Math.floor(rand() * PALETTE.length);
         if (a === b) continue;
         const q = perm.slice(); [q[a], q[b]] = [q[b], q[a]];
         const c1 = cost(q);
@@ -152,7 +153,7 @@
       }
       if (c0 < bestCost) { best = perm; bestCost = c0; }
     }
-    const cats = seededShuffle(rand, [...Array(10).keys()]);
+    const cats = seededShuffle(rand, [...Array(C.CATS.length).keys()]);
     ui.look = { colour: g => PALETTE[best[g]][1], name: g => PALETTE[best[g]][0], pattern: g => best[g], cat: g => cats[g] };
     ui.lookFor = p.id + p.regions;
     return ui.look;
@@ -282,7 +283,7 @@
     const defs = cn.settings.patterns ? `<defs>${patternDefs()}</defs>` : '';
     return `<svg class="cn-board-svg" viewBox="${-G / 2} ${-G / 2} ${W + G} ${W + G}" aria-hidden="true" focusable="false">${defs}<rect x="${-G / 2}" y="${-G / 2}" width="${W + G}" height="${W + G}" rx="${R + 2}" class="cn-plate"/>${under}${tiles}${pats}</svg>`;
   }
-  // ten quiet textures, one per palette colour, for the patterns setting
+  // twelve quiet textures, one per palette colour, for the patterns setting
   function patternDefs() {
     const ink = 'stroke="#2a3a2b" stroke-opacity=".38" stroke-width="3" fill="none"', dot = 'fill="#2a3a2b" fill-opacity=".34"';
     const P = [
@@ -295,7 +296,9 @@
       `<path d="M0 14q5-8 10 0t10 0" ${ink}/>`,
       `<path d="M10 4l6 11H4z" ${dot}/>`,
       `<path d="M0 0L20 20" ${ink}/>`,
-      ''
+      '',
+      `<path d="M0 5h20M0 15h20" ${ink} stroke-width="1.6"/>`,
+      `<rect x="6" y="6" width="8" height="8" ${dot}/>`
     ];
     return P.map((d, k) => `<pattern id="cn-p${k}" width="20" height="20" patternUnits="userSpaceOnUse">${d}</pattern>`).join('');
   }
@@ -308,7 +311,7 @@
     if ($id('cnLevel')) $id('cnLevel').value = cn.level;
     syncSettings();
     if (!g || ui.loading) {
-      host.innerHTML = `<div class="cn-loading">setting out ${cn.level === 'easy' ? 'an' : 'a'} ${cn.level} puzzle…</div>`;
+      host.innerHTML = `<div class="cn-loading">setting out a ${cn.level} puzzle…</div>`;
       updateTools(); return;
     }
     const p = g.puzzle, n = p.n;

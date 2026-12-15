@@ -68,7 +68,7 @@
   // region g is the region whose cat sits in row g of the answer. Each region gets its own appetite
   // (how often it grows) and temperament (whether it prefers to stay compact or to wander), which is
   // what keeps shapes and sizes varied. `singles` regions stay a single cell.
-  function growRegions(n, sol, rand, singles) {
+  function growRegions(n, sol, rand, singles, wander = 0) {
     const N2 = n * n, reg = new Int8Array(N2).fill(-1);
     const appetite = [], temper = [];
     for (let g = 0; g < n; g++) {
@@ -76,7 +76,7 @@
       // a log-normal-ish spread: a few hungry regions, a few modest ones
       const z = (rand() + rand() + rand() - 1.5) * 1.6;
       appetite.push(Math.exp(z));
-      temper.push(rand() * 2 - 1);   // > 0 compact, < 0 wandering
+      temper.push(rand() * 2 - 1 - wander * 1.6);   // > 0 compact, < 0 wandering; `wander` tilts every region towards snaking
     }
     const tiny = shuffle(rand, [...Array(n).keys()]).slice(0, singles);
     for (const g of tiny) appetite[g] = 0;
@@ -322,15 +322,19 @@
   // size is a starting point; what decides the level is the reasoning the solver needed
   const LEVELS = {
     // maxSingle: how many one-cell regions a board may end up with (a one-cell region is a free cat)
-    easy:   { sizes: [5, 6], singles: [0, 1], maxSingle: 1, accept: g => g.hardest <= 2 },
-    medium: { sizes: [7],    singles: [0, 0], maxSingle: 1, accept: g => g.hardest === 3 || (g.hardest === 2 && g.counts.confine >= 5) },
-    hard:   { sizes: [8, 9], singles: [0, 0], maxSingle: 1, accept: g => g.hardest === 5 },
-    expert: { sizes: [10],   singles: [0, 0], maxSingle: 0, accept: g => g.hardest === 8 || (g.hardest === 5 && (g.counts.pair || 0) >= 3) }
+    // twist: how hard the regions are tangled after the board is made (see twistRegions); minTangle:
+    //   the least share of neighbouring cells in different colours (tangle) a board may have
+    // widest: the most regions (or lines) one subset step had to hold at once; subsets: how many such steps
+    hard:          { sizes: [8, 9], singles: [0, 0], maxSingle: 1, twist: 3, minTangle: .38, accept: g => g.hardest === 5 },
+    harder:        { sizes: [10],   singles: [0, 0], maxSingle: 0, twist: 5, minTangle: .40, accept: g => g.hardest === 8 || (g.hardest === 5 && (g.counts.pair || 0) >= 3) },
+    'much harder': { sizes: [11],   singles: [0, 0], maxSingle: 0, twist: 8, minTangle: .43, accept: g => g.hardest === 8 && g.subsets >= 2 },
+    hardest:       { sizes: [12],   singles: [0, 0], maxSingle: 0, twist: 8, minTangle: .45, accept: g => g.hardest === 8 && (g.widest >= 4 || g.subsets >= 3) }
   };
-  const LEVEL_ORDER = ['easy', 'medium', 'hard', 'expert'];
+  const LEVEL_ORDER = ['hard', 'harder', 'much harder', 'hardest'];
 
   function summarise(res) {
-    return { hardest: res.hardest, score: res.score, counts: res.counts, steps: res.steps.length };
+    const wide = res.steps.filter(s => s.k >= 2).map(s => s.k);
+    return { hardest: res.hardest, score: res.score, counts: res.counts, steps: res.steps.length, widest: Math.max(0, ...wide), subsets: wide.length };
   }
 
   // region shapes that look too regular are thrown away: every region a straight bar, or a
@@ -353,11 +357,50 @@
     return true;
   }
 
+  // how tangled the colours are: the share of neighbouring cell pairs that sit in different regions
+  // (about .25–.3 for round blobs, higher when regions snake and wrap round each other)
+  function tangle(n, reg) {
+    let diff = 0;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      const i = r * n + c;
+      if (c + 1 < n && reg[i] !== reg[i + 1]) diff++;
+      if (r + 1 < n && reg[i] !== reg[i + n]) diff++;
+    }
+    return diff / (2 * n * (n - 1));
+  }
+
+  // twist the regions: move border cells into a neighbouring region whenever that lengthens the
+  // borders (or keeps them), so regions grow arms and wrap round each other. The answer's cats never
+  // move, every region stays connected and keeps at least two cells.
+  function twistRegions(n, reg, sol, rand, rounds, stillOk = () => true) {
+    const N2 = n * n, keep = new Set(sol.map((c, r) => r * n + c));
+    const size = new Array(n).fill(0); for (const g of reg) size[g]++;
+    const cap = Math.ceil(N2 * 0.27);
+    const diffAround = (i, g) => { let d = 0; for (const j of orthoNeighbours(n, i)) if (reg[j] !== g) d++; return d; };
+    for (let t = 0; t < rounds; t++) {
+      const i = Math.floor(rand() * N2);
+      if (keep.has(i)) continue;
+      const g = reg[i];
+      if (size[g] <= 2) continue;
+      const others = [...new Set(orthoNeighbours(n, i).map(j => reg[j]))].filter(h => h !== g && size[h] < cap);
+      if (!others.length) continue;
+      const h = others[Math.floor(rand() * others.length)];
+      // border change: the edges round i that are cut before and after the move
+      const before = diffAround(i, g), after = diffAround(i, h);
+      if (after < before || (after === before && rand() < .5)) continue;
+      if (!regionConnectedWithout(n, reg, g, i)) continue;
+      reg[i] = h;
+      if (!stillOk()) { reg[i] = g; continue; }
+      size[g]--; size[h]++;
+    }
+    return reg;
+  }
+
   // one attempt from one seed: a uniquely solvable board, or null
-  function attempt(n, rand, singles) {
+  function attempt(n, rand, singles, wander = 0, twist = 0) {
     const sol = randomSolution(n, rand);
     if (!sol) return null;
-    const reg = growRegions(n, sol, rand, singles);
+    const reg = growRegions(n, sol, rand, singles, wander);
     const seeds = new Set(sol.map((c, r) => r * n + c));
     let tweaks = 0;
     for (; tweaks < n * 6; tweaks++) {
@@ -387,6 +430,8 @@
       reg[best.i] = best.h;
     }
     if (countSolutions(n, reg, 2).count !== 1) return null;
+    // twisting comes after: a move is kept only if the board still has exactly one answer
+    if (twist) twistRegions(n, reg, sol, rand, Math.round(twist * n * n), () => countSolutions(n, reg, 2).count === 1);
     return { sol, reg, tweaks };
   }
 
@@ -433,14 +478,15 @@
       stats.attempts++;
       const n = L.sizes[Math.floor(rand() * L.sizes.length)];
       const singles = L.singles[0] + Math.floor(rand() * (L.singles[1] - L.singles[0] + 1));
-      const made = attempt(n, rand, singles);
+      const made = attempt(n, rand, singles, 0, L.twist || 0);
       if (!made) { stats.notUnique++; continue; }
-      if (!looksVaried(n, made.reg, L.maxSingle)) { stats.tooPlain++; continue; }
+      if (!looksVaried(n, made.reg, L.maxSingle) || tangle(n, made.reg) < (L.minTangle || 0)) { stats.tooPlain++; continue; }
       const res = solveLogically(geometry(n, made.reg));
       if (!res.solved) { stats.notLogical++; continue; }
       const grade = summarise(res);
       if (!L.accept(grade)) { stats.wrongLevel++; continue; }
       stats.ms = Date.now() - t0;
+      grade.tangle = +tangle(n, made.reg).toFixed(3);
       return { puzzle: { v: 1, id: seed, level, n, regions: encodeRegions(made.reg), solution: made.sol, grade }, stats };
     }
     stats.ms = Date.now() - t0;
@@ -449,7 +495,7 @@
 
   const api = {
     rngFrom, newSeed, randomSolution, growRegions, countSolutions, geometry, emptyState, cloneState,
-    nextStep, applyStep, solveLogically, generate, validate, attempt, looksVaried,
+    nextStep, applyStep, solveLogically, generate, validate, attempt, looksVaried, tangle,
     encodeRegions, decodeRegions, TECHNIQUES, LEVELS, LEVEL_ORDER, KIND
   };
   root.CatNapEngine = api;

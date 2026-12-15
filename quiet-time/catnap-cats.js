@@ -22,7 +22,9 @@
     { id: 'tabby', name: 'brown tabby', fur: '#a98262', ear: '#e3b29f', marks: `<path d="M42 22l3 12M50 20v14M58 22l-3 12" stroke="#6b4d36" stroke-width="4.5" stroke-linecap="round"/><path d="M10 54l13 3M10 64l12 1M90 54l-13 3M90 64l-12 1" stroke="#6b4d36" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="75" rx="14" ry="10" fill="#d9bea2"/>` },
     { id: 'siamese', name: 'siamese', fur: '#f1e5d0', ear: '#7a5a48', marks: `<ellipse cx="50" cy="68" rx="22" ry="18" fill="#8a6650" opacity=".85"/><path d="M8 8l14 0 2 26-14 6zM92 8H78l-2 26 14 6z" fill="#7a5a48"/>` },
     { id: 'white', name: 'white', fur: '#fbf8f1', ear: '#f2b9b4', marks: `<path d="M47 26l1 7M53 26l-1 7" stroke="#e8e0d2" stroke-width="3.5" stroke-linecap="round"/>` },
-    { id: 'tortie', name: 'tortoiseshell', fur: '#4a3a32', ear: '#c99486', dark: true, marks: `<path d="M50 12c-6 10-4 20 0 28 4-8 6-18 0-28z" fill="#c98a55"/><path d="M8 40c10-2 18 4 20 14-8 4-16 2-22-4z" fill="#c98a55"/><path d="M92 62c-10-4-18 0-22 8 6 6 16 6 24 2z" fill="#9a6040"/><circle cx="70" cy="34" r="6" fill="#9a6040"/>` }
+    { id: 'tortie', name: 'tortoiseshell', fur: '#4a3a32', ear: '#c99486', dark: true, marks: `<path d="M50 12c-6 10-4 20 0 28 4-8 6-18 0-28z" fill="#c98a55"/><path d="M8 40c10-2 18 4 20 14-8 4-16 2-22-4z" fill="#c98a55"/><path d="M92 62c-10-4-18 0-22 8 6 6 16 6 24 2z" fill="#9a6040"/><circle cx="70" cy="34" r="6" fill="#9a6040"/>` },
+    { id: 'blue', name: 'russian blue', fur: '#8d97a3', ear: '#d6b2b6', marks: `<path d="M45 24l2 9M50 22v11M55 24l-2 9" stroke="#737d89" stroke-width="3.5" stroke-linecap="round"/>` },
+    { id: 'bicolor', name: 'ginger and white', fur: '#fbf6ec', ear: '#f2bfae', marks: `<path d="M0 0h100v40c-12-8-22-6-30 2-6-4-14-4-20 0-6-4-14-4-20 0-8-8-18-10-30-2z" fill="#e3a46c"/><path d="M50 22v10M43 24l2 8M57 24l-2 8" stroke="#c07842" stroke-width="4" stroke-linecap="round"/>` }
   ];
 
   function face(cat) {

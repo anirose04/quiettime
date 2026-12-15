@@ -1,0 +1,29 @@
+# archive
+
+Code that is kept but no longer part of the app. Nothing in here is served (the site is `quiet-time/`) and nothing in here runs.
+
+## the explore section (archived 2026-12-15)
+
+The data garden (`#garden`), the history paper (`#history`) and the psyc paper (already taken out of the app earlier). The folders mirror the repository root, so the scripts still work from here: `node archive/scripts/history-check.mjs` reads `archive/quiet-time/…` and `archive/review/…`.
+
+- `quiet-time/`: the page code (`garden*.js`, `history*.js`, `psyc*.js`), their styles (`explore.css`, cut from `style.css`) and `data/` (the garden datasets, with their licences in `data/README.md`, and the paper feeds and collections).
+- `scripts/`: `history-*`, `psyc-*` and `paper-review*` (the reading gate).
+- `review/`: the reading-gate queues, decisions and signed stories.
+- `.github-workflows/psyc-feed.yml`: the weekly paper refresh, moved out of `.github/workflows/` so it no longer runs.
+
+### to bring it back
+1. Move `quiet-time/*` back into the app (`data/` into `quiet-time/data/`), `scripts/*` into `scripts/`, `review/` to the root, and the workflow into `.github/workflows/`.
+2. Append `explore.css` to `quiet-time/style.css` (before the shared styles block, as it was).
+3. In `quiet-time/app.js`, add `['explore',[['garden','data garden'],['history','the history paper']]]` to `collection`, and the routes `else if(page==='garden')drawGarden();` and `else if(page==='history')drawHistory();` to `render`.
+4. In `quiet-time/index.html`, add the scripts `garden-lessons.js`, `garden-lessons-2.js`, `garden.js`, `history-issues.js`, `history-discoveries.js`, `history.js`; in `sw.js`, add those files and the data files back to `ASSETS` and bump `CACHE`.
+5. Before anything from the papers is shown again, run `node scripts/paper-review-check.mjs`: nothing unread may appear.
+
+### what the README said about it
+
+- **the history paper** (`#history`): a quiet newspaper of history, worldwide and across all eras. The front page lists each entry as its place and date, its headline, and the first sentence of the story. Opening one shows the article under the paper's masthead with a single back button.
+  - **every story has a period text.** `history-discoveries.js` holds hand-written stories, each with an out-of-copyright excerpt. `node scripts/history-check.mjs --verify-excerpts` downloads each source and checks each excerpt word for word; without the flag it validates citations and links offline. Each story says whether its context rests on scholarship, a reference work, or mainly the text itself. After the period text, each story has "the bigger picture" (`wider` in the data): two short paragraphs that step back to the historical context, every paragraph cited to a source that was read for it (scholarly encyclopedias and articles where open ones exist, otherwise Britannica, the US National Park Service or UK Parliament's Living Heritage), with a note saying which kind. The check fails if any of those paragraphs lacks a citation. The older issues in `history-issues.js` live on inside their stories under "the longer issue", without the quizzes.
+  - **weekly refresh:** `scripts/history-feed.mjs` runs in the same workflow, following `data/history-discovery-sources.json`. It takes open-access articles only and passes through only their CC BY abstracts. New papers wait in a private queue until they've been read (see **the reading gate** below). The app shows about one per page. It never writes a finding.
+  - **your data:** earlier saves (`history-saved`, `history-board`, `history-answers`) are left in place on the device; the paper no longer shows a saved page.
+  - **the reading gate:** nothing appears in either paper without having been read. The weekly job can only add papers to a private queue (`review/psyc-queue.json`, `review/history-queue.json`, outside the published site) and remove them from the live feeds. To publish, run `node scripts/paper-review.mjs list psyc`, read everything it prints, and apply your decisions with `node scripts/paper-review.mjs decide psyc decisions.json`. `review/decisions.json` keeps each decision and a fingerprint of the exact title and abstract that were read; if either changes, the paper leaves the feed and goes back in the queue. Papers with no abstract can't be accepted. `review/stories.json` does the same for hand-written stories, digests and references: after editing one, read it against its source and run `node scripts/paper-review-check.mjs --sign`. That script without `--sign` fails the weekly job if anything unread could appear.
+- **the psyc paper** has been taken out of the app. Its data files (`psyc-issues.js`, `psyc-discovery-bib.js`, `psyc-discoveries.js`) and its weekly refresh (`.github/workflows/psyc-feed.yml`, `scripts/psyc-*.mjs`) are still in the repository because the shared refresh and review scripts read them.
+- **data garden** (`#garden`): learn R by answering real research questions with open psychology data. R runs in the browser through [webR](https://docs.r-wasm.org/webr/) (downloaded from its CDN the first time a lesson opens, so that part needs a connection). Each question is a seed that blooms when you finish it and write a short field note; notes collect in a downloadable field journal, and each lesson's code downloads as a `.R` file for RStudio. Unit order follows MIT OpenCourseWare (18.05, 9.07, 9.63, 15.071, 18.650, 14.310x); lessons are original and link to the matching OCW material. Units 0–9 are written (29 lessons: R basics, description, probability and Bayes, estimation and the bootstrap, tests and power, experimental design, regression and ANOVA, logistic regression, reliability and PCA, and causal inference); datasets and their licences are listed in `data/README.md`.
