@@ -289,6 +289,44 @@
     "landing": "https://doi.org/10.1111/ehr.70126"
    },
    "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1017/s0010417526100814",
+   "doi": "10.1017/s0010417526100814",
+   "title": "Soliciting Blood and Improvising Development in Iran (1960s–1970s)",
+   "category": "power",
+   "authors": [
+    "Samin Rashidbeigi"
+   ],
+   "author_count": 1,
+   "source": "Comparative Studies in Society and History",
+   "date": "2026-12-10",
+   "abstract": "In this paper, I explore the work of Iran’s national member of the International League of Red Cross, the Red Lion and Sun Society of Iran (RLSSI), in establishing a national blood program and mobilizing blood donors during the 1960s and 1970s. I use archival material, oral histories, and the League’s published records to advance two arguments. First, I argue that beyond building the infrastructure for blood collection, the RLSSI was tasked with cultivating a specific kind of subject, one who would voluntarily deposit her or his blood into state institutions. As the RLSSI achieved limited success in this endeavor, it reluctantly relied on a less desirable social actor, the paid donor, also known as the blood seller. I suggest that one mode of state-making and subject formation in modern Iran—and potentially in other rapidly modernizing Third World countries in the postwar era—took shape through the tension between a promising ideal and a disappointing reality. Second, I argue, through its global reach and international advocacy, the League played a key role in establishing voluntary blood donation as a marker of good citizenship and an emblem of “civilized societies.” I show that, influenced by the League’s emphasis on altruistic donation, officials blamed eligible but unwilling donors for the persistence of commercialized blood, portraying them as selfish. Meanwhile, these same officials concealed the existing blood market from the League and falsely reported the success of a national blood program sustained by voluntary donors.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1017/s0010417526100814",
+    "landing": "https://doi.org/10.1017/s0010417526100814"
+   },
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1017/mdh.2026.10105",
+   "doi": "10.1017/mdh.2026.10105",
+   "title": "Female medical missionary and professional autonomy: Hilda Byles’ medical practices and hospital management in Central China, 1907–31",
+   "category": "power",
+   "authors": [
+    "李明慧"
+   ],
+   "author_count": 1,
+   "source": "Medical History",
+   "date": "2026-12-11",
+   "abstract": "The late nineteenth and early twentieth centuries witnessed a remarkable growth in the number of female medical missionaries travelling from Europe and the United States to China as doctors, nurses, and midwives, and many of them were profoundly engaged in medical practices and hospital management. These female professionals' work for native women and children fitted into the gendered norms of Chinese society, but increasingly faced challenges due to changes in church policies and socio-economic conditions across China and the world. How did female medical missionaries undertake their work against this background, and what could we learn from their activities? This article attempts to offer new views regarding these questions by examining the medical practices and hospital management work of the British-born doctor, Hilda Byles, who took charge of the Margaret Hospital associated with the London Missionary Society in Hankou, Central China, from 1907 to 1931. Through analysing reports, correspondence, individual documents, and meeting minutes regarding Hilda Byles, her colleagues, and relevant organisations, this article aims to reveal in which respects Byles played a role in the medical mission work, how she developed the agency to fulfil her plan under a certain institutional framework, and how her medical career interacted with the transforming local and national societies. By doing so, this article seeks to contribute to the growing scholarship on the history of women doctors and medical missions in modern China.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1017/mdh.2026.10105",
+    "landing": "https://doi.org/10.1017/mdh.2026.10105"
+   },
+   "first_seen": "2026-12-15"
   }
  ]
 }

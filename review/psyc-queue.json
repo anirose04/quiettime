@@ -711,7 +711,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/01461672261499423",
     "landing": "https://doi.org/10.1177/01461672261499423",
-    "oa": "https://doi.org/10.1177/01461672261499423"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/01461672261499423"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -800,7 +800,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/19485506261480179",
     "landing": "https://doi.org/10.1177/19485506261480179",
-    "oa": "https://doi.org/10.1177/19485506261480179"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/19485506261480179"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -851,7 +851,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/19485506261496101",
     "landing": "https://doi.org/10.1177/19485506261496101",
-    "oa": "https://doi.org/10.1177/19485506261496101"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/19485506261496101"
    },
    "cites_collection": [],
    "first_seen": "2026-11-16"
@@ -1355,7 +1355,7 @@
    "links": {
     "doi": "https://doi.org/10.1016/j.cognition.2026.106776",
     "landing": "https://doi.org/10.1016/j.cognition.2026.106776",
-    "oa": "https://doi.org/10.1016/j.cognition.2026.106776"
+    "oa": "https://www.sciencedirect.com/science/article/pii/S0010027726003458/pdf"
    },
    "cites_collection": [],
    "first_seen": "2026-11-23"
@@ -1380,7 +1380,7 @@
    "links": {
     "doi": "https://doi.org/10.1016/j.cognition.2026.106777",
     "landing": "https://doi.org/10.1016/j.cognition.2026.106777",
-    "oa": "https://doi.org/10.1016/j.cognition.2026.106777"
+    "oa": "https://www.sciencedirect.com/science/article/pii/S001002772600346X/pdf"
    },
    "cites_collection": [],
    "first_seen": "2026-11-23"
@@ -1443,7 +1443,7 @@
    "category": "cognitive",
    "status": "journal article",
    "authors": [
-    "Киммельман Вадим Игоревич",
+    "Vadim Kimmelman",
     "Anastasia Bauer",
     "Carl Börstell",
     "Jan Bulla",
@@ -2248,7 +2248,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/01461672261504850",
     "landing": "https://doi.org/10.1177/01461672261504850",
-    "oa": "https://doi.org/10.1177/01461672261504850"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/01461672261504850"
    },
    "cites_collection": [],
    "first_seen": "2026-11-30"
@@ -2272,7 +2272,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/19485506261498257",
     "landing": "https://doi.org/10.1177/19485506261498257",
-    "oa": "https://doi.org/10.1177/19485506261498257"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/19485506261498257"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -2299,7 +2299,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/19485506261490145",
     "landing": "https://doi.org/10.1177/19485506261490145",
-    "oa": "https://doi.org/10.1177/19485506261490145"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/19485506261490145"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -2325,7 +2325,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/01461672261476739",
     "landing": "https://doi.org/10.1177/01461672261476739",
-    "oa": "https://doi.org/10.1177/01461672261476739"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/01461672261476739"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -2400,7 +2400,7 @@
    "links": {
     "doi": "https://doi.org/10.1177/19485506261491193",
     "landing": "https://doi.org/10.1177/19485506261491193",
-    "oa": "https://doi.org/10.1177/19485506261491193"
+    "oa": "https://journals.sagepub.com/doi/pdf/10.1177/19485506261491193"
    },
    "cites_collection": [],
    "first_seen": "2026-11-08"
@@ -3396,6 +3396,301 @@
    },
    "cites_collection": [],
    "first_seen": "2026-12-07"
+  },
+  {
+   "id": "doi:10.1016/j.cognition.2026.106808",
+   "doi": "10.1016/j.cognition.2026.106808",
+   "openalex": "W7155680338",
+   "title": "Navigational ability and attentional control predict children's exploration",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Qianqian Wan",
+    "Nathalie Moriarty",
+    "Shea E. Duarte",
+    "Simona Ghetti",
+    "Joy J. Geng"
+   ],
+   "author_count": 5,
+   "source": "Cognition",
+   "date": "2026-12-13",
+   "abstract": "Exploration is fundamental to how children learn about the world. To explore a new environment comprehensively, a child must navigate without getting lost while choosing what to attend to. Both abilities develop through childhood but are usually studied separately, in small spaces with limited sensory complexity. Here, 7- to 14-year-old children ( N = 41) and young adults (18–23; N = 42) explored a large virtual-reality furniture store filled with objects and attention-capturing multisensory events. They were asked to explore the space without specific task instructions, allowing us to observe their natural ability to wayfind and learn through attention. We found that children traveled as far as adults but covered less of the store, which was associated with more time spent backtracking. Backtracking in children reflected confusion about their location and predicted poorer performance in a surprise target search task that required knowledge of the layout of the store. Children's attention was also repeatedly captured by recurring multisensory events, whereas adults adapted rapidly. Adaptation reflected the ability to disengage from salient events that had already been encountered and predicted looking more thoroughly at the objects in the areas participants visited. Interestingly, children backtracked less with age, but their speed of adaptation to salient events did not change. Together, the results suggest that while children might be curious explorers of their environment, their ability to do so in large spaces is constrained by their developing navigational skills and their ability to control attention to salient events.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1016/j.cognition.2026.106808",
+    "landing": "https://doi.org/10.1016/j.cognition.2026.106808",
+    "oa": "https://www.sciencedirect.com/science/article/pii/S001002772600377X/pdf"
+   },
+   "cites_collection": [
+    "classroom-decorations"
+   ],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.5334/joc.501",
+   "doi": "10.5334/joc.501",
+   "openalex": "W4413477566",
+   "title": "Knowledge Gap Illustrations Spark Curiosity",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Luisa Frede",
+    "Lisa Bardach",
+    "Younes Strittmatter",
+    "Eileen Richter",
+    "Marie Mueckstein",
+    "Markus Spitzer"
+   ],
+   "author_count": 6,
+   "source": "Journal of Cognition",
+   "date": "2026-05-07",
+   "abstract": "Knowledge gaps elicit curiosity and increase people's willingness to invest resources in seeking information to close them. While previous research used confidence ratings to implicitly infer knowledge gaps, the impact of making these gaps explicitly salient to people on their information-seeking behavior remains unclear. Here, we investigated this question across two preregistered experiments (Experiment 1: n = 501, Experiment 2: n = 511 participants). Participants first took a knowledge test on elephant conservation in Botswana. Subsequently, participants repeatedly decided to either read or skip a chapter of an article covering different subtopics on elephant conservation in Botswana, before they took the same test again. We manipulated the salience of knowledge gaps by illustrating pretest performance scores to the experimental group, while the control group received no such information. In Experiment 2, we instructed participants after the pretest that a posttest would follow at the end of the experiment and thereby intended to increase the utility of information seeking. Our results provide converging evidence that illustrating moderate knowledge gaps significantly increased participants' probability of seeking information by reading the chapters. In Experiment 2, illustrating moderate knowledge gaps was not only associated with increased information-seeking behavior, but also led to significantly greater gains in posttest performance compared to the control group. Altogether, our findings open new avenues for research on leveraging knowledge gap illustrations to deliberately stimulate curiosity, thereby increasing information-seeking behavior and knowledge acquisition.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.5334/joc.501",
+    "landing": "https://doi.org/10.5334/joc.501",
+    "oa": "https://journalofcognition.org/articles/501/files/69fc621765adf.pdf"
+   },
+   "cites_collection": [
+    "feedback-revisited"
+   ],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1073/pnas.2538058123",
+   "doi": "10.1073/pnas.2538058123",
+   "openalex": "W7147710606",
+   "title": "People integrate physical simulation in social perception: A computational model",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Lance Ying",
+    "Aydan Y. Huang",
+    "Aviv Netanyahu",
+    "Andrei Barbu",
+    "Boris Katz",
+    "Joshua Tenenbaum",
+    "Tianmin Shu"
+   ],
+   "author_count": 7,
+   "source": "Proceedings of the National Academy of Sciences",
+   "date": "2026-12-07",
+   "abstract": "People infer rich social information from others' actions. These inferences are often constrained by the physical world: what agents can do, what obstacles permit, and how the physical actions of agents causally change an environment and other agents' mental states and behavior. We hypothesize that people integrate intuitive physics and intuitive psychology through probabilistic inverse planning over quantitative force dynamics. To test this hypothesis, we introduced PHASE, a large dataset of procedurally generated animations depicting physically simulated two-agent interactions on a 2D surface. Each animation follows the style of the Heider and Simmel movie, with systematic variation in environment geometry, object dynamics, agent capacities, goals, and relationships (friendly/adversarial/neutral). We instantiate the hypothesis in SIMPLE (SIMulation, Planning, and Local Estimation), which evaluates candidate goals and relations by simulating the continuous force and contact dynamics generated by agents' plans. Across diverse scenes, SIMPLE predicted human goal and relation judgments more accurately than ablated models. These results support a force-dynamics-based account of how people integrate physical and social reasoning.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1073/pnas.2538058123",
+    "landing": "https://doi.org/10.1073/pnas.2538058123",
+    "oa": "https://doi.org/10.1073/pnas.2538058123"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1037/xlm0001678",
+   "doi": "10.1037/xlm0001678",
+   "openalex": "W4413919561",
+   "title": "Shift from offline to online learning definitively reveals age-related changes in sequential learning.",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Yannick Lagarrigue",
+    "Dimitri Voisin",
+    "Barbara Tillmann",
+    "Arnaud Witt"
+   ],
+   "author_count": 4,
+   "source": "Journal of Experimental Psychology Learning Memory and Cognition",
+   "date": "2026-12-10",
+   "abstract": "One of the methods most commonly used to assess implicit learning is the serial reaction time task, which involves learning a visuomotor sequence. However, the developmental trajectory of sequence learning and its underlying processes continue to be a matter of debate. Du et al. (2017) showed that adults primarily rely on online learning mechanisms, whereas the learning gains of 6-year-old children mainly occur during offline periods (i.e., rest intervals). Interestingly, 10-year-olds showed a mixed pattern, combining both online and offline learning processes. These findings suggest differential learning strategies (Du et al., 2016). However, Du et al.'s (2017) results were obtained using an atypical version of the serial reaction time task (i.e., foot responses). This raises the question of whether the observed developmental changes reflect genuine age-related shifts in learning strategies or, instead, age-specific sensitivities to task design. To address this issue, we conducted a partial replication of Du et al. using a touchscreen serial reaction time task specifically adapted to minimize age-related biases (Experiment 1). We also investigated the effect of explicit instruction on these developmental learning patterns (Experiment 2). Findings confirm age-related differences in learning dynamics. Moreover, results show that online learning was directly related to explicit knowledge assessed with verbal reports, as well as with generation and recognition tasks. Finally, providing explicit instructions disrupted established learning patterns, interfering, in particular, with sequence acquisition in 10-year-olds. These findings are discussed in terms of how individual (i.e., age) and contextual (i.e., task instructions) factors may influence the balance between online and offline learning. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/xlm0001678",
+    "landing": "https://doi.org/10.1037/xlm0001678",
+    "oa": "https://osf.io/ra6jg_v1/download"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1016/j.cognition.2026.106798",
+   "doi": "10.1016/j.cognition.2026.106798",
+   "openalex": "W7250237244",
+   "title": "Credit assignment in dual-tasking",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Peter Löschner",
+    "Robert Steinhauser",
+    "Marco Steinhauser"
+   ],
+   "author_count": 3,
+   "source": "Cognition",
+   "date": "2026-12-10",
+   "abstract": "Understanding how humans monitor errors during dual-tasking is essential for explaining adaptive behavior in complex environments. While error monitoring in single-task contexts has been assumed to involve the detection of internally generated error signals, this might lead to a credit assignment problem when multiple tasks are performed at the same time. Under these conditions, credit assignment errors (CAEs) could emerge if an error in one task is misattributed to another concurrently performed task. The present study aimed to reveal the mechanisms of credit assignment in dual tasking by investigating whether CAEs in dual-tasking occur and which characteristics of dual-tasking situations influence their occurrence. In five experiments, participants performed two classification tasks in a psychological refractory period paradigm and subsequently judged the correctness of each response. Monte Carlo simulations demonstrated that observed rates of CAEs exceeded rates expected from the coincidental co-occurrence of misses and false alarms, indicating genuine misattribution of internal error signals as the source of CAEs. Critically, CAE rates were substantially increased when both tasks were performed with the same effector (i.e., response hand), whereas manipulating task-order predictability had no effect on CAE rate. Our results suggest that dual-tasking is indeed associated with a credit assignment problem and that this problem is partially solved by an active metacognitive mechanism which evaluates effector-specific information conveyed in error signals to assign errors to their task. This finding sheds new light on mechanisms of error monitoring and connects this research with theoretical accounts of motor control.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1016/j.cognition.2026.106798",
+    "landing": "https://doi.org/10.1016/j.cognition.2026.106798",
+    "oa": "https://www.sciencedirect.com/science/article/pii/S0010027726003677/pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1037/xge0002014",
+   "doi": "10.1037/xge0002014",
+   "openalex": "W7168015772",
+   "title": "Motivational moderation of stimulus–response binding and retrieval.",
+   "category": "cognitive",
+   "status": "journal article",
+   "authors": [
+    "Andreas B. Eder",
+    "Anand Krishna",
+    "Carina G. Giesen"
+   ],
+   "author_count": 3,
+   "source": "Journal of Experimental Psychology General",
+   "date": "2026-12-01",
+   "abstract": "Bindings between stimuli and responses are widely regarded as automatic, feature-based traces that organize action largely independently of motivation. Across two preregistered experiments (total N = 341), we tested whether their formation and retrieval instead depend on the desirability of an action's perceptual outcome. In a sequential distractor-response binding task, a color cue prompted participants to press one of two keys, zooming a task-irrelevant pleasant or unpleasant picture toward or away from them. Zooming toward pleasant and away from unpleasant pictures constituted a desirable (motivationally congruent) outcome; the reverse was undesirable (incongruent). To assess binding and retrieval without reintroducing motivation on the probe, the same keys instead displaced the picture horizontally. Stimulus-response binding and retrieval effects emerged after motivationally congruent prime actions but were absent, or even reversed, after incongruent ones. Experiment 2 intermixed task-reminder trials that strengthened the instructed task sets; this ruled out a strategic-recoding account and confirmed that the approach-avoidance property of the prime response was retrieved automatically during probe response selection. Hence, motivational properties of responses to stimuli are integrated into action episodes and retrieved when planning similar actions, aligning their reuse with the pursuit of a desirable outcome. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/xge0002014",
+    "landing": "https://doi.org/10.1037/xge0002014",
+    "oa": "https://osf.io/jkfuz"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.31234/osf.io/x83uz",
+   "doi": "10.31234/osf.io/x83uz",
+   "openalex": "W7242713399",
+   "title": "The fear–cost loop: a conceptual model of the dog–caregiver relationship from a One Health perspective",
+   "category": "cognitive",
+   "status": "preprint (not peer reviewed)",
+   "authors": [
+    "Maria da Conceição Espírito Santo Toscano Batista",
+    "Gonçalo da Graça‐Pereira"
+   ],
+   "author_count": 2,
+   "source": "PsyArXiv (OSF Preprints)",
+   "date": "2026-12-09",
+   "abstract": "Fear and anxiety (F/A) are among the most common welfare problems in companion dogs. Research has shown that F/A is partly heritable and shaped by early experiences, that it co-occurs with other behaviour problems, that caregiver characteristics are associated with these problems, and that dogs' behaviour problems are associated with poorer caregiver well-being. These findings have been studied in separate lines of research. We propose the fear–cost loop, a conceptual model that connects them. In the model, F/A is the emotional basis of reactivity, separation-related problems and excessive energy (link 1); caregiver stress and attitudes towards aversive training reach the dog's emotional state (link 2); the dog's problems create perceived costs of care for the caregiver (link 3); and these costs affect the dog through daily handling and increased caregiver stress (link 4). Emotional closeness is proposed to buffer link 3, without protecting caregiver mental health. The model builds on analyses of a cross-sectional survey of 730 Portuguese caregivers and on the published literature. We state seven testable propositions, discuss three alternative explanations (caregiver perception bias, reverse causality and common causes) and outline the studies needed to test the model. The loop gives the One Health approach a concrete and measurable meaning in companion animal behaviour.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.31234/osf.io/x83uz",
+    "landing": "https://doi.org/10.31234/osf.io/x83uz_v2",
+    "oa": "https://www.psyarxiv.org/files/8d83bc8f5d129a7516e6ce4f8f2c0ac4661f32b73a2ce5fd73ff36be0eb0cbfb/Fear_cost_loop_preprint_EN_v4.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1016/j.jesp.2026.105041",
+   "doi": "10.1016/j.jesp.2026.105041",
+   "openalex": "W4410476716",
+   "title": "People still endorse prosocial others who put them at risk",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Lotte Pummerer",
+    "Francesca Prati",
+    "Sven Michael Kasser",
+    "Nadira Sophie Faber"
+   ],
+   "author_count": 4,
+   "source": "Journal of Experimental Social Psychology",
+   "date": "2026-12-12",
+   "abstract": "Humans generally like prosocial people who help those who are less well-off and reduce inequalities between people. However, would you still endorse a prosocial decision-maker when their act puts your own outcome at risk? We modelled such a clash between endorsing moral behaviour and self-interest in a social dilemma paradigm where a decision-maker's prosocial act entailed risk for a passive observer. In five pre-registered, incentivised behavioural experiments (total N = 3700), we measured participants' evaluative and behavioural endorsement of a decision-maker who shared resources with a less well-off individual (thereby reducing inequality on the group level) while exposing participants to financial risk. We found that 1) endorsements were lower when prosociality entailed risk for participants, 2) participants were sensitive to specific degrees of risk, and 3) participants based endorsement on their personal outcomes rather than general principles. At the same time, however, participants 4) endorsed decision-makers who acted prosocially more than those keeping the participant-benefitting status quo, and 5) previous impressions of decision-makers improved after they acted prosocially, even at medium risk to participants. In an additional sixth study using the same social dilemma ( N = 947) where participants were decision-makers instead of observers, we saw that risk to a third party had the same effect on the likelihood of making prosocial decisions as it had on endorsing others who made such decisions: prosociality generally decreased with increasing risk but its prevalence persisted even under high risk. Hence, while people are sensitive to risks to their own outcomes, this does not trump endorsement of prosociality.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1016/j.jesp.2026.105041",
+    "landing": "https://doi.org/10.1016/j.jesp.2026.105041",
+    "oa": "https://www.sciencedirect.com/science/article/pii/S002210312600171X/pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1037/pspp0000624",
+   "doi": "10.1037/pspp0000624",
+   "openalex": "W7212464309",
+   "title": "Age-graded and retirement-related interest development in later adulthood.",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Lena Roemer",
+    "Ted Schwaba",
+    "Christopher D. Nye"
+   ],
+   "author_count": 3,
+   "source": "Journal of Personality and Social Psychology",
+   "date": "2026-12-10",
+   "abstract": "Individual differences in interests are central to human individuality and predict a wide range of work and nonwork outcomes. While prior research has documented modest mean-level changes in late adolescence and early adulthood, interest development in later life remains largely unexplored. The present study uses representative data from Germany collected in three waves over 10 years to examine mean-level interest development in later adulthood. Among N = 3,604 adults (ages 50-67 at baseline), both longitudinal multilevel models and generalized additive models revealed significant age-graded declines in all interest dimensions except Realistic and Conventional, with cumulative changes of d = 0.26-0.72 between ages 50 and 75. Because retirement represents a major shift in how people pursue their interests during this life phase, we investigated its developmental role in a subsample of retirees and a propensity-score matched sample of nonretirees. Piecewise multilevel models and generalized additive models again indicated declines in Investigative, Artistic, Social, and Enterprising interests among N = 424 retirees and N = 424 nonretirees. However, retirees tended to retain people-oriented interests (Artistic, Social, Enterprising) better than nonretirees, suggesting that retirement might partially buffer against normative declines in these interest dimensions. The findings suggest that interest development in late midlife and older adulthood may differ from earlier life stages in that it is marked by declines and that retirement may moderate the normative trends in these age groups. We discuss the implications of these findings for theories of interest development and retirement planning. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/pspp0000624",
+    "landing": "https://doi.org/10.1037/pspp0000624",
+    "oa": "https://doi.org/10.31234/osf.io/aetsk_v1"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1037/pspi0000534",
+   "doi": "10.1037/pspi0000534",
+   "openalex": "W7242416670",
+   "title": "How subjective power and gender-based structural power inequalities shape women’s sexual experiences and pleasure.",
+   "category": "social",
+   "status": "journal article",
+   "authors": [
+    "Verena Klein",
+    "Robert Körner",
+    "Rotem Kahalon",
+    "Tanja Oschatz",
+    "Dilan Kılıç",
+    "Terri D. Conley"
+   ],
+   "author_count": 6,
+   "source": "Journal of Personality and Social Psychology",
+   "date": "2026-12-03",
+   "abstract": "Gender inequalities persist across social domains, including within romantic and sexual relationships. Women consistently report lower sexual pleasure than men, and theorists have long assumed-yet rarely tested-that gender-based power disparities within heterosexual relationships contribute to this gap. Across four studies (total N = 1,783) employing dyadic surveys, multisample surveys, and experimental methods, we directly tested whether subjective and structural power inequalities shape women's sexual experiences. Dyadic studies showed that women's relative power and sense of power, but not men's, predicted women's higher orgasm frequency and lower sexual sacrifice, with attention to sexual needs partially mediating these effects for sense of power (Studies 1a-1b). Three survey studies (Study 2) demonstrated that women's subjective power (relative and sense of power) was consistently associated with higher orgasm frequency and lower sexual sacrifice, whereas structural power indicators (salary gap, housework division, mental load) showed mixed and weaker associations. In two experiments, Studies 3 and 4, occupying the high-power role in a dating scenario was linked to greater prioritization of women's sexual pleasure. In Study 3, participants expected women's pleasure (i.e., orgasm) to be prioritized more when women held a high-power role. In Study 4, women imagining themselves in this role reported heightened interest in their own sexual pleasure. A mini-meta-analysis indicated that sense of power had the strongest and most consistent associations with women's sexual outcomes. Our findings highlight how power and power imbalances within heterosexual relationships contribute to gendered inequalities, both within and beyond the bedroom. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1037/pspi0000534",
+    "landing": "https://doi.org/10.1037/pspi0000534",
+    "oa": "https://doi.org/10.1037/pspi0000534"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1007/s10648-026-10230-8",
+   "doi": "10.1007/s10648-026-10230-8",
+   "openalex": "W7244217569",
+   "title": "Well-being in Higher Education: A Systematic Review and Meta-Study of Theories and a Proposal of CORE principles",
+   "category": "educational",
+   "status": "journal article",
+   "authors": [
+    "Salvatore Di Martino",
+    "Immacolata Di Napoli",
+    "Barbara Agueli",
+    "Dario Lombardi",
+    "Giusi Antonia Toto",
+    "Caterina Arcidiacono"
+   ],
+   "author_count": 6,
+   "source": "Educational Psychology Review",
+   "date": "2026-12-01",
+   "abstract": "Despite growing interest in well-being across multiple contexts, uncertainty remains about how post-secondary education has theorised this construct. To bridge this gap, a review team systematically identified a total of 34,212 records from bibliographic databases and supplementary sources of literature published between January 2012 and July 2022. Subsequently, they conducted a meta-study of 59 included studies to examine the theories that have been developed, adapted, or applied to conceptualise well-being in Higher Education, alongside their theoretical and methodological characteristics, and common principles. Results from the meta-data analysis revealed four theories of well-being in HE, namely flourishing as PERMA (positive psychology approach), thriving, Healthy Universities, and flourishing as capabilities (social-justice approach). The meta-theory classified them under three schools of thought, namely Positive Education, Healthy Settings, and the Capabilities approach. The meta-method showed that the included studies were primarily research-based, with qualitative designs being the most common. Lastly, results from the meta-synthesis generated four principles: Context, Organisation, Relationality, and Equality and diversity (CORE). The CORE principles may inform researchers and HE institutions in their efforts to develop more systemic, context-sensitive, relational, and inclusive approaches to understanding and promoting well-being.",
+   "abstract_license": "cc-by",
+   "links": {
+    "doi": "https://doi.org/10.1007/s10648-026-10230-8",
+    "landing": "https://doi.org/10.1007/s10648-026-10230-8",
+    "oa": "https://link.springer.com/content/pdf/10.1007/s10648-026-10230-8.pdf"
+   },
+   "cites_collection": [],
+   "first_seen": "2026-12-15"
   }
  ]
 }

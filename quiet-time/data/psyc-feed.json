@@ -4,7 +4,7 @@
  "window_days": 365,
  "about": "Every item here was read before publication: the title and abstract, checked against the paper's Crossref record. The full papers were not read unless a decision in review/decisions.json says so. abstract is the authors' own text under an open licence.",
  "counts": {
-  "items": 75
+  "items": 74
  },
  "items": [
   {
@@ -31,33 +31,6 @@
    "cites_collection": [
     "koriat-cues",
     "judgments-drive-study"
-   ],
-   "first_seen": "2026-11-08"
-  },
-  {
-   "id": "doi:10.1186/s41235-025-00693-8",
-   "doi": "10.1186/s41235-025-00693-8",
-   "openalex": "W4417121439",
-   "title": "A closer look at students’ knowledge of effective learning strategies, where they learn about them, and why they do not use them",
-   "category": "cognitive",
-   "status": "journal article",
-   "authors": [
-    "Shana K. Carpenter",
-    "Christopher A. Sanchez"
-   ],
-   "author_count": 2,
-   "source": "Cognitive Research Principles and Implications",
-   "date": "2025-12-08",
-   "abstract": "The current survey measured students' knowledge, use, and perceived effectiveness of different learning strategies. Whereas a common assumption from previous research is that students forego using effective strategies because they lack awareness of them, the current results demonstrate that students are quite aware of certain strategies such as retrieval practice, spacing, and explaining, but are less aware of other strategies like pretesting and interleaving, and seem to overrate the effectiveness of highlighting and rereading notes. Even when students were aware of effective learning strategies, their primary reasons for not using them were the cognitive costs associated with them (time, effort, anxiety, and increased planning and preparation). Students reported teachers, friends, and self-discovery as the most common sources of learning about both effective and ineffective strategies, and published research as the least common source. We discuss the implications of these results for designing interventions aimed at improving students' self-regulated learning decisions.",
-   "abstract_license": "cc-by",
-   "links": {
-    "doi": "https://doi.org/10.1186/s41235-025-00693-8",
-    "landing": "https://doi.org/10.1186/s41235-025-00693-8",
-    "oa": "https://link.springer.com/content/pdf/10.1186/s41235-025-00693-8.pdf"
-   },
-   "cites_collection": [
-    "interleaving-rct",
-    "effort-feels-like-failing"
    ],
    "first_seen": "2026-11-08"
   },
@@ -1978,5 +1951,5 @@
    "first_seen": "2026-11-08"
   }
  ],
- "last_refreshed": "2026-12-07T20:45:13.115Z"
+ "last_refreshed": "2026-12-15T03:35:34.876Z"
 }
