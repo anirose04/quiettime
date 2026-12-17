@@ -78,6 +78,9 @@ button,select,input{font:inherit}
 /* tumble */
 .tumble-bar{margin-bottom:14px}.tumble-stage{width:100%;border-radius:15px;overflow:hidden;background:#22382a;touch-action:none}.tumble-stage canvas{display:block;width:100%;cursor:pointer;touch-action:none}.tumble-pad{display:flex;justify-content:center;gap:10px;margin-top:14px}.tumble-pad .pill{min-width:76px;min-height:52px;user-select:none;-webkit-user-select:none;touch-action:none}.tumble-help{margin-top:12px}
 @media(hover:hover) and (pointer:fine){.tumble-pad{display:none}}
+/* tumble on a touch screen: swipes instead of buttons, with a one-line reminder under the tunnel */
+.tumble-touch{display:none;margin:8px 0 0;text-align:center;font-size:.8rem;color:#f1eedfb3}
+@media (hover:none),(pointer:coarse){.tumble-touch{display:block}}
 
 /* colorku: colour dots in place of digits */
 .cdot{display:block;width:62%;aspect-ratio:1;margin:auto;border-radius:50%;background:var(--c)}

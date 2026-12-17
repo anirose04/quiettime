@@ -7,6 +7,7 @@ let tumble = null;          // live game state
 let tumbleKeys = { left: false, right: false };
 let tumbleJumpQueued = 0;   // seconds left on a buffered jump press
 let tumbleJumpHeld = false; // holding jump makes the jump float longer, up to a limit
+let tumbleFloatTimer = 0;    // a touch jump floats as if held, then lets go on its own
 
 function tumbleRand(seed) {
   return () => {
@@ -64,7 +65,7 @@ function tumbleReset(levelNum, state = 'ready') {
   const side = 0;
   tumble = {
     ...(tumble || {}), unlocked: Math.max(saved.unlocked, tumble?.unlocked || 1), tries: tumble?.tries ?? saved.tries,
-    level, state, z: 1, a: side + 0.5, h: 0, vh: 0, air: false, falling: false, coyote: 0, t: 0,
+    level, state, goal: null, z: 1, a: side + 0.5, h: 0, vh: 0, air: false, falling: false, coyote: 0, t: 0,
     rot: Math.PI / 2 - 2 * Math.PI * (side + 0.5) / level.sides
   };
   tumbleJumpQueued = 0;
@@ -88,6 +89,19 @@ function tumbleAct() {
   tumble.state = 'playing'; tumbleHud();
 }
 
+// touch: swipe left or right to hop one side over, swipe up or tap to jump (a full, floaty jump)
+function tumbleSwipe(dir) {
+  const s = tumble;
+  if (s.state !== 'playing') { tumbleAct(); return; }
+  if (s.falling) return;
+  s.goal = (s.goal ?? Math.floor(s.a) + 0.5) + dir;
+}
+function tumbleTouchJump() {
+  tumbleJumpHeld = true; tumbleAct();
+  clearTimeout(tumbleFloatTimer);
+  tumbleFloatTimer = setTimeout(() => { tumbleJumpHeld = false; }, 300);
+}
+
 function tumbleStep(dt) {
   const s = tumble, L = s.level;
   s.t += dt;
@@ -96,9 +110,15 @@ function tumbleStep(dt) {
   const lateral = 2.7 / width;
   const dir = (tumbleKeys.left ? 1 : 0) - (tumbleKeys.right ? 1 : 0);
   if (!s.falling) {
-    s.a += dir * lateral * dt;
+    // a swipe glides the sprout to the middle of the next side (like changing lanes); held keys steer freely
+    if (s.goal != null && !dir) {
+      const d = s.goal - s.a, stepA = Math.max(lateral * 2.5, 6) * dt;
+      if (Math.abs(d) <= stepA) { s.a = s.goal; s.goal = null; } else s.a += Math.sign(d) * stepA;
+    } else { s.goal = null; s.a += dir * lateral * dt; }
+    const before = s.a;
     s.a = ((s.a % L.sides) + L.sides) % L.sides;
-  }
+    if (s.goal != null) s.goal += s.a - before;
+  } else s.goal = null;
   s.z += L.speed * dt;
   tumbleJumpQueued = Math.max(0, tumbleJumpQueued - dt);
 
@@ -154,7 +174,7 @@ function tumbleDraw(ctx, W, H) {
     ctx.fillRect(W / 2 + Math.cos(ang) * rad, H * 0.45 + Math.sin(ang) * rad, 1.5, 1.5);
   }
 
-  const cx = W / 2, cy = H * 0.45, F = H * 0.8, dp = 2.4, camZ = s.z - dp;
+  const cx = W / 2, cy = H * 0.45, F = Math.min(H, W * 0.9) * 0.8, dp = 2.4, camZ = s.z - dp;
   const R = 1 / Math.cos(Math.PI / N);
   const verts = Array.from({ length: N + 1 }, (_, k) => {
     const th = s.rot + 2 * Math.PI * k / N;
@@ -276,31 +296,54 @@ function drawTumble() {
       <span class="tag" id="tumbleInfo"></span>
     </div>
     <div class="tumble-stage" id="tumbleStage">
-      <canvas id="tumbleCanvas" aria-label="tumble: a little sprout running down a tunnel. use left and right to move, space to jump."></canvas>
+      <canvas id="tumbleCanvas" aria-label="tumble: a little sprout running down a tunnel. use left and right to move, space to jump; on a touch screen, swipe left or right to change sides and swipe up or tap to jump."></canvas>
     </div>
-    <div class="tumble-pad" aria-label="touch controls">
-      <button class="pill" data-tumble="left" type="button" aria-label="move left">◀</button>
-      <button class="pill" data-tumble="jump" type="button" aria-label="jump">jump</button>
-      <button class="pill" data-tumble="right" type="button" aria-label="move right">▶</button>
-    </div>`);
+    <p class="tumble-help tumble-touch">swipe ◀ ▶ to change sides · swipe up or tap to jump</p>`);
   tumbleReset(saved.level, 'ready');
   $('#tumbleLevel').onchange = e => tumbleReset(+e.target.value, 'ready');
   $('#tumbleRestart').onclick = () => tumbleReset(tumble.level.n, 'ready');
   const canvas = $('#tumbleCanvas');
-  canvas.onpointerdown = e => { e.preventDefault(); tumbleJumpHeld = true; tumbleAct(); };
-  canvas.onpointerup = canvas.onpointercancel = canvas.onpointerleave = () => { tumbleJumpHeld = false; };
-  document.querySelectorAll('[data-tumble]').forEach(b => {
-    const k = b.dataset.tumble;
-    const down = e => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); if (k === 'jump') { tumbleJumpHeld = true; tumbleAct(); } else tumbleKeys[k] = true; };
-    const up = () => { if (k === 'jump') tumbleJumpHeld = false; else tumbleKeys[k] = false; };
-    b.onpointerdown = down; b.onpointerup = up; b.onpointercancel = up; b.onlostpointercapture = up;
-  });
+  // a mouse click jumps (hold to float); a finger swipes like a runner game: the swipe counts as
+  // soon as it has gone 24px, without waiting for the finger to lift, and a short touch is a tap
+  let touch = null;
+  canvas.onpointerdown = e => {
+    e.preventDefault();
+    if (e.pointerType === 'mouse') { tumbleJumpHeld = true; tumbleAct(); return; }
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    touch = { id: e.pointerId, x: e.clientX, y: e.clientY, done: false };
+  };
+  canvas.onpointermove = e => {
+    if (!touch || touch.id !== e.pointerId || touch.done) return;
+    const dx = e.clientX - touch.x, dy = e.clientY - touch.y;
+    if (Math.hypot(dx, dy) < 24) return;
+    touch.done = true;
+    if (Math.abs(dx) > Math.abs(dy)) tumbleSwipe(dx < 0 ? 1 : -1);
+    else if (dy < 0) tumbleTouchJump();
+  };
+  canvas.onpointerup = e => {
+    if (e.pointerType === 'mouse') { tumbleJumpHeld = false; return; }
+    if (touch && touch.id === e.pointerId && !touch.done) tumbleTouchJump();
+    touch = null;
+  };
+  canvas.onpointercancel = canvas.onpointerleave = e => { if (e.pointerType === 'mouse') tumbleJumpHeld = false; else touch = null; };
   const ctx = canvas.getContext('2d');
+  const coarse = matchMedia('(hover:none),(pointer:coarse)').matches;
   let last = performance.now();
+  // bring the tunnel to the top of the screen on a touch screen, so it all fits like an app
+  if (coarse) requestAnimationFrame(() => requestAnimationFrame(() => {
+    const v = document.querySelector('.page .view');
+    if (v) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 4, behavior: 'instant' });
+  }));
   const frame = now => {
     if (!canvas.isConnected) { tumbleKeys = { left: false, right: false }; return; }
     const stage = $('#tumbleStage'), dpr = Math.min(2, devicePixelRatio || 1);
-    const W = stage.clientWidth, H = Math.round(Math.min(W * 0.66, innerHeight * 0.62));
+    // on a touch screen the tunnel fills the rest of the screen (at most a little taller than wide)
+    const W = stage.clientWidth;
+    let H = Math.round(Math.min(W * 0.66, innerHeight * 0.62));
+    if (coarse) {
+      const top = stage.getBoundingClientRect().top + scrollY;
+      H = Math.round(Math.max(H, Math.min(W * 1.7, innerHeight - Math.min(top, innerHeight * 0.35) - 46)));
+    }
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       canvas.style.height = H + 'px';
