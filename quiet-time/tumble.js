@@ -89,7 +89,7 @@ function tumbleAct() {
   tumble.state = 'playing'; tumbleHud();
 }
 
-// touch: swipe left or right to hop one side over, swipe up or tap to jump (a full, floaty jump)
+// touch: swipe left or right to hop one side over; swipe up for a full, floaty jump
 function tumbleSwipe(dir) {
   const s = tumble;
   if (s.state !== 'playing') { tumbleAct(); return; }
@@ -99,7 +99,7 @@ function tumbleSwipe(dir) {
 function tumbleTouchJump() {
   tumbleJumpHeld = true; tumbleAct();
   clearTimeout(tumbleFloatTimer);
-  tumbleFloatTimer = setTimeout(() => { tumbleJumpHeld = false; }, 300);
+  tumbleFloatTimer = setTimeout(() => { tumbleJumpHeld = false; }, 420);
 }
 
 function tumbleStep(dt) {
@@ -129,9 +129,10 @@ function tumbleStep(dt) {
     if (tumbleJumpQueued > 0 && !s.falling) { s.air = true; s.vh = 2.6; s.holdT = 0; tumbleJumpQueued = 0; s.coyote = 0; }
   }
   if (s.air || s.falling) {
-    // while jump is held on the way up, gravity is gentle for up to 0.3s; letting go (or running out) ends the float
+    // a quick tap is a short hop; holding jump past the first 0.06s makes gravity gentle on the
+    // way up (to 0.4s in all), so a held jump floats farther. letting go ends the float
     let grav = 14;
-    if (s.air && tumbleJumpHeld && s.vh > 0 && s.holdT < 0.3) { grav = 5; s.holdT += dt; }
+    if (s.air && tumbleJumpHeld && s.vh > 0 && s.holdT < 0.4) { s.holdT += dt; if (s.holdT > 0.06) grav = 5; }
     else s.holdT = 1;
     s.vh -= grav * dt;
     s.h += s.vh * dt;
@@ -296,36 +297,49 @@ function drawTumble() {
       <span class="tag" id="tumbleInfo"></span>
     </div>
     <div class="tumble-stage" id="tumbleStage">
-      <canvas id="tumbleCanvas" aria-label="tumble: a little sprout running down a tunnel. use left and right to move, space to jump; on a touch screen, swipe left or right to change sides and swipe up or tap to jump."></canvas>
+      <canvas id="tumbleCanvas" aria-label="tumble: a little sprout running down a tunnel. use left and right to move, space to jump; on a touch screen, swipe left or right to change sides, tap for a short hop, and swipe up or hold for a long jump."></canvas>
     </div>
-    <p class="tumble-help tumble-touch">swipe ◀ ▶ to change sides · swipe up or tap to jump</p>`);
+    <p class="tumble-help tumble-touch">swipe ◀ ▶ to change sides · tap to hop · swipe up or hold to leap</p>`);
   tumbleReset(saved.level, 'ready');
   $('#tumbleLevel').onchange = e => tumbleReset(+e.target.value, 'ready');
   $('#tumbleRestart').onclick = () => tumbleReset(tumble.level.n, 'ready');
   const canvas = $('#tumbleCanvas');
   // a mouse click jumps (hold to float); a finger swipes like a runner game: the swipe counts as
-  // soon as it has gone 24px, without waiting for the finger to lift, and a short touch is a tap
+  // soon as it has gone 24px, without waiting for the finger to lift. a quick tap is a short hop;
+  // a finger held still for 0.15s jumps and floats for as long as it stays down
   let touch = null;
   canvas.onpointerdown = e => {
     e.preventDefault();
     if (e.pointerType === 'mouse') { tumbleJumpHeld = true; tumbleAct(); return; }
     try { canvas.setPointerCapture(e.pointerId); } catch {}
-    touch = { id: e.pointerId, x: e.clientX, y: e.clientY, done: false };
+    clearTimeout(touch?.wait);
+    const t = touch = { id: e.pointerId, x: e.clientX, y: e.clientY, done: false, hold: false };
+    t.wait = setTimeout(() => {
+      if (touch !== t || t.done) return;
+      t.done = t.hold = true; clearTimeout(tumbleFloatTimer); tumbleJumpHeld = true; tumbleAct();
+    }, 150);
   };
   canvas.onpointermove = e => {
     if (!touch || touch.id !== e.pointerId || touch.done) return;
     const dx = e.clientX - touch.x, dy = e.clientY - touch.y;
     if (Math.hypot(dx, dy) < 24) return;
-    touch.done = true;
+    touch.done = true; clearTimeout(touch.wait);
     if (Math.abs(dx) > Math.abs(dy)) tumbleSwipe(dx < 0 ? 1 : -1);
     else if (dy < 0) tumbleTouchJump();
   };
   canvas.onpointerup = e => {
     if (e.pointerType === 'mouse') { tumbleJumpHeld = false; return; }
-    if (touch && touch.id === e.pointerId && !touch.done) tumbleTouchJump();
+    if (!touch || touch.id !== e.pointerId) return;
+    clearTimeout(touch.wait);
+    if (!touch.done) { clearTimeout(tumbleFloatTimer); tumbleJumpHeld = false; tumbleAct(); }
+    if (touch.hold) tumbleJumpHeld = false;
     touch = null;
   };
-  canvas.onpointercancel = canvas.onpointerleave = e => { if (e.pointerType === 'mouse') tumbleJumpHeld = false; else touch = null; };
+  canvas.onpointercancel = canvas.onpointerleave = e => {
+    if (e.pointerType === 'mouse') { tumbleJumpHeld = false; return; }
+    if (touch) { clearTimeout(touch.wait); if (touch.hold) tumbleJumpHeld = false; }
+    touch = null;
+  };
   const ctx = canvas.getContext('2d');
   const coarse = matchMedia('(hover:none),(pointer:coarse)').matches;
   let last = performance.now();
