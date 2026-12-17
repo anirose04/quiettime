@@ -215,7 +215,6 @@
         <section class="t48-menu" id="t48Menu" aria-label="the cupcakes, smallest to largest" hidden>
           <p class="t48-menu-title">the menu, smallest to largest</p>
           <ol class="t48-menu-list">${cup.menu.map(c => `<li><img src="${c.src}" alt="" loading="lazy" decoding="async"><span>${c.name}</span></li>`).join('')}</ol>
-          <p class="t48-menu-note">two of the same cupcake make the next one along. past the carrot cake the game goes on: those cakes wear a small tag with their value.</p>
         </section>
         <details class="t48-more">
           <summary>how to play</summary>
