@@ -138,6 +138,7 @@ for (const [r, dir, want, pts] of cases) {
   const css = readFileSync(here + '../quiet-time/style.css', 'utf8');
   const rule = sel => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\{([^}]*)\\}')) || [])[1] || '';
   for (const sel of ['.t48-cake img', '.t48-menu-list img']) check(`${sel} shows the whole picture (contain, not cover)`, /object-fit:contain/.test(rule(sel)) && !/cover/.test(rule(sel)), rule(sel));
+  check('cupcake tiles do not clip (face overflow visible)', /overflow:visible/.test(rule('.t48[data-theme="cupcakes"] .t48-face')));
   const order = TH.CUPCAKES.map(c => c.name).join(', ');
   check('approved cupcake order', order === 'vanilla bean, pumpkin spice, german chocolate, lemon meringue, blueberry, red velvet, strawberry cheesecake, cookies and cream, funfetti, dubai chocolate, durian, carrot cake', order);
 }
