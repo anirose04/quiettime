@@ -325,7 +325,18 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
 .fm-next-art{width:40px;height:40px}
 .fm-look{flex:0 0 54px}
 .fm-look canvas{margin-top:0}
-@media (max-width:760px){.fm-stage{flex:0 0 auto}}
+/* fruitmerge on a phone: the next fruit sits in a slim row above the basket instead of a column
+   beside it, so the basket gets the whole width (the page code sizes it to whatever is left beside
+   it, and a full-width row isn't beside it); the score drops under the mode buttons */
+@media (max-width:760px){
+  .fm-play{flex-wrap:wrap;gap:8px}
+  .fm-side{order:-1;flex:1 1 100%;flex-direction:row;align-items:center;margin-top:0}
+  .fm-next{flex-direction:row;align-items:center;gap:8px;padding:3px 10px 3px 12px}
+  .fm-next .fm-label{font-size:.85rem}
+  .fm-next-art{width:34px;height:34px}
+  .fm-stage{flex:1 1 0}
+  .fm-bar .fm-tally{order:5;flex:1 1 100%;margin:0;text-align:center}
+}
 
 /* sudoku: controls in a toolbar above the game (like fruitmerge), a board sized to the window,
    and a big number / colour pad right beside it */
