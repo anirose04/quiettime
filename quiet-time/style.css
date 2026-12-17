@@ -286,6 +286,19 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
   .contents{margin:3vh 0 6vh}
   .toc-entry{font-size:1rem}
 }
+/* an activity on a phone works like an app: the masthead, the way back and the title shrink to
+   a slim header, and the margins narrow, so the game gets nearly the whole screen */
+@media(max-width:600px){
+  body:not(.home-page) .shell{width:calc(100% - 12px)}
+  .page{padding:4px 0 16px}
+  .page .masthead{padding:3px 0 2px;border-bottom-width:3px}
+  .page .mast-title{font-size:1.05rem;letter-spacing:0}
+  .page-nav{padding:3px 2px;font-size:.78rem}
+  .page .back{font-size:.78rem}
+  .page-section{letter-spacing:.1em}
+  .page-title{font-size:1.3rem;margin:7px 2px 7px;letter-spacing:-.01em}
+  .page .view{padding:10px 6px}
+}
 
 /* fruitmerge: a small running tally in the toolbar, and the fruit order always in view */
 .fm-bar{align-items:center}
