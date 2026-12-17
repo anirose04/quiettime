@@ -126,14 +126,17 @@ function tumbleStep(dt) {
   if (!s.air && !s.falling) {
     if (tumbleSolid(row, side)) s.coyote = 0;
     else if ((s.coyote += dt) > 0.08) { s.falling = true; s.vh = 0; }
-    if (tumbleJumpQueued > 0 && !s.falling) { s.air = true; s.vh = 2.6; s.holdT = 0; tumbleJumpQueued = 0; s.coyote = 0; }
+    if (tumbleJumpQueued > 0 && !s.falling) { s.air = true; s.vh = 1.9; s.holdT = 0; s.boosted = false; tumbleJumpQueued = 0; s.coyote = 0; }
   }
   if (s.air || s.falling) {
-    // a quick tap is a short hop; holding jump past the first 0.06s makes gravity gentle on the
-    // way up (to 0.4s in all), so a held jump floats farther. letting go ends the float
+    // every jump starts as a little hop (about a quarter of the full height). still holding jump
+    // after 0.11s boosts it into the full, floaty leap (gentle gravity until 0.41s); a quick tap,
+    // let go before then, stays a little hop. letting go during the leap ends the float
     let grav = 14;
-    if (s.air && tumbleJumpHeld && s.vh > 0 && s.holdT < 0.4) { s.holdT += dt; if (s.holdT > 0.06) grav = 5; }
-    else s.holdT = 1;
+    if (s.air && tumbleJumpHeld && s.holdT < 0.41) {
+      s.holdT += dt;
+      if (s.holdT >= 0.11) { if (!s.boosted) { s.boosted = true; s.vh = 1.9; } grav = 5; }
+    } else s.holdT = 1;
     s.vh -= grav * dt;
     s.h += s.vh * dt;
     if (s.air && s.h <= 0) {
