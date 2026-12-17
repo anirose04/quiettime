@@ -3,7 +3,7 @@
    theme is one more entry in THEMES (and, if it has pictures, a line in sw.js).
    numbers: a serif numeral on a soft pastel tile, a new colour for every value.
    cupcakes: a cupcake illustration per value from 2 to 4096. The artwork stops at 4096; past it
-   the game goes on, and those tiles show the carrot cake with a small tag naming their value, so
+   the game goes on, and those tiles show the top cupcake with a small tag naming their value, so
    every tile can still be told apart. */
 (function (root) {
   'use strict';
@@ -48,11 +48,13 @@
   };
 
   // cupcakes, smallest to largest
+  // a light-to-rich arc: plain, then fruit, then spice, then chocolate, and durian as the rare top.
+  // Pictures are named by flavour, so reordering is only this list.
   const CUPCAKES = [
-    [2, 'vanilla bean'], [4, 'pumpkin spice'], [8, 'german chocolate'], [16, 'lemon meringue'],
-    [32, 'blueberry'], [64, 'red velvet'], [128, 'strawberry cheesecake'], [256, 'cookies and cream'],
-    [512, 'funfetti'], [1024, 'dubai chocolate'], [2048, 'durian'], [4096, 'carrot cake'],
-  ].map(([value, name]) => ({ value, name, src: `assets/cupcakes/${String(value).padStart(4, '0')}-${name.replace(/ /g, '-')}.jpg` }));
+    [2, 'vanilla bean'], [4, 'lemon meringue'], [8, 'blueberry'], [16, 'strawberry cheesecake'],
+    [32, 'funfetti'], [64, 'red velvet'], [128, 'pumpkin spice'], [256, 'carrot cake'],
+    [512, 'cookies and cream'], [1024, 'german chocolate'], [2048, 'dubai chocolate'], [4096, 'durian'],
+  ].map(([value, name]) => ({ value, name, src: `assets/cupcakes/${name.replace(/ /g, '-')}.jpg` }));
   const TOP = CUPCAKES[CUPCAKES.length - 1];
   const cupcakeFor = v => CUPCAKES.find(c => c.value === v) || TOP;
   const cupcakes = {

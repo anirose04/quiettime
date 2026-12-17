@@ -30,6 +30,7 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* full or blocked: keep playing */ } }
   const theme = () => TH.THEMES[st.mode];
+  const milestoneNote = mode => mode === 'cupcakes' ? `a ${TH.CUPCAKES.find(c => c.value === 2048).name} cupcake — that’s 2048! keep baking: the game goes on.` : '2048 — lovely. keep going: there’s no top tile.';
 
   // ---------------------------------------------------------------- drawing
   let tiles = new Map();   // cell index → tile element, as the board stands after the last move
@@ -128,7 +129,7 @@
     if (noteMoves > 0 && --noteMoves === 0) note = '';
     if (!st.milestone && E.highest(st.game.cells) >= 2048) {
       st.milestone = true; noteMoves = 8;
-      note = st.mode === 'cupcakes' ? 'a durian cupcake — that’s 2048! keep baking: the game goes on.' : '2048 — lovely. keep going: there’s no top tile.';
+      note = milestoneNote(st.mode);
     }
     save();
     animate(result);
@@ -158,7 +159,7 @@
     if (!TH.THEMES[mode] || mode === st.mode) return;
     st.mode = mode; save();
     // a milestone note that is still showing follows the look
-    if (note && noteMoves > 0) note = mode === 'cupcakes' ? 'a durian cupcake — that’s 2048! keep baking: the game goes on.' : '2048 — lovely. keep going: there’s no top tile.';
+    if (note && noteMoves > 0) note = milestoneNote(mode);
     drawAll();
   }
 
