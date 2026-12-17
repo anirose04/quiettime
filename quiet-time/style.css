@@ -434,3 +434,79 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
   .cn-tools .pill{padding:7px 9px;min-width:0}
   .cn-mode{margin-right:2px}
 }
+
+/* 2048: a 4×4 board on the dark green, sized to the window. Tiles sit on a grid of faint cells and
+   move by transform only (cheap, and a new move simply retargets them). The look — numbers or
+   cupcakes — changes only what is inside each tile's face. */
+.t48{font-family:var(--qt-type)}
+.t48 button{font-family:var(--qt-type)}
+.t48-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--qt-on-green-rule);margin:0 0 16px}
+#t48New{margin-left:auto}
+.t48-bar .pill{min-height:38px}
+.t48-bar .pill:disabled{opacity:.4;cursor:default}
+.t48-toggle{display:inline-flex;align-items:center;gap:2px;min-height:38px;padding:0 6px;border:1px solid var(--qt-on-green-rule);border-radius:2px}
+.t48-mode{all:unset;cursor:pointer;padding:6px 6px;font-family:var(--qt-type);font-size:.95rem;color:#f1eedfa6;text-transform:lowercase}
+.t48-mode:hover{color:var(--qt-on-green)}
+.t48-mode[aria-pressed="true"]{color:var(--qt-on-green);text-decoration:underline;text-underline-offset:4px}
+.t48-mode:focus-visible{outline:2px solid var(--qt-on-green);outline-offset:1px}
+.t48-sep{color:#f1eedf59}
+.t48-tally{margin:0 0 0 4px;font-size:.85rem;color:#f1eedfb3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t48-tally span{color:var(--qt-on-green)}
+.t48-host{display:flex;justify-content:center}
+.t48-board{--gap:clamp(6px,1.5vw,11px);position:relative;width:min(100%,520px,calc(100svh - 290px));min-width:min(100%,272px);aspect-ratio:1;padding:var(--gap);background:#1e2d1f;border:1px solid #f1eedf2e;border-radius:3px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none;box-sizing:border-box}
+.t48-board:focus-visible{box-shadow:0 0 0 2px var(--qt-green),0 0 0 4px #afc3a2}
+.t48-grid{position:absolute;inset:var(--gap);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:var(--gap)}
+.t48-grid i{background:#f1eedf12;border-radius:3px}
+.t48-tiles{position:absolute;inset:var(--gap)}
+.t48-tile{position:absolute;left:0;top:0;width:calc((100% - 3 * var(--gap)) / 4);aspect-ratio:1;transform:translate(calc(var(--c) * (100% + var(--gap))),calc(var(--r) * (100% + var(--gap))));transition:transform .105s ease-out;z-index:2;container-type:inline-size}
+.t48-tile.t48-gone{z-index:1}
+.t48-face{width:100%;height:100%;border-radius:3px;overflow:hidden}
+.t48-new .t48-face{animation:t48-in .14s ease-out}
+.t48-pop{z-index:3}
+.t48-pop .t48-face{animation:t48-pop .16s ease-out}
+@keyframes t48-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes t48-pop{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
+.t48-nudge{animation:t48-nudge .16s ease}
+@keyframes t48-nudge{30%{translate:var(--nx,0) var(--ny,0)}}
+.t48-board[data-nudge="left"]{--nx:-3px}.t48-board[data-nudge="right"]{--nx:3px}.t48-board[data-nudge="up"]{--ny:-3px}.t48-board[data-nudge="down"]{--ny:3px}
+/* numbers: serif numerals, smaller as the value grows longer */
+.t48-num{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--bg);color:var(--fg);font-family:var(--qt-serif);font-weight:700;font-size:40cqw;line-height:1;letter-spacing:-.03em;font-variant-numeric:lining-nums;text-transform:none}
+.t48-num[data-digits="3"]{font-size:32cqw}
+.t48-num[data-digits="4"]{font-size:25cqw}
+.t48-num[data-digits="5"]{font-size:20cqw}
+.t48-num[data-digits="6"]{font-size:16.5cqw}
+.t48-num[data-digits="7"]{font-size:14cqw}
+.t48-num[data-digits="8"],.t48-num[data-digits="9"],.t48-num[data-digits="10"]{font-size:11.5cqw}
+/* cupcakes: the illustration on its own cream */
+.t48-cake{position:relative;display:block;width:100%;height:100%;background:#fdf2dc}
+.t48-cake img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.t48-tag{position:absolute;right:5%;bottom:5%;padding:1px 4px;background:var(--qt-green);color:var(--qt-on-green);font-family:var(--qt-type);font-size:max(10px,11cqw);line-height:1.2;border-radius:2px;font-variant-numeric:tabular-nums}
+/* no moves left: a quiet card over the board, which stays visible underneath */
+.t48-over{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#1e2d1fbf;border-radius:3px}
+.t48-over[hidden]{display:none}
+.t48-card{max-width:80%;padding:18px 20px;background:var(--qt-paper);color:var(--qt-ink);text-align:center;border-radius:2px}
+.t48-card p{margin:0 0 10px;font-size:.9rem}
+.t48-card .t48-card-title{font-family:var(--qt-serif);font-weight:700;font-size:1.3rem}
+.t48-card-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.page:not(.page-plain) .view .t48-card .pill{color:var(--qt-ink);border-color:var(--qt-rule)}
+.page:not(.page-plain) .view .t48-card .primary{background:var(--qt-ink);color:var(--qt-paper);border-color:var(--qt-ink)}
+.t48-msg{margin:12px auto 0;max-width:520px;text-align:center;font-size:.9rem;color:#f1eedfd9;min-height:1.3em}
+/* the cupcake menu: every tier in order, small, under the board */
+.t48-menu{max-width:620px;margin:14px auto 0;padding-top:12px;border-top:1px solid var(--qt-on-green-rule)}
+.t48-menu[hidden]{display:none}
+.t48-menu-title,.t48-menu-note{margin:0 0 8px;text-align:center;font-size:.82rem;color:#f1eedfb3}
+.t48-menu-note{margin:10px 0 0}
+.t48-menu-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px 6px}
+.t48-menu-list li{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.72rem;line-height:1.2;color:#f1eedfd9}
+.t48-menu-list img{width:100%;max-width:64px;aspect-ratio:1;border-radius:3px;background:#fdf2dc}
+.t48-more{max-width:520px;margin:14px auto 0;font-size:.92rem;color:#e3eadc}
+.t48-more summary{cursor:pointer;color:var(--qt-on-green)}
+.t48-help{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.t48-help li{margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){.t48-tile{transition:none}.t48-new .t48-face,.t48-pop .t48-face,.t48-nudge{animation:none}}
+@media (max-width:650px){
+  .t48-board{width:100%}
+  .t48-bar{gap:6px}
+  .t48-tally{order:5;width:100%;margin:2px 0 0;text-align:center}
+  .t48-menu-list{grid-template-columns:repeat(4,1fr)}
+}
