@@ -135,6 +135,9 @@ for (const [r, dir, want, pts] of cases) {
     check(`picture exists: ${c.src}`, existsSync(here + '../quiet-time/' + c.src));
     check(`picture cached offline: ${c.src}`, sw.includes(`'./${c.src}'`));
   }
+  const css = readFileSync(here + '../quiet-time/style.css', 'utf8');
+  const rule = sel => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\{([^}]*)\\}')) || [])[1] || '';
+  for (const sel of ['.t48-cake img', '.t48-menu-list img']) check(`${sel} shows the whole picture (contain, not cover)`, /object-fit:contain/.test(rule(sel)) && !/cover/.test(rule(sel)), rule(sel));
   const order = TH.CUPCAKES.map(c => c.name).join(', ');
   check('approved cupcake order', order === 'vanilla bean, pumpkin spice, german chocolate, lemon meringue, blueberry, red velvet, strawberry cheesecake, cookies and cream, funfetti, dubai chocolate, durian, carrot cake', order);
 }

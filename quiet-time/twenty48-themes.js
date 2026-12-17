@@ -53,7 +53,7 @@
     [2, 'vanilla bean'], [4, 'pumpkin spice'], [8, 'german chocolate'], [16, 'lemon meringue'],
     [32, 'blueberry'], [64, 'red velvet'], [128, 'strawberry cheesecake'], [256, 'cookies and cream'],
     [512, 'funfetti'], [1024, 'dubai chocolate'], [2048, 'durian'], [4096, 'carrot cake'],
-  ].map(([value, name]) => ({ value, name, src: `assets/cupcakes/${name.replace(/ /g, '-')}.webp` }));
+  ].map(([value, name]) => ({ value, name, src: `assets/cupcakes/${name.replace(/ /g, '-')}.png` }));
   const TOP = CUPCAKES[CUPCAKES.length - 1];
   const cupcakeFor = v => CUPCAKES.find(c => c.value === v) || TOP;
   const cupcakes = {
