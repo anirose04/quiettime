@@ -127,5 +127,17 @@ for (const [r, dir, want, pts] of cases) {
   check('past 4096 cupcakes are still labelled with their value', cup.face(8192).includes('8192') && cup.face(65536).includes('65536'));
 }
 
+// every cupcake picture exists and is in the offline cache
+{
+  const { existsSync } = await import('node:fs');
+  const sw = readFileSync(here + '../quiet-time/sw.js', 'utf8');
+  for (const c of TH.CUPCAKES) {
+    check(`picture exists: ${c.src}`, existsSync(here + '../quiet-time/' + c.src));
+    check(`picture cached offline: ${c.src}`, sw.includes(`'./${c.src}'`));
+  }
+  const order = TH.CUPCAKES.map(c => c.name).join(', ');
+  check('approved cupcake order', order === 'vanilla bean, pumpkin spice, german chocolate, lemon meringue, blueberry, red velvet, strawberry cheesecake, cookies and cream, funfetti, dubai chocolate, durian, carrot cake', order);
+}
+
 console.log(`${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

@@ -213,8 +213,8 @@
           </div>
         </div>
         <p class="t48-msg" id="t48Msg" aria-live="polite"></p>
-        <section class="t48-menu" id="t48Menu" aria-label="the cupcakes, lightest to richest" hidden>
-          <p class="t48-menu-title">the menu, lightest to richest</p>
+        <section class="t48-menu" id="t48Menu" aria-label="the cupcakes, smallest to largest" hidden>
+          <p class="t48-menu-title">the menu, smallest to largest</p>
           <ol class="t48-menu-list">${cup.menu.map(c => `<li><img src="${c.src}" alt="" loading="lazy" decoding="async"><span>${c.name}</span></li>`).join('')}</ol>
         </section>
         <details class="t48-more">

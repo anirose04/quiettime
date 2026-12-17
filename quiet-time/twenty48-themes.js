@@ -47,14 +47,13 @@
     label: v => String(v),
   };
 
-  // cupcakes, smallest to largest
-  // lightest to richest: plain and pale first, then fruit, spice and chocolate.
-  // Pictures are named by flavour, so reordering is only this list.
+  // cupcakes, smallest to largest (the approved progression). Pictures are named by flavour, so
+  // the order lives only in this list.
   const CUPCAKES = [
-    [2, 'vanilla bean'], [4, 'lemon meringue'], [8, 'durian'], [16, 'blueberry'],
-    [32, 'strawberry cheesecake'], [64, 'funfetti'], [128, 'red velvet'], [256, 'pumpkin spice'],
-    [512, 'carrot cake'], [1024, 'cookies and cream'], [2048, 'german chocolate'], [4096, 'dubai chocolate'],
-  ].map(([value, name]) => ({ value, name, src: `assets/cupcakes/${name.replace(/ /g, '-')}.jpg` }));
+    [2, 'vanilla bean'], [4, 'pumpkin spice'], [8, 'german chocolate'], [16, 'lemon meringue'],
+    [32, 'blueberry'], [64, 'red velvet'], [128, 'strawberry cheesecake'], [256, 'cookies and cream'],
+    [512, 'funfetti'], [1024, 'dubai chocolate'], [2048, 'durian'], [4096, 'carrot cake'],
+  ].map(([value, name]) => ({ value, name, src: `assets/cupcakes/${name.replace(/ /g, '-')}.webp` }));
   const TOP = CUPCAKES[CUPCAKES.length - 1];
   const cupcakeFor = v => CUPCAKES.find(c => c.value === v) || TOP;
   const cupcakes = {
