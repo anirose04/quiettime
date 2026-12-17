@@ -204,9 +204,16 @@ function msUpdate() {
   $('#msMinesLeft').innerHTML = ms.status === 'won' ? 'solved' : ms.status === 'lost' ? 'a fresh start awaits' :
     `<span>${ms.mines - flags}</span> ${ms.mines - flags === 1 ? 'flag' : 'flags'} left`;
   $('#msMessage').textContent = ms.message;
-  const preferred = matchMedia('(max-width: 650px)').matches ? 31 : 35;
-  board.style.setProperty('--ms-cell', `${preferred}px`);
+  // on a phone the squares grow to fill the width (up to 42px) so they're easy to tap; a board too
+  // wide even at 31px keeps 31px squares and scrolls, as before
+  let preferred = 35;
   board.style.gridTemplateColumns = `repeat(${ms.cols}, var(--ms-cell))`;
+  if (matchMedia('(max-width: 650px)').matches) {
+    board.style.setProperty('--ms-cell', '31px');
+    const room = board.parentElement.clientWidth - (board.offsetWidth - ms.cols * 31);
+    preferred = Math.max(31, Math.min(42, Math.floor(room / ms.cols)));
+  }
+  board.style.setProperty('--ms-cell', `${preferred}px`);
   board.setAttribute('aria-rowcount', String(ms.rows));
   board.setAttribute('aria-colcount', String(ms.cols));
   board.innerHTML = ms.board.map((cell, i) => {
