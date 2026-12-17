@@ -500,8 +500,8 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
 .t48-board[data-nudge="left"]{--nx:-3px}.t48-board[data-nudge="right"]{--nx:3px}.t48-board[data-nudge="up"]{--ny:-3px}.t48-board[data-nudge="down"]{--ny:3px}
 /* numbers: serif numerals, smaller as the value grows longer */
 .t48-num{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--bg);color:var(--fg);font-family:var(--qt-serif);font-weight:700;font-size:40cqw;line-height:1;letter-spacing:-.03em;font-variant-numeric:lining-nums;text-transform:none}
-.t48-num[data-digits="3"]{font-size:32cqw}
-.t48-num[data-digits="4"]{font-size:25cqw}
+/* every number up to four digits is the same size (sized so 4096 fits); only five or more shrink */
+.t48-num{font-size:26cqw;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
 .t48-num[data-digits="5"]{font-size:20cqw}
 .t48-num[data-digits="6"]{font-size:16.5cqw}
 .t48-num[data-digits="7"]{font-size:14cqw}
