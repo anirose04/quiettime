@@ -48,12 +48,12 @@
   };
 
   // cupcakes, smallest to largest
-  // a light-to-rich arc: plain, then fruit, then spice, then chocolate, and durian as the rare top.
+  // lightest to richest: plain and pale first, then fruit, spice and chocolate.
   // Pictures are named by flavour, so reordering is only this list.
   const CUPCAKES = [
-    [2, 'vanilla bean'], [4, 'lemon meringue'], [8, 'blueberry'], [16, 'strawberry cheesecake'],
-    [32, 'funfetti'], [64, 'red velvet'], [128, 'pumpkin spice'], [256, 'carrot cake'],
-    [512, 'cookies and cream'], [1024, 'german chocolate'], [2048, 'dubai chocolate'], [4096, 'durian'],
+    [2, 'vanilla bean'], [4, 'lemon meringue'], [8, 'durian'], [16, 'blueberry'],
+    [32, 'strawberry cheesecake'], [64, 'funfetti'], [128, 'red velvet'], [256, 'pumpkin spice'],
+    [512, 'carrot cake'], [1024, 'cookies and cream'], [2048, 'german chocolate'], [4096, 'dubai chocolate'],
   ].map(([value, name]) => ({ value, name, src: `assets/cupcakes/${name.replace(/ /g, '-')}.jpg` }));
   const TOP = CUPCAKES[CUPCAKES.length - 1];
   const cupcakeFor = v => CUPCAKES.find(c => c.value === v) || TOP;
