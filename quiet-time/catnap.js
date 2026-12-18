@@ -416,15 +416,19 @@
     const board = $id('cnBoard');
     board.addEventListener('pointerdown', e => {
       const b = e.target.closest('[data-i]'); if (!b || game().solved) return;
-      if (e.button === 2) return;
+      if (e.button !== 0 || (e.ctrlKey && e.pointerType === 'mouse')) return;  // control-click is a right click on a mac
       e.preventDefault();
       ui.focus = +b.dataset.i;  // roving focus follows the pointer without showing a keyboard ring
       try { board.setPointerCapture(e.pointerId); } catch { }
       tapDown(+b.dataset.i, e);
     });
-    board.addEventListener('pointermove', e => { if (!ui.drag || ui.drag.pointer !== e.pointerId) return; const i = cellAt(e.clientX, e.clientY); if (i >= 0) dragOver(i); });
     const end = () => { ui.drag = null; };
-    board.addEventListener('pointerup', end); board.addEventListener('pointercancel', end);
+    board.addEventListener('pointermove', e => {
+      if (!ui.drag || ui.drag.pointer !== e.pointerId) return;
+      if (!(e.buttons & 1)) return end();  // the release was missed (it can land outside the page): hovering must never mark
+      const i = cellAt(e.clientX, e.clientY); if (i >= 0) dragOver(i);
+    });
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) board.addEventListener(ev, end);
     // right click places or lifts a cat, for mice
     board.addEventListener('contextmenu', e => { const b = e.target.closest('[data-i]'); e.preventDefault(); if (b && !game().solved) { ui.focus = +b.dataset.i; keyAction(+b.dataset.i, 'cat'); } });
     board.addEventListener('click', e => e.preventDefault());
