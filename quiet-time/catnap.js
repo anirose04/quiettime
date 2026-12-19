@@ -529,7 +529,7 @@
     startTicker();
     if (game()) { render(); prefetch(cn.level); } else newPuzzle(cn.level);
     // bring the game into view under the masthead, as sudoku does
-    requestAnimationFrame(() => requestAnimationFrame(() => { const v = document.querySelector('.page .view'); if (v && innerHeight < 1000) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 8, behavior: 'instant' }); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { const v = document.querySelector('.page .view'); if (v && innerHeight < 1000) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 8 - qtSafeTop(), behavior: 'instant' }); }));
   }
   function setLevel(level) {
     if (!LEVELS.includes(level) || level === cn.level) return;

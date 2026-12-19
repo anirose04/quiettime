@@ -225,7 +225,7 @@
     // fetch every cupcake now, so a merge never waits on a picture
     for (const src of cup.pictures) { const im = new Image(); im.decoding = 'async'; im.src = src; }
     drawAll();
-    requestAnimationFrame(() => requestAnimationFrame(() => { const v = document.querySelector('.page .view'); if (v && innerHeight < 1000) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 8, behavior: 'instant' }); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { const v = document.querySelector('.page .view'); if (v && innerHeight < 1000) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 8 - qtSafeTop(), behavior: 'instant' }); }));
   }
 
   root.drawTwenty48 = drawTwenty48;

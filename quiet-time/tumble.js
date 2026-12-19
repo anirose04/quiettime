@@ -349,7 +349,7 @@ function drawTumble() {
   // bring the tunnel to the top of the screen on a touch screen, so it all fits like an app
   if (coarse) requestAnimationFrame(() => requestAnimationFrame(() => {
     const v = document.querySelector('.page .view');
-    if (v) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 4, behavior: 'instant' });
+    if (v) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 4 - qtSafeTop(), behavior: 'instant' });
   }));
   const frame = now => {
     if (!canvas.isConnected) { tumbleKeys = { left: false, right: false }; return; }

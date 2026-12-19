@@ -150,7 +150,7 @@
       const fmEl = document.getElementById('fm'), guide = fmEl.querySelector('.fm-guide');
       const above = play.getBoundingClientRect().top - fmEl.getBoundingClientRect().top;
       const below = guide ? guide.offsetHeight + parseFloat(getComputedStyle(guide).marginTop || 0) : 0;
-      const maxH = Math.max(300, innerHeight - above - below - 28);
+      const maxH = Math.max(300, innerHeight - qtSafeTop() - above - below - 28);
       const scale = Math.min(maxW / view.w, maxH / view.h);
       const cssW = Math.floor(view.w * scale), cssH = Math.floor(view.h * scale);
       if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
@@ -177,7 +177,7 @@
     // bring the playing area to the top of the window so the big basket fits; the title is just above
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const v = document.getElementById('fm');
-      if (v) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 10, behavior: 'instant' });
+      if (v) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 10 - qtSafeTop(), behavior: 'instant' });
     }));
   }
 
