@@ -25,7 +25,7 @@
       const view = api.view(+el.dataset.piece);
       // which half was grabbed decides where the domino lands
       const half = view.dir === 'h' ? (e.clientX - r.left < r.width / 2 ? 0 : 1) : (e.clientY - r.top < r.height / 2 ? 0 : 1);
-      press = { piece: +el.dataset.piece, id: e.pointerId, x: e.clientX, y: e.clientY, px: e.pageX, py: e.pageY, half, dragging: false, el, from: el.dataset.where };
+      press = { piece: +el.dataset.piece, id: e.pointerId, x: e.clientX, y: e.clientY, px: e.pageX, py: e.pageY, touch: e.pointerType !== 'mouse', half, dragging: false, el, from: el.dataset.where };
       capture(el, e.pointerId);
     });
 
@@ -81,11 +81,16 @@
     g.style.width = (view.dir === 'h' ? 2 * S : S) + 'px';
     g.style.height = (view.dir === 'h' ? S : 2 * S) + 'px';
     g.innerHTML = root.DMRender.dominoSVG(view.first, view.second, view.dir);
-    // the held half starts centred on the half that was grabbed, then moves as far as the finger does
+    // with a mouse, the held half starts centred on the half that was grabbed; under a finger the whole domino is centred,
+    // so it covers the spot being pointed at. then it moves as far as the pointer does
     const layer = root.qtDragLayer(), at = layer.getBoundingClientRect(), r = press.el.getBoundingClientRect();
     const h = view.dir === 'h', along = (press.half + .5) / 2, o = halfOffset(view, press.half, S);
     g.style.left = (r.left - at.left + r.width * (h ? along : .5) - o.x) + 'px';
     g.style.top = (r.top - at.top + r.height * (h ? .5 : along) - o.y) + 'px';
+    if (press.touch) {
+      g.style.left = (press.x - at.left - (h ? S : S / 2)) + 'px';
+      g.style.top = (press.y - at.top - (h ? S / 2 : S)) + 'px';
+    }
     layer.append(g);
     press.ghost = g; press.layer = layer;
     press.el.classList.add('dm-lifted');

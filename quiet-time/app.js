@@ -95,9 +95,9 @@ function rememberSol(){if(solLevel().undo)storage.set('sol-undo',structuredClone
 // drag and drop: pick up a face-up card (and everything on top of it), drop it on any pile; clicking still works too.
 let solDrag=null,solJustDragged=false;
 // what is being dragged (here and in dominoes) lives in a layer laid over the page itself, and starts exactly on the piece it
-// was picked up from, then moves by as much as the finger moves. (a position:fixed copy can sit away from the finger on iPhone and iPad.)
+// was picked up from (mouse) or centred under the finger (touch), then moves by as much as the pointer moves.
 function qtDragLayer(){const el=document.createElement('div'),d=document.documentElement;el.className='drag-layer';el.style.width=d.clientWidth+'px';el.style.height=Math.max(d.scrollHeight,d.clientHeight)+'px';document.body.append(el);return el}
-function solDragStart(e){if(e.button>0||!e.isPrimary)return;solDrag?.layer?.remove();const card=e.target.closest('.card');if(!card||card.classList.contains('down')||!card.dataset.loc)return;solDrag={loc:card.dataset.loc,index:+card.dataset.index,x:e.clientX,y:e.clientY,px:e.pageX,py:e.pageY,ghost:null}}
+function solDragStart(e){if(e.button>0||!e.isPrimary)return;solDrag?.layer?.remove();const card=e.target.closest('.card');if(!card||card.classList.contains('down')||!card.dataset.loc)return;solDrag={loc:card.dataset.loc,index:+card.dataset.index,x:e.clientX,y:e.clientY,px:e.pageX,py:e.pageY,touch:e.pointerType!=='mouse',ghost:null}}
 document.addEventListener('pointermove',e=>{
  if(!solDrag||!e.isPrimary)return;
  if(!solDrag.ghost){
@@ -105,7 +105,7 @@ document.addEventListener('pointermove',e=>{
    const cards=[...document.querySelectorAll(`.card[data-loc="${solDrag.loc}"]`)].filter(c=>+c.dataset.index>=solDrag.index);if(!cards.length){solDrag=null;return}
    const first=cards[0].getBoundingClientRect(),ghost=document.createElement('div');ghost.className='sol-ghost';ghost.style.width=first.width+'px';
    cards.forEach(c=>{const r=c.getBoundingClientRect(),copy=c.cloneNode(true);copy.style.top=(r.top-first.top)+'px';copy.classList.remove('picked');ghost.append(copy);c.classList.add('lifted')});
-   const layer=qtDragLayer(),at=layer.getBoundingClientRect();layer.append(ghost);ghost.style.left=(first.left-at.left)+'px';ghost.style.top=(first.top-at.top)+'px';solDrag.ghost=ghost;solDrag.layer=layer;
+   const layer=qtDragLayer(),at=layer.getBoundingClientRect();layer.append(ghost);const t=solDrag.touch;ghost.style.left=((t?solDrag.x-first.width/2:first.left)-at.left)+'px';ghost.style.top=((t?solDrag.y-first.height/2:first.top)-at.top)+'px';solDrag.ghost=ghost;solDrag.layer=layer;
  }
  e.preventDefault();solDrag.ghost.style.transform=`translate(${e.pageX-solDrag.px}px,${e.pageY-solDrag.py}px)`;
 });

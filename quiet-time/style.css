@@ -56,7 +56,7 @@ button,select,input{font:inherit}
 @media(max-width:650px){.card .idx.br{display:none}.card .idx.tl{top:3px;left:4px}}
 
 /* solitaire table: seven equal columns that shrink to fit, top row lined up with them */
-.sol-top,.sol-table{display:grid;grid-template-columns:repeat(7,minmax(0,81px));gap:12px;max-width:none}
+.sol-top,.sol-table{display:grid;grid-template-columns:repeat(7,minmax(0,81px));gap:12px;max-width:none;justify-content:start}
 .sol-slot{display:contents}
 #foundations>.sol-pile:first-child{grid-column:4}
 .sol-top .sol-pile{width:auto}
