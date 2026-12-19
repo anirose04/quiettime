@@ -94,26 +94,43 @@ function getPile(loc){return loc==='waste'?sol.waste:loc[0]==='t'?sol.cols[+loc.
 function rememberSol(){if(solLevel().undo)storage.set('sol-undo',structuredClone(sol))}
 // drag and drop: pick up a face-up card (and everything on top of it), drop it on any pile; clicking still works too.
 let solDrag=null,solJustDragged=false;
-function solDragStart(e){if(e.button>0)return;const card=e.target.closest('.card');if(!card||card.classList.contains('down')||!card.dataset.loc)return;solDrag={loc:card.dataset.loc,index:+card.dataset.index,x:e.clientX,y:e.clientY,ghost:null}}
+// what is being dragged (here and in dominoes) lives in a layer laid over the page itself, and starts exactly on the piece it
+// was picked up from, then moves by as much as the finger moves. (a position:fixed copy can sit away from the finger on iPhone and iPad.)
+function qtDragLayer(){const el=document.createElement('div'),d=document.documentElement;el.className='drag-layer';el.style.width=d.clientWidth+'px';el.style.height=Math.max(d.scrollHeight,d.clientHeight)+'px';document.body.append(el);return el}
+function solDragStart(e){if(e.button>0||!e.isPrimary)return;solDrag?.layer?.remove();const card=e.target.closest('.card');if(!card||card.classList.contains('down')||!card.dataset.loc)return;solDrag={loc:card.dataset.loc,index:+card.dataset.index,x:e.clientX,y:e.clientY,px:e.pageX,py:e.pageY,ghost:null}}
 document.addEventListener('pointermove',e=>{
- if(!solDrag)return;
+ if(!solDrag||!e.isPrimary)return;
  if(!solDrag.ghost){
    if(Math.hypot(e.clientX-solDrag.x,e.clientY-solDrag.y)<6)return;
    const cards=[...document.querySelectorAll(`.card[data-loc="${solDrag.loc}"]`)].filter(c=>+c.dataset.index>=solDrag.index);if(!cards.length){solDrag=null;return}
    const first=cards[0].getBoundingClientRect(),ghost=document.createElement('div');ghost.className='sol-ghost';ghost.style.width=first.width+'px';
    cards.forEach(c=>{const r=c.getBoundingClientRect(),copy=c.cloneNode(true);copy.style.top=(r.top-first.top)+'px';copy.classList.remove('picked');ghost.append(copy);c.classList.add('lifted')});
-   solDrag.ghost=ghost;solDrag.dx=solDrag.x-first.left;solDrag.dy=solDrag.y-first.top;document.body.append(ghost);
+   const layer=qtDragLayer(),at=layer.getBoundingClientRect();layer.append(ghost);ghost.style.left=(first.left-at.left)+'px';ghost.style.top=(first.top-at.top)+'px';solDrag.ghost=ghost;solDrag.layer=layer;
  }
- e.preventDefault();solDrag.ghost.style.left=(e.clientX-solDrag.dx)+'px';solDrag.ghost.style.top=(e.clientY-solDrag.dy)+'px';
+ e.preventDefault();solDrag.ghost.style.transform=`translate(${e.pageX-solDrag.px}px,${e.pageY-solDrag.py}px)`;
 });
 document.addEventListener('pointerup',e=>{
- if(!solDrag)return;const drag=solDrag;solDrag=null;
+ if(!solDrag||!e.isPrimary)return;const drag=solDrag;solDrag=null;
  if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
- drag.ghost?.remove();solJustDragged=true;setTimeout(()=>solJustDragged=false,0);
- const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]');
- if(target&&target.dataset.drop!==drag.loc){sol.selected={loc:drag.loc,index:drag.index};clickSol(target.dataset.drop)}else updateSol();
+ const held=drag.ghost?.querySelector('.card').getBoundingClientRect();
+ drag.layer?.remove();solJustDragged=true;setTimeout(()=>solJustDragged=false,0);
+ const under=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]')?.dataset.drop,dest=solDropSpot(drag,held,under);
+ if(dest&&dest!==drag.loc){sol.selected={loc:drag.loc,index:drag.index};clickSol(dest)}else updateSol();
 });
-document.addEventListener('pointercancel',()=>{if(solDrag?.ghost){solDrag.ghost.remove();updateSol()}solDrag=null});
-function clickSol(dest){if(!sol.selected){let pile=getPile(dest);if(pile?.length&&pile.at(-1).up)selectSol(dest,pile.length-1);return}let {loc,index}=sol.selected;if(loc===dest){sol.selected=null;saveSol();updateSol();return}let src=getPile(loc),dst=getPile(dest),moving=src.slice(index);if(!moving.length)return;let valid=false;if(dest[0]==='t'){valid=(!dst.length&&(moving[0].rank===13||solLevel().anyEmpty))||(dst.length&&dst.at(-1).up&&dst.at(-1).rank===moving[0].rank+1&&color(dst.at(-1))!==color(moving[0]))}else if(dest[0]==='f'&&moving.length===1){valid=(!dst.length&&moving[0].rank===1)||(dst.length&&dst.at(-1).suit===moving[0].suit&&dst.at(-1).rank+1===moving[0].rank)}if(valid){rememberSol();dst.push(...src.splice(index));if(loc[0]==='t'&&src.length)src.at(-1).up=true;sol.moves++;sol.message=sol.found.every(f=>f.length===13)?'you won! a lovely little victory.':'a lovely move.'}else sol.message='that move does not fit just yet.';sol.selected=null;saveSol();updateSol()}
+// the pile a dropped card belongs to: the one the card itself covers most, among those it may go on; otherwise whatever is under the finger
+function solDropSpot(drag,held,under){
+ if(!held)return under;
+ const moving=getPile(drag.loc).slice(drag.index);let best=null,most=held.width*held.height*.25;
+ for(const p of document.querySelectorAll('[data-drop]')){
+   const id=p.dataset.drop;if(id!==drag.loc&&!solFits(moving,id))continue;
+   const r=p.getBoundingClientRect(),last=p.querySelector('.card:last-child')?.getBoundingClientRect(),bottom=Math.max(r.bottom,last?.bottom??0);
+   const area=Math.max(0,Math.min(held.right,r.right)-Math.max(held.left,r.left))*Math.max(0,Math.min(held.bottom,bottom)-Math.max(held.top,r.top));
+   if(area>most){most=area;best=id}
+ }
+ return best??under;
+}
+document.addEventListener('pointercancel',e=>{if(!e.isPrimary)return;if(solDrag?.ghost){solDrag.layer.remove();updateSol()}solDrag=null});
+function solFits(moving,dest){const dst=getPile(dest);if(dest[0]==='t')return (!dst.length&&(moving[0].rank===13||solLevel().anyEmpty))||(dst.length>0&&dst.at(-1).up&&dst.at(-1).rank===moving[0].rank+1&&color(dst.at(-1))!==color(moving[0]));if(dest[0]==='f'&&moving.length===1)return (!dst.length&&moving[0].rank===1)||(dst.length>0&&dst.at(-1).suit===moving[0].suit&&dst.at(-1).rank+1===moving[0].rank);return false}
+function clickSol(dest){if(!sol.selected){let pile=getPile(dest);if(pile?.length&&pile.at(-1).up)selectSol(dest,pile.length-1);return}let {loc,index}=sol.selected;if(loc===dest){sol.selected=null;saveSol();updateSol();return}let src=getPile(loc),dst=getPile(dest),moving=src.slice(index);if(!moving.length)return;if(solFits(moving,dest)){rememberSol();dst.push(...src.splice(index));if(loc[0]==='t'&&src.length)src.at(-1).up=true;sol.moves++;sol.message=sol.found.every(f=>f.length===13)?'you won! a lovely little victory.':'a lovely move.'}else sol.message='that move does not fit just yet.';sol.selected=null;saveSol();updateSol()}
 
 window.addEventListener('hashchange',()=>render());render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});

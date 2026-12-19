@@ -17,6 +17,7 @@
       depenetration: 220,                     // the most two touching fruit may fly apart beyond a real bounce
       staticFriction: .3, friction: .2,      // low enough that fruit slide down into gaps instead of perching
       rolling: 9,                             // rolling resistance: resting fruit stop turning instead of spinning in place
+      still: 3,                               // slower than this (units a second) counts as resting, and resting fruit don't turn
       maxSpeed: 2600, bodies: [], onContacts: null
     };
   }
@@ -151,7 +152,13 @@
       clampInside(world, b);
       b.vx = (b.x - b.px) / h * damp; b.vy = (b.y - b.py) / h * damp; b.w = (b.a - b.pa) / h * angDamp;
       // a fruit pressed against something loses its spin quickly; one in the air keeps it
-      if (b.touch) b.w *= Math.max(0, 1 - world.rolling * h);
+      // and it can only turn as far as it actually rolls: holding a resting pile up nudges each fruit
+      // a hair every substep, and friction would otherwise turn those nudges into an endless slow spin
+      if (b.touch) {
+        b.w *= Math.max(0, 1 - world.rolling * h);
+        const moved = Math.hypot(b.x - b.px, b.y - b.py), most = moved < world.still * h ? 0 : moved / b.r, turned = b.a - b.pa;
+        if (Math.abs(turned) > most) { b.a = b.pa + Math.sign(turned) * most; b.w = Math.max(-most / h, Math.min(most / h, b.w)); }
+      }
       if (b.w > 8) b.w = 8; else if (b.w < -8) b.w = -8;
       const sp = Math.hypot(b.vx, b.vy);
       if (sp > max) { b.vx *= max / sp; b.vy *= max / sp; }

@@ -17,11 +17,15 @@
       const el = e.target.closest('[data-piece]');
       if (!el || e.button > 0) return;
       e.preventDefault();
+      if (press?.dragging) {
+        if (!e.isPrimary) return;   // a second finger doesn't disturb the domino being dragged
+        press.layer.remove(); press.el.classList.remove('dm-lifted'); api.preview(null);
+      }
       const r = el.getBoundingClientRect();
       const view = api.view(+el.dataset.piece);
       // which half was grabbed decides where the domino lands
       const half = view.dir === 'h' ? (e.clientX - r.left < r.width / 2 ? 0 : 1) : (e.clientY - r.top < r.height / 2 ? 0 : 1);
-      press = { piece: +el.dataset.piece, id: e.pointerId, x: e.clientX, y: e.clientY, half, dragging: false, el, from: el.dataset.where };
+      press = { piece: +el.dataset.piece, id: e.pointerId, x: e.clientX, y: e.clientY, px: e.pageX, py: e.pageY, half, dragging: false, el, from: el.dataset.where };
       capture(el, e.pointerId);
     });
 
@@ -40,11 +44,12 @@
       if (!press || e.pointerId !== press.id) return;
       const p = press; press = null;
       if (!p.dragging) { if (e.type === 'pointerup') api.tapPiece(p.piece); return; }
-      p.ghost.remove();
+      const held = heldPoint(p, api);
+      p.layer.remove();
       p.el.classList.remove('dm-lifted');
       api.preview(null);
       if (e.type !== 'pointerup') return;
-      const target = api.targetAt(p.piece, p.half, e.clientX, e.clientY);
+      const target = api.targetAt(p.piece, p.half, held.x, held.y);
       if (target && target.ok) api.placeAt(p.piece, target);
       else if (!target && p.from === 'board') api.toTray(p.piece);     // dropped off the board
       else api.refresh();
@@ -62,6 +67,13 @@
     });
   }
 
+  // the centre of one half, measured from the domino's corner
+  const halfOffset = (view, half, S) => view.dir === 'h' ? { x: (half + .5) * S, y: S / 2 } : { x: S / 2, y: (half + .5) * S };
+  // where the held half really is on screen: the domino you see decides where it lands, not the fingertip
+  function heldPoint(press, api) {
+    const r = press.ghost.getBoundingClientRect(), o = halfOffset(api.view(press.piece), press.half, api.cellSize());
+    return { x: r.left + o.x, y: r.top + o.y };
+  }
   function startGhost(press, api) {
     const view = api.view(press.piece), S = api.cellSize();
     const g = document.createElement('div');
@@ -69,17 +81,18 @@
     g.style.width = (view.dir === 'h' ? 2 * S : S) + 'px';
     g.style.height = (view.dir === 'h' ? S : 2 * S) + 'px';
     g.innerHTML = root.DMRender.dominoSVG(view.first, view.second, view.dir);
-    document.body.append(g);
-    press.ghost = g;
+    // the held half starts centred on the half that was grabbed, then moves as far as the finger does
+    const layer = root.qtDragLayer(), at = layer.getBoundingClientRect(), r = press.el.getBoundingClientRect();
+    const h = view.dir === 'h', along = (press.half + .5) / 2, o = halfOffset(view, press.half, S);
+    g.style.left = (r.left - at.left + r.width * (h ? along : .5) - o.x) + 'px';
+    g.style.top = (r.top - at.top + r.height * (h ? .5 : along) - o.y) + 'px';
+    layer.append(g);
+    press.ghost = g; press.layer = layer;
     press.el.classList.add('dm-lifted');
   }
   function moveGhost(press, e, api) {
-    const view = api.view(press.piece), S = api.cellSize();
-    // the grabbed half sits under the finger
-    const offX = view.dir === 'h' ? (press.half + .5) * S : S / 2;
-    const offY = view.dir === 'h' ? S / 2 : (press.half + .5) * S;
-    press.ghost.style.transform = `translate(${e.clientX - offX}px, ${e.clientY - offY}px)`;
-    const t = api.targetAt(press.piece, press.half, e.clientX, e.clientY);
+    press.ghost.style.transform = `translate(${e.pageX - press.px}px, ${e.pageY - press.py}px)`;
+    const held = heldPoint(press, api), t = api.targetAt(press.piece, press.half, held.x, held.y);
     api.preview(t && t.c1 !== t.c2 ? { cells: [t.c1, t.c2], ok: t.ok } : null);
   }
 
