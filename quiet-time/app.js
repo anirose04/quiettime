@@ -18,6 +18,7 @@ function render(page=(location.hash.slice(1).split('?')[0]||'home')){
  else if(page==='catnap')drawCatNap();
  else if(page==='2048')drawTwenty48();
  else if(page==='tumble')drawTumble();
+ else if(page==='account')drawAccount();
  else if(sites[page])external(page);
  else home();
  scrollTo({top:0,behavior:'instant'});
@@ -26,8 +27,10 @@ function render(page=(location.hash.slice(1).split('?')[0]||'home')){
 function qtSafeTop(){return parseFloat(getComputedStyle(document.body).paddingTop)||0}
 // the same masthead heads the contents page and every activity page
 function masthead(tag='p'){return `<header class="masthead"><${tag} class="mast-title"><a href="#home" class="mast-link">ani’s quiet time</a></${tag}></header>`}
+// one account for the whole site: "sign in", or your name, on every page (nothing until accounts are set up)
+function accountLink(before=''){return QtAccount.ready?`${before}<a class="account-link" href="#account">${QtAccount.name()||'sign in'}</a>`:''}
 // the contents page's masthead: the title is just the nameplate (no link), with today's date above it, newspaper style
-function homeMasthead(){const today=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toLowerCase();return `<p class="mast-date"><time datetime="${new Date().toISOString().slice(0,10)}">${today}</time></p><header class="masthead"><h1 class="mast-title">ani’s quiet time</h1></header>`}
+function homeMasthead(){const today=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toLowerCase();return `<p class="mast-date"><time datetime="${new Date().toISOString().slice(0,10)}">${today}</time>${accountLink(' · ')}</p><header class="masthead"><h1 class="mast-title">ani’s quiet time</h1></header>`}
 function home(){
  document.body.classList.add('home-page');
  // a contents page: section headings, then each activity with a dotted leader to its number
@@ -40,12 +43,12 @@ function home(){
 // activity itself on its dark-green surface (pages that bring their own paper pass no title)
 function layout(title,subtitle,content){
  const page=location.hash.slice(1).split('?')[0];
- app.innerHTML=`<article class="page${title?'':' page-plain'}">${masthead()}<nav class="page-nav"><button class="back" id="back" type="button">← contents</button><span class="page-section">${sectionOf[page]||''}</span></nav>${title?`<h1 class="page-title">${title.toLowerCase()}</h1>`:''}<section class="view">${content}</section></article>`;
+ app.innerHTML=`<article class="page${title?'':' page-plain'}">${masthead()}<nav class="page-nav"><button class="back" id="back" type="button">← contents</button><span><span class="page-section">${sectionOf[page]||''}</span>${page==='account'?'':accountLink(sectionOf[page]?' · ':'')}</span></nav>${title?`<h1 class="page-title">${title.toLowerCase()}</h1>`:''}<section class="view">${content}</section></article>`;
  $('#back').onclick=()=>go('home');
 }
 // the app's own "start over?" dialog. The browser's confirm() popup is blocked in some places (an
 // installed home-screen app, embedded browsers), where it silently answers "no"
-function qtConfirm(title,text,yes,onYes,onNo){document.querySelector('.qt-modal')?.remove();const mask=document.createElement('div');mask.className='qt-modal';mask.innerHTML=`<div class="qt-dialog" role="dialog" aria-modal="true" aria-label="${title}"><h2>${title}</h2>${text?`<p>${text}</p>`:''}<div class="controls"><button class="pill" type="button" data-no>keep playing</button><button class="primary" type="button" data-yes>${yes}</button></div></div>`;document.body.append(mask);const close=ok=>{mask.remove();if(ok)onYes();else if(onNo)onNo()};mask.querySelector('[data-no]').onclick=()=>close(false);mask.querySelector('[data-yes]').onclick=()=>close(true);mask.addEventListener('click',e=>{if(e.target===mask)close(false)});mask.querySelector('[data-no]').focus()}
+function qtConfirm(title,text,yes,onYes,onNo,no='keep playing'){document.querySelector('.qt-modal')?.remove();const mask=document.createElement('div');mask.className='qt-modal';mask.innerHTML=`<div class="qt-dialog" role="dialog" aria-modal="true" aria-label="${title}"><h2>${title}</h2>${text?`<p>${text}</p>`:''}<div class="controls"><button class="pill" type="button" data-no>${no}</button><button class="primary" type="button" data-yes>${yes}</button></div></div>`;document.body.append(mask);const close=ok=>{mask.remove();if(ok)onYes();else if(onNo)onNo()};mask.querySelector('[data-no]').onclick=()=>close(false);mask.querySelector('[data-yes]').onclick=()=>close(true);mask.addEventListener('click',e=>{if(e.target===mask)close(false)});mask.querySelector('[data-no]').focus()}
 function external(page){
  layout(names[page],'',`<div class="external-single"><a class="primary external-link" href="${sites[page]}" target="_blank" rel="noopener noreferrer">open ${names[page]}</a></div>`);
 }
