@@ -247,9 +247,10 @@
   }
 
   // ---------------------------------------------------------------- hints
-  function askHint() {
+  function askHint(sure) {
     const g = game(); if (!g || g.solved) return;
-    if (shared && !g.hinted) { root.qtConfirm('use a hint?', 'it will be noted next to your time.', 'show a hint', () => { if (game() !== g) return; g.hinted = true; save(); askHint(); }, null, 'not yet'); return; }
+    if (shared && !S.hintsOf(g) && !sure) { root.qtConfirm('use a hint?', 'each one is counted next to your time.', 'show a hint', () => { if (game() === g) askHint(true); }, null, 'not yet'); return; }
+    if (shared) S.hint(shared, snap());
     const look = looksFor(g.puzzle);
     const h = H.hint(g.puzzle, { cats: g.cats, marks: g.marks }, { auto: cn.settings.auto, names: Array.from({ length: g.puzzle.n }, (_, k) => look.name(k)) });
     ui.hint = h; paint();
@@ -541,7 +542,7 @@
     if ($id('cnNew')) $id('cnNew').onclick = () => { if (unfinished()) root.qtConfirm('start a new puzzle?', 'this one will be set aside and its marks cleared.', 'new puzzle', () => newPuzzle(cn.level)); else newPuzzle(cn.level); };
     $id('cnUndo').onclick = undo;
     $id('cnReset').onclick = reset;
-    $id('cnHintBtn').onclick = askHint;
+    $id('cnHintBtn').onclick = () => askHint();
     for (const m of ['x', 'cat']) $id('cnMode-' + m).onclick = () => { cn.settings.mode = m; ui.tap = null; save(); updateTools(); };
     for (const [k] of SETTING_LABELS) $id('cnSet-' + k).onchange = e => changeSetting(k, e.target.checked);
     document.removeEventListener('keydown', pageKeys); document.addEventListener('keydown', pageKeys);

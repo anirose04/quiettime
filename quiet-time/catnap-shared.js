@@ -32,6 +32,7 @@
     if (v.puzzle && (g.puzzle.regions !== v.puzzle.regions)) return null;
     return g;
   }
+  const hintsOf = g => g.hints ?? (g.hinted ? 1 : 0);  // games from before hints were counted only know that one was used
   const secondsOf = g => Math.max(1, Math.floor((Date.now() - g.startedAt) / 1000));
 
   let dailyFile = null;
@@ -62,7 +63,7 @@
     for (const [slot, g] of Object.entries(readAll().games)) {
       const key = slot.slice(who.length + 1);
       if (!slot.startsWith(who + '|') || key === except || !g.solved || g.posted) continue;
-      try { await A.call('qt_finish', { puzzle_key: key, secs: g.elapsed, used_hint: !!g.hinted }); } catch { continue; }
+      try { await A.call('qt_finish', { puzzle_key: key, secs: g.elapsed, hint_count: hintsOf(g) }); } catch { continue; }
       const all = readAll(); if (all.games[slot]) { all.games[slot].posted = true; writeAll(all); }
     }
   }
@@ -99,8 +100,9 @@
       try {
         const r = await A.call('qt_start', { puzzle_key: v.key });
         g.startedAt = Date.now() - r.age * 1000;
+        g.hints = r.hints || 0;
         // already finished on another device: show the sleeping board and the time it took there
-        if (r.seconds != null) Object.assign(g, { solved: true, posted: true, elapsed: r.seconds, hinted: r.hinted, cats: v.puzzle.solution.map((c, i) => i * v.puzzle.n + c) });
+        if (r.seconds != null) Object.assign(g, { solved: true, posted: true, elapsed: r.seconds, cats: v.puzzle.solution.map((c, i) => i * v.puzzle.n + c) });
       } catch (e) { g = null; v.message = e.message; if (e.code === 'signed_out') v.who = null; }
       v.busy = false;
     } else g.startedAt = Date.now();
@@ -109,12 +111,19 @@
     page.render(); if (g?.solved) watch(v);
   }
   function tick(v) { v.game.elapsed = secondsOf(v.game); }
+  // asking again about the same board shows the same hint, so it isn't counted twice
+  function hint(v, board) {
+    const g = v.game;
+    if (g.hintBoard === board) return;
+    g.hintBoard = board; g.hints = hintsOf(g) + 1; save(v);
+    if (v.who) A.call('qt_hint', { puzzle_key: v.key, hint_count: g.hints }).catch(() => { /* goes with the next one, or with the time */ });
+  }
   async function solved(v) { if (v.who) { await post(v); watch(v); } }
   async function post(v) {
     const g = v.game;
     if (!g?.solved || g.posted || v.posting) return;
     v.posting = true;
-    const tell = () => A.call('qt_finish', { puzzle_key: v.key, secs: g.elapsed, used_hint: !!g.hinted });
+    const tell = () => A.call('qt_finish', { puzzle_key: v.key, secs: g.elapsed, hint_count: hintsOf(g) });
     try {
       try { v.times = await tell(); }
       catch (e) {
@@ -125,7 +134,7 @@
       }
       g.posted = true; v.message = ''; save(v);
       const mine = v.times.players.find(p => p.you);
-      if (mine) g.elapsed = mine.seconds;
+      if (mine) { g.elapsed = mine.seconds; g.hints = mine.hints; save(v); }
     } catch (e) { v.message = e.code === 'signed_out' ? 'you’re signed out. sign in again to send your time.' : 'your time is saved here and will be sent when the connection is back.'; }
     v.posting = false;
     if (showing(v)) page.paint();
@@ -158,14 +167,14 @@
   const signInBtn = '<button class="pill" type="button" data-cs="signin">sign in</button>';
   function timesHTML(v) {
     const g = v.game, row = (who, text, you) => `<li${you ? ' class="you"' : ''}><span>${who}</span><span class="cn-leader" aria-hidden="true"></span><span>${text}</span></li>`;
-    const took = (s, hinted) => clock(s) + (hinted ? ' with a hint' : '');
-    if (!v.who) return g?.solved ? `<ul class="cn-times">${row('you', took(g.elapsed, g.hinted), true)}</ul>${A.ready ? '<p class="cn-small">sign in before tomorrow’s to compare times with friends.</p>' : ''}` : '';
+    const took = (s, hints) => clock(s) + (hints ? `, ${hints} ${hints === 1 ? 'hint' : 'hints'}` : '');
+    if (!v.who) return g?.solved ? `<ul class="cn-times">${row('you', took(g.elapsed, hintsOf(g)), true)}</ul>${A.ready ? '<p class="cn-small">sign in before tomorrow’s to compare times with friends.</p>' : ''}` : '';
     let players = v.times?.players || [];
     // finished here but not sent yet: the server's list doesn't know
-    if (g?.solved && !v.times?.done) players = [...players.filter(p => !p.you), { name: v.who, you: true, state: 'done', seconds: g.elapsed, hinted: g.hinted }];
+    if (g?.solved && !v.times?.done) players = [...players.filter(p => !p.you), { name: v.who, you: true, state: 'done', seconds: g.elapsed, hints: hintsOf(g) }];
     const others = players.filter(p => !p.you), done = !!v.times?.done || !!g?.solved;
     const shown = done ? players : others;
-    const text = p => p.seconds != null ? took(p.seconds, p.hinted) : p.state === 'done' ? 'finished' : p.state === 'playing' ? 'playing…' : 'here, not started';
+    const text = p => p.seconds != null ? took(p.seconds, p.hints) : p.state === 'done' ? 'finished' : p.state === 'playing' ? 'playing…' : 'here, not started';
     const list = shown.length ? `<ul class="cn-times">${shown.map(p => row(A.esc(p.name) + (p.you ? ' (you)' : ''), text(p), p.you)).join('')}</ul>` : '';
     if (!others.length) return list + (v.kind === 'round' ? '<p class="cn-small">nobody else has opened the link yet.</p>' : '<p class="cn-small">friends show up here once they start. <a href="#account">add friends</a></p>');
     return list + (done ? '' : '<p class="cn-small">times show once you’ve finished.</p>');
@@ -233,5 +242,5 @@
     } finally { making = false; }
   }
 
-  root.CatNapShared = { open, close, setLevel, save, tick, solved, drawCard, drawDone, newRound, clock, today, dayIndex };
+  root.CatNapShared = { open, close, setLevel, save, tick, hint, hintsOf, solved, drawCard, drawDone, newRound, clock, today, dayIndex };
 })(window);
