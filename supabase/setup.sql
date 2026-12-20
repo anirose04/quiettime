@@ -39,6 +39,15 @@ create table if not exists public.qt_plays (
 );
 alter table public.qt_plays add column if not exists hints integer not null default 0;
 update public.qt_plays set hints = 1 where hinted and hints = 0;
+-- games that end in a score rather than a time, and games that can be lost or given up
+alter table public.qt_plays add column if not exists score integer;
+alter table public.qt_plays add column if not exists lost boolean not null default false;
+
+-- the games that can be shared
+create or replace function public.qt_is_game(g text) returns boolean
+language sql immutable set search_path = '' as $$
+  select coalesce(g in ('catnap', 'sudoku', 'minesweeper', 'solitaire', 'fruitmerge', 'dominoes', '2048', 'patchwork'), false);
+$$;
 
 alter table public.qt_players enable row level security;
 alter table public.qt_friends enable row level security;
@@ -106,7 +115,7 @@ create or replace function public.qt_round_new(game text, puzzle jsonb) returns 
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := public.qt_whoami(); c text;
 begin
-  if game is distinct from 'catnap' or puzzle is null or jsonb_typeof(puzzle) <> 'object' or length(puzzle::text) > 4000 then raise exception 'bad_puzzle'; end if;
+  if not public.qt_is_game(game) or puzzle is null or jsonb_typeof(puzzle) <> 'object' or length(puzzle::text) > 4000 then raise exception 'bad_puzzle'; end if;
   if (select count(*) from public.qt_rounds r where r.made_by = me and r.created_at > now() - interval '1 day') >= 100 then raise exception 'too_many'; end if;
   c := substr(replace(gen_random_uuid()::text, '-', ''), 1, 10);
   insert into public.qt_rounds (code, game, puzzle, made_by) values (c, game, puzzle, me);
@@ -121,7 +130,7 @@ begin
   select * into r from public.qt_rounds x where x.code = qt_round_open.code;
   if not found then raise exception 'no_such_round'; end if;
   insert into public.qt_plays (key, player) values ('round:' || r.code, me) on conflict do nothing;
-  return jsonb_build_object('puzzle', r.puzzle, 'by', (select name from public.qt_players where id = r.made_by));
+  return jsonb_build_object('game', r.game, 'puzzle', r.puzzle, 'by', (select name from public.qt_players where id = r.made_by));
 end $$;
 
 -- starts the clock, once. Starting again (a reload, another device) carries on from the first start.
@@ -131,7 +140,7 @@ declare me uuid := public.qt_whoami(); p public.qt_plays; today date := (now() a
 begin
   if puzzle_key ~ '^round:' then
     if not exists (select 1 from public.qt_plays where key = puzzle_key and player = me) then raise exception 'no_such_round'; end if;
-  elsif puzzle_key ~ '^catnap:\d{4}-\d{2}-\d{2}:(hard|harder|much-harder|hardest)$' then
+  elsif puzzle_key ~ '^[a-z0-9]+:\d{4}-\d{2}-\d{2}:[a-z-]{1,20}$' and public.qt_is_game(split_part(puzzle_key, ':', 1)) then
     d := split_part(puzzle_key, ':', 2);
     -- yesterday's is still allowed, for a page left open over midnight
     if d not in (today::text, (today - 1)::text) then raise exception 'wrong_day'; end if;
@@ -157,9 +166,11 @@ begin
         'name', n.name, 'you', p.player = me,
         'state', case when p.seconds is not null then 'done' when p.started_at is not null then 'playing' else 'here' end,
         'seconds', case when done then p.seconds end,
+        'score', case when done then p.score end,
+        'lost', case when done then p.lost end,
         'hints', case when done then p.hints end,
         'hinted', case when done then p.hints > 0 end)
-      order by case when done then p.seconds end nulls last, n.name), '[]')
+      order by case when done then p.seconds is null end, case when done then p.lost end, case when done then p.score end desc nulls last, case when done then p.seconds end, n.name), '[]')
     from public.qt_plays p join public.qt_players n on n.id = p.player
     where p.key = puzzle_key and (is_round or p.player = me or exists (
       select 1 from public.qt_friends f where f.accepted and ((f.asker = me and f.asked = p.player) or (f.asked = me and f.asker = p.player))))));
@@ -176,7 +187,9 @@ begin
 end $$;
 
 drop function if exists public.qt_finish(text, integer, boolean);
-create or replace function public.qt_finish(puzzle_key text, secs integer, used_hint boolean default false, hint_count integer default 0) returns jsonb
+drop function if exists public.qt_finish(text, integer, boolean, integer);
+create or replace function public.qt_finish(puzzle_key text, secs integer, used_hint boolean default false, hint_count integer default 0,
+  final_score integer default null, gave_out boolean default false) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := public.qt_whoami(); p public.qt_plays;
 begin
@@ -186,7 +199,7 @@ begin
     -- the page's own clock is used, so a slow connection costs nothing, but it can't claim to have
     -- played for longer than the puzzle has been open
     if secs is null or secs < 1 or secs > extract(epoch from now() - p.started_at) + 10 then raise exception 'bad_time'; end if;
-    update public.qt_plays set seconds = secs, finished_at = now(),
+    update public.qt_plays set seconds = secs, finished_at = now(), score = case when final_score >= 0 then final_score end, lost = coalesce(gave_out, false),
       hints = greatest(hints, least(coalesce(hint_count, 0), 999), case when used_hint then 1 else 0 end)
       where key = puzzle_key and player = me;
   end if;
@@ -194,12 +207,12 @@ begin
 end $$;
 
 -- signed-in players only
-revoke execute on function public.qt_whoami() from public, anon, authenticated;
+revoke execute on function public.qt_whoami(), public.qt_is_game(text) from public, anon, authenticated;
 revoke execute on function public.qt_me(), public.qt_friend_add(text), public.qt_friend_remove(text),
   public.qt_round_new(text, jsonb), public.qt_round_open(text), public.qt_start(text), public.qt_times(text),
-  public.qt_hint(text, integer), public.qt_finish(text, integer, boolean, integer) from public, anon;
+  public.qt_hint(text, integer), public.qt_finish(text, integer, boolean, integer, integer, boolean) from public, anon;
 grant execute on function public.qt_me(), public.qt_friend_add(text), public.qt_friend_remove(text),
   public.qt_round_new(text, jsonb), public.qt_round_open(text), public.qt_start(text), public.qt_times(text),
-  public.qt_hint(text, integer), public.qt_finish(text, integer, boolean, integer) to authenticated;
+  public.qt_hint(text, integer), public.qt_finish(text, integer, boolean, integer, integer, boolean) to authenticated;
 
 notify pgrst, 'reload schema';

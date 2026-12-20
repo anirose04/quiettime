@@ -1,18 +1,20 @@
 /* quiet time — dominoes: the page.
    Holds the game for each difficulty, applies moves (with undo), checks the board against the
-   rules, and asks the worker for new puzzles. No timers or scores. */
+   rules, and asks the worker for new puzzles. No timers or scores, except on puzzles shared with
+   friends, whose games and clocks together.js keeps. */
 (function (root) {
   const P = root.DMPuzzles, V = root.DMValidate, R = root.DMRender;
   let dm = null;          // { level, byLevel, ready }
   let ui = { sel: null, cursor: null, preview: null, marks: {}, note: '', loading: false, S: 56 };
 
-  const game = () => dm.byLevel[dm.level];
-  const save = () => root.DMSave.save(dm.level, dm.byLevel, dm.ready);
+  // the shared game's own state while one is being played, otherwise this difficulty's
+  const shared = () => T.playing(T.view()) ? T.view() : null;
+  const game = () => shared() ? shared().game.play : dm.byLevel[dm.level];
+  const save = () => shared() ? T.save() : root.DMSave.save(dm.level, dm.byLevel, dm.ready);
 
   // ---- making puzzles (off the main thread when possible) ----
   let worker = null, jobs = new Map(), jobSeq = 0;
-  function makePuzzle(level) {
-    const seed = root.DMGenerator.newSeed();
+  function makePuzzle(level, seed = root.DMGenerator.newSeed()) {
     if (worker === null) {
       try {
         worker = new Worker('dominoes-worker.js');
@@ -32,7 +34,7 @@
   function prefetch(level) {
     if (dm.ready[level] || prefetching[level]) return;
     prefetching[level] = true;
-    makePuzzle(level).then(p => { prefetching[level] = false; if (p && dm) { dm.ready[level] = p; save(); } });
+    makePuzzle(level).then(p => { prefetching[level] = false; if (p && dm) { dm.ready[level] = p; if (!T.view()) save(); } });
   }
   function fresh(puzzle) {
     return { puzzle, placements: [], tray: {}, history: [], future: [], solved: false };
@@ -49,7 +51,8 @@
       if (!p) { ui.note = 'that puzzle would not come together. try new puzzle again.'; render(); return; }
       dm.byLevel[level] = fresh(p);
     }
-    save();
+    root.DMSave.save(dm.level, dm.byLevel, dm.ready);
+    if (T.view()) return;  // a shared puzzle was opened meanwhile
     if (dm.level === level) render();
     prefetch(level);
   }
@@ -110,6 +113,7 @@
     ui.note = g.solved ? '' : note;
     if (g.solved && !was) { ui.sel = null; ui.cursor = null; }
     save(); render();
+    if (g.solved && shared()) T.finish();
   }
   function put(piece, c1, c2, v1, v2) {
     const g = game();
@@ -184,7 +188,7 @@
 
   function undo() {
     const g = game();
-    if (!g.history.length) return;
+    if (!g.history.length || (g.solved && shared())) return;
     restoreSnap(g.history.pop());
     ui.sel = null; ui.cursor = null;
     changed('undone.');
@@ -378,8 +382,8 @@
         <div class="dm-tray-col">
           <div class="dm-tray" id="dmTray" aria-label="tray">${trayPieces || (g.solved ? '' : '<p class="dm-empty">all dominoes are on the board.</p>')}</div>
           <p class="dm-note" id="dmNote" aria-live="polite">${ui.note}</p>
-          ${g.solved ? `<div class="dm-done" role="status"><p class="dm-done-title">solved</p><p>every region is content.</p><button class="primary" id="dmNextPuzzle" type="button">new puzzle</button></div>` : ''}
-          <p class="dm-id">puzzle ${p.id}${p.unique ? '' : ' · more than one answer'}</p>
+          ${g.solved && !shared() ? `<div class="dm-done" role="status"><p class="dm-done-title">solved</p><p>every region is content.</p><button class="primary" id="dmNextPuzzle" type="button">new puzzle</button></div>` : ''}
+          ${shared() ? '' : `<p class="dm-id">puzzle ${p.id}${p.unique ? '' : ' · more than one answer'}</p>`}
         </div>
       </div>`;
     const next = document.getElementById('dmNextPuzzle');
@@ -397,22 +401,43 @@
     set('dmCheck', !busy && !g.solved);
   }
 
+  // ---- with friends ----
+  const SLOW = 'extra tricky';
+  const T = root.QtTogether.create({
+    id: 'dominoes', levels: Object.fromEntries(P.LEVEL_ORDER.map(l => [l, l])), draw: () => drawDominoes(),
+    // most extra tricky puzzles are slow to make, so those come from a list of quick ones
+    dailySeed: (level, i) => level === SLOW ? String(root.DMSeeds[((i % 366) + 366) % 366]) : '',
+    newSeed: level => level === SLOW ? String(root.DMSeeds[366 + Math.floor(Math.random() * (root.DMSeeds.length - 366))]) : '',
+    seedOk: (level, seed) => level !== SLOW || root.DMSeeds.includes(+seed),
+    build: (level, seed) => makePuzzle(level, level === SLOW ? +seed : root.QtTogether.hash('dominoes ' + level + ' ' + seed) % 1e9 + 1),
+    begin: puzzle => fresh(puzzle),
+    about: p => `${p.level}, ${p.data.pieces.length} dominoes. everyone gets this same board.`,
+    rules: 'your clock runs from start until every region is content.',
+    doneTitle: () => 'solved. every region is content.'
+  });
+
   function drawDominoes() {
     if (!dm) dm = root.DMSave.load();
+    const v = T.route();
+    if (v && !T.playing(v)) { T.waiting('dominoes'); return; }
+    ui.loading = false; ui.note = '';
     ui.sel = null; ui.cursor = null; ui.preview = null; ui.marks = {};
     layout('dominoes', '', `
       <div class="dm" id="dm">
         <div class="dm-bar">
-          <select class="pill" id="dmLevel" aria-label="difficulty">${P.LEVEL_ORDER.map(l => `<option value="${l}">${l}</option>`).join('')}</select>
+          ${v ? T.pickLevel(v) + T.timer(v) : `<select class="pill" id="dmLevel" aria-label="difficulty">${P.LEVEL_ORDER.map(l => `<option value="${l}">${l}</option>`).join('')}</select>`}
           <button class="pill" id="dmUndo" type="button">undo</button>
           <button class="pill" id="dmReset" type="button">reset</button>
           <button class="pill" id="dmCheck" type="button">check</button>
-          <button class="pill" id="dmNew" type="button">new puzzle</button>
+          ${v ? '' : '<button class="pill" id="dmNew" type="button">new puzzle</button>'}
+          ${T.ways(v)}
         </div>
         <div id="dmHost"></div>
+        ${T.doneBox(v)}
       </div>`);
-    document.getElementById('dmLevel').onchange = e => setLevel(e.target.value);
-    document.getElementById('dmNew').onclick = () => {
+    T.wire(() => dm.level);
+    if (!v) document.getElementById('dmLevel').onchange = e => setLevel(e.target.value);
+    if (!v) document.getElementById('dmNew').onclick = () => {
       if (unfinished()) confirmBox('start a new puzzle?', 'this one will be set aside and its dominoes cleared.', 'new puzzle', () => newPuzzle(dm.level));
       else newPuzzle(dm.level);
     };
@@ -429,7 +454,7 @@
     };
     root.DMControls.attach(document.getElementById('dm'), api);
     root.DMControls.setKeyboardTarget(api);
-    if (game()) { render(); prefetch(dm.level); } else newPuzzle(dm.level);
+    if (v) render(); else if (game()) { render(); prefetch(dm.level); } else newPuzzle(dm.level);
   }
 
   // while dragging, only the board's SVG (for the landing preview) is redrawn
@@ -453,7 +478,7 @@
   }
 
   let resizeTimer = 0;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (document.getElementById('dmHost') && !document.querySelector('.dm-ghost')) render(); }, 120); });
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (document.getElementById('dmHost') && game() && !document.querySelector('.dm-ghost')) render(); }, 120); });
 
   root.drawDominoes = drawDominoes;
   root.DMPage = { state: () => dm, ui: () => ui, game, newPuzzle, check, undo, rotate, flip, tapPiece, tapCell, toTray, placeAt, setLevel };

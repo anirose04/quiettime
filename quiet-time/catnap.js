@@ -2,10 +2,10 @@
    Holds a game for each difficulty, turns taps, drags and keys into marks and cats (every change
    can be undone), draws the board, asks the worker for new puzzles and saves everything locally.
    No scores, lives or countdowns; a finished puzzle simply goes to sleep. Puzzles shared with
-   friends use this same board, with their games and clocks kept by catnap-shared.js. */
+   friends use this same board, with their games and clocks kept by together.js. */
 (function (root) {
   'use strict';
-  const E = root.CatNapEngine, H = root.CatNapHints, C = root.CatNapCats, S = root.CatNapShared;
+  const E = root.CatNapEngine, H = root.CatNapHints, C = root.CatNapCats;
   const KEY = 'lg-catnap';
   const HISTORY_KEEP = 300;
   const LEVELS = E.LEVEL_ORDER;
@@ -20,7 +20,7 @@
 
   let cn = null;      // { level, settings, byLevel, ready, bankUsed }
   let ui = { focus: 0, hint: null, loading: false, tap: null, drag: null, look: null, lookFor: null };
-  let shared = null;  // today's puzzle or a round with friends (catnap-shared.js) while one is open
+  let shared = null;  // today's puzzle or a round with friends (together.js) while one is open
   const game = () => shared ? shared.game : cn.byLevel[cn.level];
   const $id = id => document.getElementById(id);
 
@@ -400,8 +400,38 @@
       : '<span>one cat per color</span><span>one per row and column</span><span>cats can’t touch</span>';
   }
 
+  // ---------------------------------------------------------------- with friends
+  // the daily boards come from a file made ahead of time, loaded only when one is opened
+  let dailyFile = null;
+  function loadDaily() {
+    if (root.CatNapDaily) return Promise.resolve();
+    return dailyFile ||= new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'catnap-daily.js'; s.onload = resolve;
+      s.onerror = () => { dailyFile = null; s.remove(); reject(new Error('today’s puzzle couldn’t load. check the connection and try again.')); };
+      document.head.append(s);
+    });
+  }
+  const answer = p => p.solution.map((c, r) => r * p.n + c);
+  const S = root.QtTogether.create({
+    id: 'catnap', name: 'cat nap', levels: Object.fromEntries(LEVELS.map(l => [l, l])),
+    about: p => `${p.level}, ${p.n} by ${p.n}. everyone gets this same board.`,
+    rules: 'your clock runs from start until the last cat is down.',
+    doneTitle: () => cn.settings.pieces === 'stars' ? 'all the stars are out.' : 'everyone’s tucked in.',
+    daily: async (level, i) => { await loadDaily(); return root.CatNapDaily.at(level, i); },
+    make: level => makePuzzle(level),
+    pack: p => ({ level: p.level, n: p.n, regions: p.regions, solution: p.solution }),
+    unpack: (p, code) => puzzleOk(p) ? { v: 1, id: code, level: p.level, n: p.n, regions: p.regions, solution: p.solution } : null,
+    same: (g, p) => g.puzzle?.regions === p.regions && Array.isArray(g.cats) && Array.isArray(g.marks) && Array.isArray(g.history),
+    fresh: p => freshGame(p),
+    finished: (g, p) => { g.cats = answer(p); },
+    showing: () => !!$id('cn') && !!shared,
+    render: () => render(), paint: () => paint(),
+    take: v => { shared = v; ui.hint = null; render(); }
+  });
+
   // ---------------------------------------------------------------- timer (counts up, never down; only shown if asked for)
-  const clock = S.clock;
+  const clock = root.QtTogether.clock;
   let ticker = 0;
   function tickTimer() {
     const t = $id('cnTimer'), g = game();
@@ -488,7 +518,6 @@
 
   // ---------------------------------------------------------------- the page
   const unfinished = () => { const g = game(); return g && !g.solved && (g.cats.length || g.marks.length); };
-  const sharedPage = { render: () => render(), paint: () => paint(), ok: puzzleOk, fresh: freshGame, make: makePuzzle, stars: () => cn.settings.pieces === 'stars', take: v => { shared = v; ui.hint = null; render(); } };
   function drawCatNap() {
     if (!cn) cn = load();
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
@@ -501,7 +530,7 @@
           ${isRound ? '' : `<select class="pill" id="cnLevel" aria-label="difficulty">${LEVELS.map(l => `<option value="${l}">${l}</option>`).join('')}</select>`}
           <span class="cn-timer" id="cnTimer" hidden aria-label="time spent"></span>
           ${together ? '' : '<button class="pill" id="cnNew" type="button">new puzzle</button>'}
-          <span class="cn-ways">${together && !isRound ? '' : '<button class="pill" id="cnDaily" type="button">today’s puzzle</button>'}${root.QtAccount.ready && !isRound ? '<button class="pill" id="cnRound" type="button">play together</button>' : ''}${together ? '<button class="pill" id="cnSolo" type="button">on my own</button>' : ''}</span>
+          <span class="tg-ways">${together && !isRound ? '' : '<button class="pill" id="cnDaily" type="button">today’s puzzle</button>'}${root.QtAccount.ready && !isRound ? '<button class="pill" id="cnRound" type="button">play together</button>' : ''}${together ? '<button class="pill" id="cnSolo" type="button">on my own</button>' : ''}</span>
         </div>
         <p class="cn-rules" id="cnRules"></p>
         <p class="cn-count" id="cnCount" aria-live="polite"></p>
@@ -537,7 +566,7 @@
     const on = (id, fn) => { const b = $id(id); if (b) b.onclick = fn; };
     on('cnDaily', () => { location.hash = '#catnap?daily'; });
     on('cnSolo', () => { location.hash = '#catnap'; });
-    on('cnRound', () => { if (!root.QtAccount.name()) return root.QtAccount.signIn(location.hash); if (!shared) shared = S.open(new URLSearchParams('daily'), sharedPage, LEVELS); S.newRound($id('cnLevel')?.value || shared.level || 'hard'); });
+    on('cnRound', () => { if (!root.QtAccount.name()) return root.QtAccount.signIn(location.hash); if (!shared) shared = S.open(new URLSearchParams('daily')); S.newRound($id('cnLevel')?.value || shared.level || 'hard'); });
     if ($id('cnLevel')) $id('cnLevel').onchange = e => setLevel(e.target.value);
     if ($id('cnNew')) $id('cnNew').onclick = () => { if (unfinished()) root.qtConfirm('start a new puzzle?', 'this one will be set aside and its marks cleared.', 'new puzzle', () => newPuzzle(cn.level)); else newPuzzle(cn.level); };
     $id('cnUndo').onclick = undo;
@@ -547,7 +576,7 @@
     for (const [k] of SETTING_LABELS) $id('cnSet-' + k).onchange = e => changeSetting(k, e.target.checked);
     document.removeEventListener('keydown', pageKeys); document.addEventListener('keydown', pageKeys);
     startTicker();
-    if (together) { shared = S.open(params, sharedPage, LEVELS); render(); }
+    if (together) { shared = S.open(params); render(); }
     else if (game()) { render(); prefetch(cn.level); } else newPuzzle(cn.level);
     // bring the game into view under the masthead, as sudoku does
     requestAnimationFrame(() => requestAnimationFrame(() => { const v = document.querySelector('.page .view'); if (v && innerHeight < 1000) scrollTo({ top: v.getBoundingClientRect().top + scrollY - 8 - qtSafeTop(), behavior: 'instant' }); }));

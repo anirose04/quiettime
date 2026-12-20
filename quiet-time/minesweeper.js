@@ -1,4 +1,4 @@
-/* Quiet Time — minesweeper. Local-only state, no external dependencies. */
+/* Quiet Time — minesweeper. Boards shared with friends are kept by together.js and made by minesweeper-fair.js. */
 const MS_LEVELS = {
   gentle: { rows: 9, cols: 9, mines: 10, title: 'gentle · 9 × 9' },
   thoughtful: { rows: 16, cols: 16, mines: 40, title: 'thoughtful · 16 × 16' },
@@ -9,7 +9,7 @@ let msPressTimer = null;
 let msLongPress = null;
 let msFlagMode = false;   // with flag mode on, a plain click or tap places or removes a flag
 
-function msNewGame(level = 'gentle') {
+function msNewBoard(level) {
   const preset = MS_LEVELS[level] || MS_LEVELS.gentle;
   level = MS_LEVELS[level] ? level : 'gentle';
   ms = {
@@ -20,9 +20,38 @@ function msNewGame(level = 'gentle') {
     })),
     message: ''
   };
-  msSave();
 }
-function msSave() { storage.set('minesweeper', ms); }
+function msNewGame(level = 'gentle') { msNewBoard(level); msSave(); }
+function msSave() {
+  const v = MST.view();
+  if (v) { if (v.game) { v.game.play = msPack(); MST.save(); } } else storage.set('minesweeper', ms);
+}
+
+// today's board and rounds with friends: the same mines and the same opening for everyone, and
+// always solvable without a guess, since there is only one try
+const MST = QtTogether.create({
+  id: 'minesweeper', noun: 'board', levels: Object.fromEntries(Object.entries(MS_LEVELS).map(([id, p]) => [id, p.title])),
+  draw: () => drawMinesweeper(),
+  build: (level, seed) => MSFair.make(MS_LEVELS[level], QtTogether.rng('minesweeper ' + level + ' ' + seed)),
+  begin(data, level) {
+    const was = ms;
+    msNewBoard(level); msLayMines(data.mines); msOpen(data.open);
+    const play = msPack(); ms = was;
+    return play;
+  },
+  about: p => `${MS_LEVELS[p.level].title}, ${MS_LEVELS[p.level].mines} mines. everyone gets the same board, opened in the same place, and it never needs a guess.`,
+  rules: 'your clock runs from start, and one mine ends it.',
+  doneTitle: g => g.lost ? 'a mine!' : 'every safe square found.', lostText: 'hit a mine'
+});
+// a shared board in short: its mines, and one character per square (covered, open, flagged)
+function msPack() {
+  return { level: ms.level, status: ms.status, mines: ms.board.flatMap((c, i) => c.mine ? [i] : []), squares: ms.board.map(c => c.revealed ? 1 : c.flagged ? 2 : 0).join('') };
+}
+function msUnpack(play) {
+  msNewBoard(play.level); msLayMines(play.mines);
+  ms.board.forEach((c, i) => { c.revealed = play.squares[i] === '1'; c.flagged = play.squares[i] === '2'; });
+  ms.status = play.status;
+}
 function msLoad() {
   const saved = storage.get('minesweeper');
   if (saved && MS_LEVELS[saved.level] &&
@@ -54,8 +83,11 @@ function msPlaceMines(firstIndex) {
   for (let i = 0; i < ms.mines; i++) {
     const j = i + Math.floor(Math.random() * (candidates.length - i));
     [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-    ms.board[candidates[i]].mine = true;
   }
+  msLayMines(candidates.slice(0, ms.mines));
+}
+function msLayMines(mines) {
+  for (const i of mines) ms.board[i].mine = true;
   ms.board.forEach((cell, i) => {
     cell.adjacent = msNeighbors(i).filter(j => ms.board[j].mine).length;
   });
@@ -124,30 +156,34 @@ function msToggleFlag(i) {
   msSave(); msUpdate();
 }
 function drawMinesweeper() {
-  msLoad();
+  const v = MST.route();
+  if (v && !MST.playing(v)) return MST.waiting('minesweeper');
+  if (v) msUnpack(v.game.play); else msLoad();
   layout('minesweeper', 'Little clues, one square at a time.', `
     <div class="ms-toolbar">
-      <select class="pill" id="msLevel" aria-label="difficulty">
+      ${v ? MST.pickLevel(v) + MST.timer(v) : `<select class="pill" id="msLevel" aria-label="difficulty">
         ${Object.entries(MS_LEVELS).map(([id, p]) => `<option value="${id}">${p.title}</option>`).join('')}
-      </select>
+      </select>`}
       <button class="pill${msFlagMode ? ' active' : ''}" id="msFlagMode" type="button" aria-pressed="${msFlagMode}">⚑ flag ${msFlagMode ? 'on' : 'off'}</button>
       <span class="ms-flags" id="msMinesLeft" aria-live="polite"></span>
-      <button class="pill" id="msNew" type="button">new puzzle</button>
+      ${v ? '' : '<button class="pill" id="msNew" type="button">new puzzle</button>'}
+      ${MST.ways(v)}
     </div>
     <div class="ms-board-scroll" aria-label="minesweeper game board, scroll horizontally for large puzzles">
       <div id="msBoard" class="ms-board" role="grid" aria-label="minesweeper grid"></div>
     </div>
     <p id="msMessage" class="feedback ms-message" role="status" aria-live="polite"></p>
+    ${MST.doneBox(v)}
   `);
-  $('#msLevel').value = ms.level;
+  MST.wire(() => ms.level);
   // only ask before throwing away a game that has actually begun
   const inProgress = () => ms.started && ms.status === 'playing';
-  $('#msLevel').onchange = e => {
+  if (!v) $('#msLevel').onchange = e => {
     const value = e.target.value, go = () => { msNewGame(value); msUpdate(); };
     if (inProgress()) qtConfirm('start a new puzzle?', 'this board will be cleared.', 'new puzzle', go, () => { e.target.value = ms.level; });
     else go();
   };
-  $('#msNew').onclick = () => {
+  if (!v) $('#msNew').onclick = () => {
     const go = () => { msNewGame(ms.level); msUpdate(); };
     if (inProgress()) qtConfirm('start a new puzzle?', 'this board will be cleared.', 'new puzzle', go);
     else go();
@@ -199,11 +235,13 @@ function drawMinesweeper() {
 function msUpdate() {
   const board = $('#msBoard');
   if (!board || !ms) return;
+  const shared = MST.view();
+  if (shared && ms.status !== 'playing' && !shared.game.solved) MST.finish({ lost: ms.status === 'lost' });
   const flags = ms.board.filter(c => c.flagged).length;
-  $('#msLevel').value = ms.level;
-  $('#msMinesLeft').innerHTML = ms.status === 'won' ? 'solved' : ms.status === 'lost' ? 'a fresh start awaits' :
+  if (!shared) $('#msLevel').value = ms.level;
+  $('#msMinesLeft').innerHTML = ms.status === 'won' ? 'solved' : ms.status === 'lost' ? (shared ? '' : 'a fresh start awaits') :
     `<span>${ms.mines - flags}</span> ${ms.mines - flags === 1 ? 'flag' : 'flags'} left`;
-  $('#msMessage').textContent = ms.message;
+  $('#msMessage').textContent = shared && ms.status !== 'playing' ? '' : ms.message;  // the end has its own words below
   // on a phone the squares grow to fill the width (up to 42px) so they're easy to tap; a board too
   // wide even at 31px keeps 31px squares and scrolls, as before
   let preferred = 35;

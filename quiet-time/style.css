@@ -544,20 +544,20 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
   .t48-menu-list{grid-template-columns:repeat(4,1fr)}
 }
 
-/* cat nap with friends: the card before the start, and everyone's times */
-.cn-ways{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+/* any game with friends: the card before the start, and everyone's times */
+.tg-ways{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .cn-waiting .cn-rules,.cn-waiting .cn-count,.cn-waiting .cn-tools,.cn-waiting .cn-more{display:none}
-.cn-card{width:min(100%,460px);padding:34px 4px 26px;text-align:center;font-family:var(--qt-type);color:var(--qt-on-green)}
-.cn-card h2{margin:0 0 10px;font-family:var(--qt-serif);font-weight:700;font-size:1.5rem;line-height:1.2}
-.cn-card p{margin:0 0 14px;line-height:1.5}
-.cn-card-row,.cn-share{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px 0}
-.cn-card .primary{min-width:130px;min-height:46px}
-.page .view .cn-small{margin:8px 0;font-size:.88rem;line-height:1.45;color:#f1eedfb3;overflow-wrap:anywhere}
-.cn-small a{color:var(--qt-on-green)}
-.cn-times{list-style:none;width:min(100%,380px);margin:16px auto 0;padding:0;font-size:1rem;font-variant-numeric:tabular-nums}
-.cn-times li{display:flex;align-items:baseline;gap:8px;padding:6px 0}
-.cn-times .you{font-weight:700}
-.cn-leader{flex:1;min-width:20px;border-bottom:2px dotted var(--qt-on-green-rule);transform:translateY(-4px)}
+.tg-card{width:min(100%,460px);padding:34px 4px 26px;text-align:center;font-family:var(--qt-type);color:var(--qt-on-green)}
+.tg-card h2{margin:0 0 10px;font-family:var(--qt-serif);font-weight:700;font-size:1.5rem;line-height:1.2}
+.tg-card p{margin:0 0 14px;line-height:1.5}
+.tg-row,.tg-share{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px 0}
+.tg-card .primary{min-width:130px;min-height:46px}
+.page .view .tg-small{margin:8px 0;font-size:.88rem;line-height:1.45;color:#f1eedfb3;overflow-wrap:anywhere}
+.tg-small a{color:var(--qt-on-green)}
+.tg-times{list-style:none;width:min(100%,380px);margin:16px auto 0;padding:0;font-size:1rem;font-variant-numeric:tabular-nums}
+.tg-times li{display:flex;align-items:baseline;gap:8px;padding:6px 0}
+.tg-times .you{font-weight:700}
+.tg-leader{flex:1;min-width:20px;border-bottom:2px dotted var(--qt-on-green-rule);transform:translateY(-4px)}
 
 /* accounts */
 .account-link{color:inherit;text-underline-offset:4px}
@@ -575,4 +575,13 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
 .ac-head{margin:18px 0 4px;font-size:.9rem;font-weight:400;color:#f1eedfb3}
 .ac-list{list-style:none;margin:0;padding:0}
 .ac-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--qt-on-green-rule);overflow-wrap:anywhere}
-@media (max-width:650px){.cn-ways{margin-left:0}.cn-bar .pill{padding:7px 9px}}
+@media (max-width:650px){.tg-ways{margin-left:0}.cn-bar .pill{padding:7px 9px}}
+/* shared games: the bar, the clock and the end */
+.tg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--qt-on-green-rule);margin:0 0 12px;font-family:var(--qt-type)}
+.tg-host{display:flex;justify-content:center}
+.tg-level,.tg-timer{font-family:var(--qt-type);font-size:.9rem;color:#f1eedfb3;font-variant-numeric:tabular-nums}
+.tg-done{margin:16px auto 0;text-align:center;font-family:var(--qt-type);color:var(--qt-on-green)}
+.tg-done-title{margin:0 0 8px;font-size:1.05rem}
+.tg-done-time{margin-left:8px;font-size:.85rem;color:#f1eedfa6;font-variant-numeric:tabular-nums}
+@media (max-width:650px){.tg-bar .pill{padding:7px 9px}}
+.fm-modes[hidden],.t48-tally [hidden],.t48-bar [hidden],.fm-actions [hidden]{display:none}

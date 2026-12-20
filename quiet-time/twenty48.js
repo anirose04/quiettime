@@ -13,7 +13,7 @@
 
   // ---------------------------------------------------------------- saving
   // { v, mode, game: {v, cells, score, moves, over}, best, milestone }. There is no undo: every move stands.
-  let st = null;
+  let st = null, solo = null;   // st is what's on the page: the game on this device, or one shared with friends
   function load() {
     let raw = {};
     try { raw = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { raw = {}; }
@@ -26,7 +26,25 @@
       milestone: !!raw.milestone || E.highest(game.cells) >= 2048,
     };
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* full or blocked: keep playing */ } }
+  function save() {
+    const v = T.view();
+    if (v) { if (v.game) { v.game.play = { game: st.game, milestone: st.milestone }; T.save(); } if (solo.mode === st.mode) return; solo.mode = st.mode; }
+    try { localStorage.setItem(KEY, JSON.stringify(solo)); } catch { /* full or blocked: keep playing */ }
+  }
+
+  // ---------------------------------------------------------------- with friends (together.js)
+  // everyone gets the same run of luck: the numbers behind each new tile come from the seed and how
+  // many moves have been made, so the same moves always meet the same tiles
+  const luck = (seed, move) => root.QtTogether.rng('2048 ' + seed + ' ' + move);
+  const T = root.QtTogether.create({
+    id: '2048', noun: 'game', score: true, levels: { classic: '2048' }, draw: () => drawTwenty48(),
+    build: (level, seed) => ({ seed }), begin: ({ seed }) => ({ game: E.create(luck(seed, 0)), milestone: false }),
+    about: () => 'everyone starts from the same tiles, and the same moves bring the same new ones.',
+    rules: 'one try, and the highest score wins.',
+    doneTitle: () => st.game.over ? 'no moves left.' : 'stopped there.'
+  });
+  const finished = () => !!T.view()?.game?.solved;
+
   const theme = () => TH.THEMES[st.mode];
   const milestoneNote = mode => mode === 'cupcakes' ? `a ${TH.CUPCAKES.find(c => c.value === 2048).name} cupcake — that’s 2048! keep baking: the game goes on.` : '2048 — lovely. keep going: there’s no top tile.';
 
@@ -96,7 +114,7 @@
     const board = $id('t48Board');
     board.setAttribute('aria-label', `2048 board, ${st.mode}. ${describe(g.cells)}. use the arrow keys or swipe to slide the tiles.`);
     const over = $id('t48Over');
-    if (g.over) {
+    if (g.over && !T.view()) {
       over.hidden = false;
       over.innerHTML = `<div class="t48-card"><p class="t48-card-title">no moves left</p><p>score ${g.score.toLocaleString('en-US')} · highest tile ${E.highest(g.cells).toLocaleString('en-US')}</p><div class="t48-card-actions"><button class="primary" type="button" data-t48="new">new game</button></div></div>`;
     } else { over.hidden = true; over.textContent = ''; }
@@ -106,6 +124,7 @@
     }
     $id('t48').dataset.theme = st.mode;
     $id('t48Menu').hidden = st.mode !== 'cupcakes';
+    if (finished() && $id('t48Stop')) $id('t48Stop').hidden = true;
   }
   function describe(cells) {
     const rows = [];
@@ -116,8 +135,9 @@
   // ---------------------------------------------------------------- playing
   function move(dir) {
     if (!st || $id('t48Board') === null || document.querySelector('.qt-modal')) return;
-    const before = st.game;
-    const result = E.play(before, dir);
+    if (finished()) return;
+    const before = st.game, v = T.view();
+    const result = v ? E.play(before, dir, luck(v.game.seed, before.moves + 1)) : E.play(before, dir);
     if (!result) { nudge(dir); return; }
     st.game = result.game;
     st.best = Math.max(st.best, st.game.score);
@@ -129,6 +149,7 @@
     save();
     animate(result);
     drawStatus();
+    if (v && st.game.over) T.finish({ score: st.game.score });
   }
   // a move that changes nothing: a tiny shake of the board, nothing else
   function nudge(dir) {
@@ -137,12 +158,17 @@
     b.dataset.nudge = dir; b.classList.remove('t48-nudge'); void b.offsetWidth; b.classList.add('t48-nudge');
   }
   function newGame() {
+    if (T.view()) return;
     st.game = E.create(); st.milestone = false; note = ''; noteMoves = 0;
     save(); drawAll();
   }
   function askNewGame() {
     if (st.game.over || st.game.moves === 0) { newGame(); return; }
     root.qtConfirm('start a new game?', 'this board will be cleared. your best score stays.', 'new game', newGame);
+  }
+  function askStop() {
+    if (finished()) return;
+    root.qtConfirm('stop here?', `your score of ${st.game.score.toLocaleString('en-US')} will be final.`, 'stop here', () => { if (!finished()) { T.finish({ score: st.game.score }); drawStatus(); } });
   }
   function setMode(mode) {
     if (!TH.THEMES[mode] || mode === st.mode) return;
@@ -182,15 +208,19 @@
 
   // ---------------------------------------------------------------- the page
   function drawTwenty48() {
-    if (!st) st = load();
+    solo ||= load();
+    const v = T.route();
+    if (v && !T.playing(v)) { T.waiting('2048'); return; }
+    if (v) { const g = E.restore(v.game.play.game) || E.create(luck(v.game.seed, 0)); st = { v: 1, mode: solo.mode, game: g, best: g.score, milestone: !!v.game.play.milestone }; } else st = solo;
     note = ''; noteMoves = 0; pending = null;
     const cup = TH.THEMES.cupcakes;
     root.layout('2048', '', `
       <div class="t48" id="t48" data-theme="${st.mode}">
         <div class="t48-bar">
           <div class="t48-toggle" role="group" aria-label="tile style">${TH.ORDER.map((id, k) => `${k ? '<span class="t48-sep" aria-hidden="true">|</span>' : ''}<button class="t48-mode" type="button" data-t48-mode="${id}" aria-pressed="false">${TH.THEMES[id].name}</button>`).join('')}</div>
-          <p class="t48-tally">score <span id="t48Score">0</span> · best <span id="t48Best">0</span></p>
-          <button class="pill" id="t48New" type="button">new game</button>
+          <p class="t48-tally">score <span id="t48Score">0</span><span${v ? ' hidden' : ''}> · best <span id="t48Best">0</span></span></p>
+          ${v ? `<button class="pill" id="t48Stop" type="button"${v.game.solved ? ' hidden' : ''}>stop here</button>` : '<button class="pill" id="t48New" type="button">new game</button>'}
+          ${T.ways(v)}
         </div>
         <div class="t48-host">
           <div class="t48-board" id="t48Board" role="application" tabindex="0">
@@ -199,6 +229,7 @@
             <div class="t48-over" id="t48Over" hidden></div>
           </div>
         </div>
+        ${T.doneBox(v)}
         <p class="t48-msg" id="t48Msg" aria-live="polite"></p>
         <section class="t48-menu" id="t48Menu" aria-label="the cupcakes, smallest to largest" hidden>
           <p class="t48-menu-title">the menu, smallest to largest</p>
@@ -216,7 +247,8 @@
         </details>
       </div>`);
     for (const b of document.querySelectorAll('[data-t48-mode]')) b.onclick = () => setMode(b.dataset.t48Mode);
-    $id('t48New').onclick = askNewGame;
+    if (v) $id('t48Stop').onclick = askStop; else $id('t48New').onclick = askNewGame;
+    T.wire();
     $id('t48Over').onclick = e => { if (e.target.closest('[data-t48="new"]')) newGame(); };
     const board = $id('t48Board');
     swipes(board);
