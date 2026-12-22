@@ -36,15 +36,17 @@ function home(){
  // a contents page: section headings, then each activity with a dotted leader to its number
  let n=0;
  const entry=(id,name)=>{n++;const inner=`<span class="toc-name">${name}</span><span class="toc-leader" aria-hidden="true"></span><span class="toc-num" aria-hidden="true">${n}</span>`;return `<li>${sites[id]?`<a class="toc-entry" href="${sites[id]}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<button class="toc-entry" data-page="${id}" type="button">${inner}</button>`}</li>`};
- app.innerHTML=`<div class="contents">${homeMasthead()}${collection.map(([heading,items])=>`<section class="toc-section"><h2 class="toc-heading">${heading}</h2><ol class="toc-list">${items.map(([id,name])=>entry(id,name)).join('')}</ol></section>`).join('')}</div>`;
+ app.innerHTML=`<div class="contents">${homeMasthead()}<div id="qtInvites"></div>${collection.map(([heading,items])=>`<section class="toc-section"><h2 class="toc-heading">${heading}</h2><ol class="toc-list">${items.map(([id,name])=>entry(id,name)).join('')}</ol></section>`).join('')}</div>`;
  app.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+ QtInvites.draw('home',names);
 }
 // an activity page: masthead, a small contents link with the section name, the title, then the
 // activity itself on its dark-green surface (pages that bring their own paper pass no title)
 function layout(title,subtitle,content){
  const page=location.hash.slice(1).split('?')[0];
- app.innerHTML=`<article class="page${title?'':' page-plain'}">${masthead()}<nav class="page-nav"><button class="back" id="back" type="button">← contents</button><span><span class="page-section">${sectionOf[page]||''}</span>${page==='account'?'':accountLink(sectionOf[page]?' · ':'')}</span></nav>${title?`<h1 class="page-title">${title.toLowerCase()}</h1>`:''}<section class="view">${content}</section></article>`;
+ app.innerHTML=`<article class="page${title?'':' page-plain'}">${masthead()}<nav class="page-nav"><button class="back" id="back" type="button">← contents</button><span><span class="page-section">${sectionOf[page]||''}</span>${page==='account'?'':accountLink(sectionOf[page]?' · ':'')}</span></nav>${title?`<h1 class="page-title">${title.toLowerCase()}</h1>`:''}<section class="view"><div id="qtInvites"></div>${content}</section></article>`;
  $('#back').onclick=()=>go('home');
+ QtInvites.draw(page,names);
 }
 // the app's own "start over?" dialog. The browser's confirm() popup is blocked in some places (an
 // installed home-screen app, embedded browsers), where it silently answers "no"

@@ -585,3 +585,12 @@ body.home-page .shell{width:min(780px,calc(100% - 32px))}
 .tg-done-time{margin-left:8px;font-size:.85rem;color:#f1eedfa6;font-variant-numeric:tabular-nums}
 @media (max-width:650px){.tg-bar .pill{padding:7px 9px}}
 .fm-modes[hidden],.t48-tally [hidden],.t48-bar [hidden],.fm-actions [hidden]{display:none}
+/* invitations from friends: on the contents page's paper, and at the top of a game's green */
+.invite{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding:8px 0;border-bottom:1px solid var(--qt-rule);font-family:var(--qt-type);overflow-wrap:anywhere}
+.invite:last-child{margin-bottom:20px}
+.invite-do{display:flex;gap:8px}
+.invite-do a,.invite-do button{box-sizing:border-box;min-height:40px;padding:8px 14px;border:1px solid currentColor;border-radius:2px;background:none;color:inherit;font:inherit;line-height:1.4;text-decoration:none;cursor:pointer}
+.invite-do .invite-go{background:var(--qt-ink);border-color:var(--qt-ink);color:var(--qt-paper);font-weight:700}
+.invite-do a:focus-visible,.invite-do button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.view .invite{border-color:var(--qt-on-green-rule)}
+.view .invite-do .invite-go{background:var(--qt-on-green);border-color:var(--qt-on-green);color:var(--qt-green)}

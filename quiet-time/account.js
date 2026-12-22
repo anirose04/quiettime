@@ -26,6 +26,8 @@
     thats_you: 'that’s you.',
     too_many: 'that’s enough of those for now.',
     no_such_round: 'that link doesn’t lead to a puzzle.',
+    not_friends: 'you can only invite friends.',
+    PGRST202: 'invites aren’t switched on yet. copy the link instead.',
     wrong_day: 'that puzzle’s day is over. reload for today’s.'
   };
   const fault = code => Object.assign(new Error(MESSAGES[code] || 'something went wrong. please try again.'), { code });

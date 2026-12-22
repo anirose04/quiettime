@@ -316,8 +316,9 @@
     const g = game();
     if ($id('cnLevel')) $id('cnLevel').value = shared ? shared.level : cn.level;
     syncSettings();
-    $id('cn').classList.toggle('cn-waiting', !!shared && !g);
-    if (shared && !g) { S.drawCard(shared, host); drawHint(); drawDone(); updateTools(); tickTimer(); return; }
+    const away = !!shared && (!g || !!g.pausedAt);  // not started, or paused
+    $id('cn').classList.toggle('cn-waiting', away);
+    if (away) { S.drawCard(shared, host); drawHint(); drawDone(); updateTools(); tickTimer(); return; }
     if (!g || ui.loading) {
       host.innerHTML = `<div class="cn-loading">setting out a ${cn.level} puzzle…</div>`;
       updateTools(); return;
@@ -387,7 +388,7 @@
   function note(text) { ui.hint = { kind: 'problem', message: text }; drawHint(); }
 
   function updateTools() {
-    const g = game(), busy = ui.loading || !g;
+    const g = game(), busy = ui.loading || !g || (!!shared && !!g.pausedAt);
     const set = (id, on) => { const b = $id(id); if (b) b.disabled = !on; };
     set('cnUndo', !busy && !g.solved && g.history.length > 0);
     set('cnReset', !busy && !g.solved && (g.cats.length > 0 || g.marks.length > 0));
@@ -436,6 +437,7 @@
   function tickTimer() {
     const t = $id('cnTimer'), g = game();
     if (t) { t.hidden = !g || !(shared || cn.settings.timer); if (g) t.textContent = clock(g.elapsed); }
+    const p = $id('cnPause'); if (p) p.hidden = !shared || !g || g.solved || !!g.pausedAt;
   }
   function startTicker() {
     clearInterval(ticker);
@@ -443,7 +445,7 @@
     ticker = setInterval(() => {
       if (!$id('cn')) { clearInterval(ticker); save(); return; }
       const g = game();
-      if (shared) { if (g && !g.solved) { S.tick(shared); tickTimer(); } return; }  // a shared clock never pauses
+      if (shared) { if (g && !g.solved) { S.tick(shared); tickTimer(); } return; }  // a shared clock keeps going when you leave, and stops only for the pause button
       if (!g || g.solved || ui.loading || document.hidden) return;
       g.elapsed += 1; tickTimer();
       if (++n % 10 === 0) save();
@@ -529,6 +531,7 @@
         <div class="cn-bar">
           ${isRound ? '' : `<select class="pill" id="cnLevel" aria-label="difficulty">${LEVELS.map(l => `<option value="${l}">${l}</option>`).join('')}</select>`}
           <span class="cn-timer" id="cnTimer" hidden aria-label="time spent"></span>
+          <button class="pill" id="cnPause" type="button" hidden>pause</button>
           ${together ? '' : '<button class="pill" id="cnNew" type="button">new puzzle</button>'}
           <span class="tg-ways">${together && !isRound ? '' : '<button class="pill" id="cnDaily" type="button">today’s puzzle</button>'}${root.QtAccount.ready && !isRound ? '<button class="pill" id="cnRound" type="button">play together</button>' : ''}${together ? '<button class="pill" id="cnSolo" type="button">on my own</button>' : ''}</span>
         </div>
@@ -559,12 +562,13 @@
             <li>prefer not to double tap? set <em>tap</em> to <em>cat</em>. with a mouse, right click also places a cat.</li>
             <li>keys: arrows move, space or x marks, enter or c places a cat, delete clears, u undoes, h asks for a hint.</li>
             <li>a hint shows the next thing that can be worked out, and why. nothing is counted against you.</li>
-            <li>today’s puzzle is the same board for everyone and changes at midnight, new york time. its clock keeps running from start until you finish, even if you leave.</li>
+            <li>today’s puzzle is the same board for everyone and changes at midnight, new york time. its clock keeps running from start until you finish, even if you leave, unless you pause it.</li>
           </ul>
         </details>
       </div>`);
     const on = (id, fn) => { const b = $id(id); if (b) b.onclick = fn; };
     on('cnDaily', () => { location.hash = '#catnap?daily'; });
+    on('cnPause', () => { ui.hint = null; ui.tap = null; ui.drag = null; S.pause(shared); });
     on('cnSolo', () => { location.hash = '#catnap'; });
     on('cnRound', () => { if (!root.QtAccount.name()) return root.QtAccount.signIn(location.hash); if (!shared) shared = S.open(new URLSearchParams('daily')); S.newRound($id('cnLevel')?.value || shared.level || 'hard'); });
     if ($id('cnLevel')) $id('cnLevel').onchange = e => setLevel(e.target.value);

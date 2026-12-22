@@ -1,8 +1,8 @@
 /* quiet time — playing with other people, for every game. Two kinds of shared game:
      daily   the same for everyone each day, one per difficulty     #sudoku?daily
      round   a fresh one behind a link, for playing at the same time #sudoku?round=CODE
-   Each player has their own board and their own clock, which runs from their own start without
-   pausing. This file opens shared games, keeps them on this device, starts and stops their clocks,
+   Each player has their own board and their own clock, which runs from their own start and only
+   stops when they pause it (the board is put away meanwhile). Pauses are kept on this device. This file opens shared games, keeps them on this device, starts and stops their clocks,
    counts hints and shows how everyone did. Each game says how to make and draw itself (create(),
    below). Without an account the daily still works, kept on this device only. */
 (function (root) {
@@ -25,7 +25,7 @@
   }
 
   const hintsOf = g => g.hints ?? (g.hinted ? 1 : 0);  // games from before hints were counted only know that one was used
-  const secondsOf = g => Math.max(1, Math.floor((Date.now() - g.startedAt) / 1000));
+  const secondsOf = g => Math.max(1, Math.floor(((g.pausedAt || Date.now()) - g.startedAt - (g.pausedFor || 0)) / 1000));
   const FINAL = new Set(['signed_out', 'offline']);
 
   /* create(game) — what a game provides:
@@ -80,7 +80,7 @@
     // ---------------------------------------------------------------- opening one
     let view = null, poll = 0, ticker = 0, inside = false;
     const showing = v => view === v && G.showing();
-    const playing = v => !!v?.game && !v.game.elsewhere;
+    const playing = v => !!v?.game && !v.game.elsewhere && !v.game.pausedAt;
     // called by the page as it draws: the shared game to show, or null for playing alone
     function route() {
       if (inside) return view;
@@ -152,11 +152,21 @@
       G.render(); if (!g || g.solved) watch(v);
     }
     function tick(v) { v.game.elapsed = secondsOf(v.game); }
+    // while paused the board is out of sight, as it is before the start
+    function pause(v = view) {
+      const g = v?.game; if (!g || g.solved || g.pausedAt) return;
+      g.pausedAt = Date.now(); tick(v); save(v); G.render(); watch(v);
+    }
+    function resume(v = view) {
+      const g = v?.game; if (!g?.pausedAt) return;
+      g.pausedFor = (g.pausedFor || 0) + Date.now() - g.pausedAt; g.pausedAt = null; save(v); G.render();
+    }
     // the end of a game: { lost } for a mine or giving up, { score } where that's what counts
     function finish({ lost = false, score = null } = {}, v = view) {
       const g = v?.game;
       if (!g || g.solved) return;
       tick(v); g.solved = true; g.lost = lost; g.score = score;
+      $id('tgPause')?.remove();
       save(v);
       const look = () => { if (showing(v)) $id('tgDone')?.scrollIntoView({ block: 'nearest' }); };
       solved(v).then(look);
@@ -209,17 +219,19 @@
       if (hintsOf(g)) run(); else root.qtConfirm(title, game.hintText || 'each one is counted next to your time.', yes, run, null, 'not yet');
     }
 
-    // who else is here and how they did: asked for before you start and after you finish, never while you play
+    // who else is here and how they did: asked for before you start, while paused and after you finish, never while you play
     function watch(v) {
       clearTimeout(poll);
       if (!v.who || !v.puzzle) return;
       const again = async () => {
         if (!showing(v)) return;
-        if (!document.hidden && !(v.game && !v.game.solved)) {
+        if (!document.hidden && !(v.game && !v.game.solved && !v.game.pausedAt)) {
           if (v.game?.solved && !v.game.posted) await post(v);
           else try {
             const knew = v.times?.started;
-            v.times = await A.call('qt_times', { puzzle_key: v.key });
+            const [times, friends] = await Promise.all([A.call('qt_times', { puzzle_key: v.key }),
+              !v.friends ? A.call('qt_me').then(me => me.friends, () => null) : v.friends]);
+            v.times = times; v.friends = friends;
             if (showing(v)) { if (!v.game && !v.busy && v.times.started && !knew) G.render(); else drawTimes(v); }
           } catch { /* try again shortly */ }
         }
@@ -243,15 +255,35 @@
       let players = v.times?.players || [];
       // finished here but not sent yet: the server's list doesn't know
       if (g?.solved && !v.times?.done) players = [...players.filter(p => !p.you), mineOf(v, g)];
+      // a daily one lists every friend, whether or not they've opened it
+      if (v.kind === 'daily' && v.times && v.friends) players = [...players, ...v.friends.filter(name => !players.some(p => p.name === name)).map(name => ({ name, state: 'here' }))];
+      const rank = p => p.seconds != null || p.state === 'done' ? 0 : p.state === 'playing' ? 1 : 2;
+      players = [...players].sort((a, b) => rank(a) - rank(b));
       const others = players.filter(p => !p.you), done = !!v.times?.done || !!g?.solved, shown = done ? players : others;
-      const text = p => p.seconds != null ? took(p) : p.state === 'done' ? 'finished' : p.state === 'playing' ? 'playing…' : 'here, not started';
+      const text = p => p.seconds != null ? took(p) : p.state === 'done' ? 'finished' : p.state === 'playing' ? 'playing…' : p.state === 'invited' ? 'invited' : 'not started';
       const list = shown.length ? `<ul class="tg-times">${shown.map(p => row(A.esc(p.name) + (p.you ? ' (you)' : ''), text(p), p.you)).join('')}</ul>` : '';
-      if (!others.length) return list + (v.kind === 'round' ? '<p class="tg-small">nobody else has opened the link yet.</p>' : '<p class="tg-small">friends show up here once they start. <a href="#account">add friends</a></p>');
+      if (!others.length) return list + (v.kind === 'round' ? '<p class="tg-small">nobody else is here yet.</p>' : v.friends ? '<p class="tg-small">no friends added yet. <a href="#account">add friends</a></p>' : '');
       return list + (done ? '' : `<p class="tg-small">${measure} show once you’ve finished.</p>`);
     }
-    function drawTimes(v) { const box = $id('tgTimes'); if (box) { const html = timesHTML(v); if (box.dataset.was !== html) { box.innerHTML = html; box.dataset.was = html; } } }
+    function drawTimes(v) { const box = $id('tgTimes'); if (box) { const html = timesHTML(v); if (box.dataset.was !== html) { box.innerHTML = html; box.dataset.was = html; } }
+      const ask = $id('tgInvite'); if (ask) { const html = inviteHTML(v); if (ask.dataset.was !== html) { ask.innerHTML = html; ask.dataset.was = html; } } }
+    // friends who aren't in this round yet, each a button that asks them to it
+    function inviteHTML(v) {
+      if (v.kind !== 'round' || !v.who || !v.times || !v.friends) return '';
+      const here = v.times.players.map(p => p.name), left = v.friends.filter(name => !here.includes(name));
+      return left.length ? `<p class="tg-small">invite a friend</p><div class="tg-row">${left.map(name => `<button class="pill" type="button" data-cs="invite" data-who="${A.esc(name)}" aria-label="invite ${A.esc(name)}">${A.esc(name)}</button>`).join('')}</div>` : v.friends.length ? '' : '<p class="tg-small"><a href="#account">add friends</a> to invite them here.</p>';
+    }
+    async function invite(v, who, button) {
+      button.disabled = true;
+      try {
+        await A.call('qt_invite', { round_code: v.code, who });
+        const said = $id('tgShared'); if (said) said.textContent = '';
+        if (!v.times.players.some(p => p.name === who)) v.times.players.push({ name: who, state: 'invited' });
+        if (showing(v)) drawTimes(v);
+      } catch (e) { button.disabled = false; const said = $id('tgShared'); if (said) said.textContent = e.message; }
+    }
     const linkOf = v => `${location.origin}${location.pathname}#${game.id}?round=${v.code}`;
-    const shareRow = '<div class="tg-share"><button class="pill" type="button" data-cs="share">copy the link</button><span class="tg-small" id="tgShared" role="status"></span></div>';
+    const shareRow = v => `<div id="tgInvite">${inviteHTML(v)}</div><div class="tg-share"><button class="pill" type="button" data-cs="share">copy the link</button><span class="tg-small" id="tgShared" role="status"></span></div>`;
     const againRow = v => `<div class="tg-row">${v.who ? '<button class="pill" type="button" data-cs="round">play another together</button>' : A.ready ? signInBtn : ''}</div>`;
 
     // before the start: the board stays out of sight
@@ -262,9 +294,10 @@
       else if (v.kind === 'round' && !v.who) body = A.ready ? `<h2>a friend wants to play ${game.name || game.id}</h2><p>sign in or make an account, and your ${measure} will show side by side.</p><div class="tg-row"><button class="primary" type="button" data-cs="signin">sign in</button></div>` : '<p>accounts aren’t set up on this site yet.</p>';
       else if (!p) body = '<div class="tg-row"><button class="pill" type="button" data-cs="retry">try again</button></div>';
       else if (v.game?.elsewhere) body = `<h2>you’ve played this one</h2><p>you finished it on another device.</p><div id="tgTimes">${timesHTML(v)}</div>${againRow(v)}`;
+      else if (v.game?.pausedAt) body = `<h2>paused</h2><p>your clock is stopped at ${clock(secondsOf(v.game))}.</p><div class="tg-row"><button class="primary" type="button" data-cs="resume">carry on</button></div><div id="tgTimes">${v.who ? timesHTML(v) : ''}</div>`;
       else body = `<h2>${v.kind === 'daily' ? `${v.day === today() ? 'today' : 'yesterday'}’s ${noun}` : v.by === v.who ? `your ${noun} to share` : `${A.esc(v.by)}’s ${noun}`}</h2>
           <p>${game.about(p)} ${game.rules || 'your clock runs from start until you finish.'}</p>
-          ${v.kind === 'round' ? shareRow : ''}
+          ${v.kind === 'round' ? shareRow(v) : ''}
           <div class="tg-row"><button class="primary" type="button" data-cs="start">${v.times?.started ? 'carry on' : 'start'}</button>${signedOut ? signInBtn : ''}</div>
           ${signedOut ? `<p class="tg-small">sign in first if you’d like friends to see your ${game.score ? 'score' : 'time'}.</p>` : ''}
           <div id="tgTimes">${v.who ? timesHTML(v) : ''}</div>
@@ -276,17 +309,19 @@
       const g = v.game;
       box.innerHTML = `<p class="tg-done-title">${game.doneTitle(g)} <span class="tg-done-time">${g.score != null ? g.score.toLocaleString('en-US') : clock(g.elapsed)}</span></p>
         ${v.message ? `<p class="tg-small" role="alert">${v.message}</p>` : ''}<div id="tgTimes">${timesHTML(v)}</div>
-        ${v.kind === 'round' ? shareRow : ''}${againRow(v)}`;
+        ${v.kind === 'round' ? shareRow(v) : ''}${againRow(v)}`;
       act(box, v);
     }
     function act(box, v) {
       box.onclick = e => {
         const what = e.target.closest('[data-cs]')?.dataset.cs;
         if (what === 'start') start(v);
+        else if (what === 'resume') resume(v);
         else if (what === 'signin') A.signIn(location.hash);
         else if (what === 'retry') { v.busy = true; v.message = ''; G.render(); load(v); }
         else if (what === 'round') newRound(v.level);
         else if (what === 'share') share(v);
+        else if (what === 'invite') { const b = e.target.closest('[data-cs]'); invite(v, b.dataset.who, b); }
         else if (what === 'yesterday') location.hash = `#${game.id}?daily=${v.leftover}`;
       };
     }
@@ -319,7 +354,7 @@
     // the buttons that lead between playing alone and with others
     const ways = v => `<span class="tg-ways">${v?.kind === 'daily' ? '' : `<button class="pill" data-tg-way="daily" type="button">today’s ${noun}</button>`}${A.ready && v?.kind !== 'round' ? '<button class="pill" data-tg-way="round" type="button">play together</button>' : ''}${v ? '<button class="pill" data-tg-way="solo" type="button">on my own</button>' : ''}</span>`;
     const pickLevel = v => LEVELS.length < 2 ? '' : v.kind === 'round' ? (v.level ? `<span class="tg-level">${game.levels[v.level]}</span>` : '') : `<select class="pill" id="tgLevel" aria-label="difficulty">${LEVELS.map(l => `<option value="${l}"${l === v.level ? ' selected' : ''}>${game.levels[l]}</option>`).join('')}</select>`;
-    const timer = v => game.score || !playing(v) ? '' : `<span class="tg-timer" id="tgTimer" aria-label="time spent">${clock(v.game.solved ? v.game.elapsed : secondsOf(v.game))}</span>`;
+    const timer = v => game.score || !playing(v) ? '' : `<span class="tg-timer" id="tgTimer" aria-label="time spent">${clock(v.game.solved ? v.game.elapsed : secondsOf(v.game))}</span>${v.game.solved ? '' : '<button class="pill" id="tgPause" type="button">pause</button>'}`;
     const doneBox = v => v ? '<div class="tg-done" id="tgDone" role="status" hidden></div>' : '';
     // the whole page while there's no board to show
     function waiting(title) {
@@ -338,6 +373,7 @@
         else if (way === 'solo') location.hash = '#' + game.id;
         else newRound(view?.level || soloLevel?.() || LEVELS[0]);
       }; });
+      const rest = $id('tgPause'); if (rest) rest.onclick = () => pause(v);
       const pick = $id('tgLevel');
       if (pick) pick.onchange = () => { setLevel(pick.value); redraw(); };
       clearInterval(ticker);
@@ -347,8 +383,43 @@
       }
     }
 
-    return { route, redraw, waiting, wire, ways, pickLevel, timer, doneBox, playing, view: () => view, open, close, setLevel, save, tick, finish, solved, hint, askHint, hintsOf, drawCard, drawDone, newRound };
+    return { route, redraw, waiting, wire, ways, pickLevel, timer, doneBox, playing, view: () => view, open, close, setLevel, save, tick, pause, finish, solved, hint, askHint, hintsOf, drawCard, drawDone, newRound };
   }
 
+  // ---------------------------------------------------------------- invitations from friends
+  // a line per invitation, on the contents page and on the page of the game it's for. Asked for as
+  // a page opens, when the site is looked at again, and now and then on the contents page.
+  const Invites = (() => {
+    let list = [], of = null, page = '', names = {}, last = 0, off = false, touched = false;
+    function paint() {
+      const box = $id('qtInvites'); if (!box) return;
+      const here = of === A.name() ? list.filter(i => (page === 'home' || i.game === page) && !location.hash.endsWith('round=' + i.code)) : [];
+      box.innerHTML = here.map(i => `<div class="invite"><span>${A.esc(i.by)} wants to play ${A.esc(names[i.game] || i.game)}</span><span class="invite-do"><a class="invite-go" href="#${A.esc(i.game)}?round=${A.esc(i.code)}">join</a><button type="button" data-decline="${A.esc(i.code)}">not now</button></span></div>`).join('');
+      box.onclick = e => {
+        const code = e.target.closest('[data-decline]')?.dataset.decline; if (!code) return;
+        list = list.filter(i => i.code !== code); paint();
+        A.call('qt_invite_decline', { round_code: code }).catch(() => { /* it comes back next time */ });
+      };
+    }
+    async function refresh() {
+      const who = A.name();
+      if (!who || off || document.hidden || Date.now() - last < 5000) return;
+      last = Date.now();
+      try {
+        const got = await A.call('qt_invites_mine');
+        if (who !== A.name()) return;
+        list = got; of = who;
+        // never push a board down while someone is playing on it
+        if (page === 'home' || !touched) paint();
+      } catch (e) { if (e.code === 'PGRST202') off = true; /* the database is from before invitations */ }
+    }
+    addEventListener('pointerdown', () => { touched = true; }, true);
+    addEventListener('keydown', () => { touched = true; }, true);
+    document.addEventListener('visibilitychange', refresh);
+    setInterval(() => { if (page === 'home') refresh(); }, 30000);
+    return { draw(where, labels) { page = where; names = labels; touched = false; paint(); refresh(); } };
+  })();
+
+  root.QtInvites = Invites;
   root.QtTogether = { create, clock, rng, hash, today, dayIndex };
 })(window);

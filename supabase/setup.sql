@@ -43,6 +43,16 @@ update public.qt_plays set hints = 1 where hinted and hints = 0;
 alter table public.qt_plays add column if not exists score integer;
 alter table public.qt_plays add column if not exists lost boolean not null default false;
 
+-- friends asked to join a round; the row stays until they decline or the round is deleted
+create table if not exists public.qt_invites (
+  code text not null references public.qt_rounds on delete cascade,
+  player uuid not null references public.qt_players on delete cascade,
+  asker uuid not null references public.qt_players on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (code, player)
+);
+create index if not exists qt_invites_player on public.qt_invites (player, created_at);
+
 -- the games that can be shared
 create or replace function public.qt_is_game(g text) returns boolean
 language sql immutable set search_path = '' as $$
@@ -53,7 +63,8 @@ alter table public.qt_players enable row level security;
 alter table public.qt_friends enable row level security;
 alter table public.qt_rounds enable row level security;
 alter table public.qt_plays enable row level security;
-revoke all on public.qt_players, public.qt_friends, public.qt_rounds, public.qt_plays from public, anon, authenticated;
+alter table public.qt_invites enable row level security;
+revoke all on public.qt_players, public.qt_friends, public.qt_rounds, public.qt_plays, public.qt_invites from public, anon, authenticated;
 
 -- who is asking. The first call after signing up claims the name.
 create or replace function public.qt_whoami() returns uuid
@@ -133,6 +144,40 @@ begin
   return jsonb_build_object('game', r.game, 'puzzle', r.puzzle, 'by', (select name from public.qt_players where id = r.made_by));
 end $$;
 
+-- asks a friend to join a round you're in yourself
+create or replace function public.qt_invite(round_code text, who text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := public.qt_whoami(); them uuid;
+begin
+  if not exists (select 1 from public.qt_plays where key = 'round:' || round_code and player = me) then raise exception 'no_such_round'; end if;
+  select p.id into them from public.qt_players p join public.qt_friends f on f.accepted
+    and ((f.asker = me and f.asked = p.id) or (f.asked = me and f.asker = p.id)) where p.name = lower(trim(who));
+  if them is null then raise exception 'not_friends'; end if;
+  insert into public.qt_invites (code, player, asker) values (round_code, them, me)
+    on conflict (code, player) do update set asker = excluded.asker, created_at = now();
+end $$;
+
+-- the rounds friends have asked you to in the last week that you haven't opened
+create or replace function public.qt_invites_mine() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := public.qt_whoami();
+begin
+  return (select coalesce(jsonb_agg(jsonb_build_object('code', x.code, 'game', x.game, 'by', x.name) order by x.created_at desc), '[]') from (
+    select i.code, r.game, n.name, i.created_at from public.qt_invites i
+      join public.qt_rounds r on r.code = i.code join public.qt_players n on n.id = i.asker
+    where i.player = me and i.created_at > now() - interval '7 days'
+      and not exists (select 1 from public.qt_plays p where p.key = 'round:' || i.code and p.player = me)
+      and exists (select 1 from public.qt_friends f where f.accepted and ((f.asker = me and f.asked = i.asker) or (f.asked = me and f.asker = i.asker)))
+    order by i.created_at desc limit 5) x);
+end $$;
+
+create or replace function public.qt_invite_decline(round_code text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := public.qt_whoami();
+begin
+  delete from public.qt_invites where code = round_code and player = me;
+end $$;
+
 -- starts the clock, once. Starting again (a reload, another device) carries on from the first start.
 create or replace function public.qt_start(puzzle_key text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
@@ -152,8 +197,8 @@ begin
   return jsonb_build_object('age', extract(epoch from now() - p.started_at), 'seconds', p.seconds, 'hints', p.hints, 'hinted', p.hints > 0);
 end $$;
 
--- everyone you can compare with on a puzzle: friends for a daily one, whoever opened the link for a
--- round. Times are left out until you have finished yourself.
+-- everyone you can compare with on a puzzle: friends for a daily one, whoever opened or was invited
+-- to a round. Times are left out until you have finished yourself.
 create or replace function public.qt_times(puzzle_key text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := public.qt_whoami(); mine public.qt_plays; done boolean; is_round boolean := puzzle_key ~ '^round:';
@@ -173,7 +218,11 @@ begin
       order by case when done then p.seconds is null end, case when done then p.lost end, case when done then p.score end desc nulls last, case when done then p.seconds end, n.name), '[]')
     from public.qt_plays p join public.qt_players n on n.id = p.player
     where p.key = puzzle_key and (is_round or p.player = me or exists (
-      select 1 from public.qt_friends f where f.accepted and ((f.asker = me and f.asked = p.player) or (f.asked = me and f.asker = p.player))))));
+      select 1 from public.qt_friends f where f.accepted and ((f.asker = me and f.asked = p.player) or (f.asked = me and f.asker = p.player)))))
+    || (select coalesce(jsonb_agg(jsonb_build_object('name', n.name, 'you', false, 'state', 'invited') order by n.name), '[]')
+      from public.qt_invites i join public.qt_players n on n.id = i.player
+      where is_round and 'round:' || i.code = puzzle_key
+        and not exists (select 1 from public.qt_plays p where p.key = puzzle_key and p.player = i.player)));
 end $$;
 
 -- how many hints have been used so far, saved as each one is taken so that changing device doesn't
@@ -210,9 +259,11 @@ end $$;
 revoke execute on function public.qt_whoami(), public.qt_is_game(text) from public, anon, authenticated;
 revoke execute on function public.qt_me(), public.qt_friend_add(text), public.qt_friend_remove(text),
   public.qt_round_new(text, jsonb), public.qt_round_open(text), public.qt_start(text), public.qt_times(text),
+  public.qt_invite(text, text), public.qt_invites_mine(), public.qt_invite_decline(text),
   public.qt_hint(text, integer), public.qt_finish(text, integer, boolean, integer, integer, boolean) from public, anon;
 grant execute on function public.qt_me(), public.qt_friend_add(text), public.qt_friend_remove(text),
   public.qt_round_new(text, jsonb), public.qt_round_open(text), public.qt_start(text), public.qt_times(text),
+  public.qt_invite(text, text), public.qt_invites_mine(), public.qt_invite_decline(text),
   public.qt_hint(text, integer), public.qt_finish(text, integer, boolean, integer, integer, boolean) to authenticated;
 
 notify pgrst, 'reload schema';
